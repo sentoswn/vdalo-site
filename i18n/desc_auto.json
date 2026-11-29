@@ -3249,6 +3249,11 @@
 "pl": "Pracownicy docierają na przystanek autobusowy pieszo lub komunikacją miejską. Aktualny rozkład jazdy autobusów podany jest w dniu przyjazdu.",
 "ru": "До автобусной остановки работники добираются пешком или городским транспортом. Актуальное расписание автобусов предоставляется в день прибытия."
 },
+"До автобусної зупинки працівники добираються пішки або міським транспортом. Актуальний розклад автобусів надають у день прибуття. Безкоштовний проїзд автобусом зі Львова.": {
+"en": "Employees reach the bus stop on foot or by public transport. The current bus schedule is provided on the day of arrival. Free bus ride from Lviv.",
+"pl": "Pracownicy docierają do przystanku pieszo lub komunikacją miejską. Aktualny rozkład jazdy autobusów podany jest w dniu przyjazdu. Bezpłatny przejazd autobusem ze Lwowa.",
+"ru": "До автобусной остановки работники добираются пешком или городским транспортом. Актуальное расписание автобусов предоставляется в день прибытия. Бесплатный проезд автобусом из Львова."
+},
 "До автобусної зупинки працівники добираються пішки або міським транспортом. Актуальний…": {
 "en": "Employees reach the bus stop on foot or by public transport. Actual…",
 "pl": "Pracownicy docierają do przystanku pieszo lub komunikacją miejską. Rzeczywisty…",
@@ -5529,6 +5534,11 @@
 "pl": "Najwięcej osób potrzeba na dziale pakowania, ale kandydata można obsadzić także w innych procesach, Dział Panierowania, Wykładanie ryb, paluszków rybnych z pudełek na...",
 "ru": "Больше людей нужно на отдел упаковки, но также кандидата могут ставить и на другие процессы, Отдел панирования, Выкладывание рыбы, рыбных палочек из коробок на…"
 },
+"Найбільший постачальник молочної та сирної продукції для супермаркетів.": {
+"en": "The largest supplier of dairy and cheese products for supermarkets.",
+"pl": "Największy dostawca produktów mlecznych i serowych dla supermarketów.",
+"ru": "Крупнейший поставщик молочной и творожной продукции для супермаркетов."
+},
 "Налагоджувальник ливарних форм": {
 "en": "Mold debugger",
 "pl": "Debuger pleśni",
@@ -5688,6 +5698,11 @@
 "en": "No Shifts: 06:00–14:00 14:00–22:00",
 "pl": "Brak zmian: 06:00–14:00 14:00–22:00",
 "ru": "Нет Изменения: 06:00–14:00 14:00–22:00"
+},
+"Нідерландська компанія, що постачає м’ясні напівфабрикати для виробництва кормів для тварин.": {
+"en": "A Dutch company that supplies meat semi-finished products for the production of animal feed.",
+"pl": "Holenderska firma dostarczająca półprodukty mięsne do produkcji pasz dla zwierząt.",
+"ru": "Нидерландская компания, снабжающая мясные полуфабрикаты для производства кормов для животных."
 },
 "Нідерландська компанія: м’ясні напівфабрикати для виробництва кормів для тварин.": {
 "en": "Dutch company: meat semi-finished products for the production of animal feed.",
@@ -9601,6 +9616,11 @@
 "en": "The ability to work with your hands (especially with a screwdriver). Willingness to work in shifts. Focus on long-term cooperation.",
 "pl": "Umiejętność pracy rękami (szczególnie śrubokrętem). Chęć pracy w systemie zmianowym. Nastaw się na długoterminową współpracę.",
 "ru": "Умение работать руками (в том числе отверткой). Готовность к посменной работе. Нацеленность на долгосрочное сотрудничество."
+},
+"Упаковка та ручне фасування сирних паличок": {
+"en": "Packaging and manual packing of cheese sticks",
+"pl": "Pakowanie i ręczne pakowanie paluszków serowych",
+"ru": "Упаковка и ручная фасовка сырных палочек"
 },
 "Упаковка шлунків Сортування печінки Упаковка і складання курки в спеціальні пакети Обслуговування зважувального обладнання": {
 "en": "Packing of stomachs Sorting of livers Packing and packing of chicken in special bags Maintenance of weighing equipment",
