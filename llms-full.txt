@@ -1876,7 +1876,7 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 
 ### Робітник на виробництві — Promix
 - Країна / місто: Нідерланди, Beringe
-- Оплата: 14,71 EUR/год брутто
+- Оплата: 14,71 EUR/год брутто; на руки ≈ 2 300–2 500 EUR/міс
 - Житло: Житло надається
 - Для кого: Чоловіки, 18–42 р.
 - Годин на місяць: 160 - 192
