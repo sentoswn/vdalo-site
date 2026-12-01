@@ -57,12 +57,13 @@ window.__ewlBuild=async function(){
  const NO=/^(ні|немає|нема|відсутні|відсутність|не передбачені|не передбачено|брак|—|-)\.?$/i;
  const today=new Date();today.setHours(0,0,0,0);
  // Дати приїзду (projectEndDate) окремо для чоловіків і жінок — лише проєкти з вільними місцями для цієї статі.
- const tripsOf=(P,g)=>{const M=new Set(),W=new Set();P.forEach(p=>{if(!p.projectEndDate)return;const d=new Date(p.projectEndDate);if(d<today)return;const v=p.vacancies||{};
+ const tripsOf=(P,g)=>{const pl=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'місце':a>=2&&a<=4&&(b<12||b>14)?'місця':'місць')};
+  const M=new Map(),W=new Map();P.forEach(p=>{if(!p.projectEndDate)return;const d=new Date(p.projectEndDate);if(d<today)return;const v=p.vacancies||{};
   const m=v.currentNumberOfManAndAnyVacancies!=null?v.currentNumberOfManAndAnyVacancies:(p.numberOfManVacancies||0)+(p.numberOfAnyGenderVacancies||0);
   const w=v.currentNumberOfWomanAndAnyVacancies!=null?v.currentNumberOfWomanAndAnyVacancies:(p.numberOfWomanVacancies||0)+(p.numberOfAnyGenderVacancies||0);
-  if(p.allowGender!=='Female'&&g!=='Жінки'&&m>0)M.add(+d);if(p.allowGender!=='Male'&&g!=='Чоловіки'&&w>0)W.add(+d)});
-  const f=x=>[...x].sort((a,b)=>a-b).map(k=>{const y=new Date(k);return y.getUTCDate()+'.'+String(y.getUTCMonth()+1).padStart(2,'0')}).join(', ');
-  const a=f(M),b=f(W);if(!a&&!b)return '';if(a===b)return 'Приїзд (чоловіки та жінки): '+a;
+  if(p.allowGender!=='Female'&&g!=='Жінки'&&m>0)M.set(+d,(M.get(+d)||0)+m);if(p.allowGender!=='Male'&&g!=='Чоловіки'&&w>0)W.set(+d,(W.get(+d)||0)+w)});
+  const f=x=>[...x.keys()].sort((a,b)=>a-b).map(k=>{const y=new Date(k);return y.getUTCDate()+'.'+String(y.getUTCMonth()+1).padStart(2,'0')+' ('+pl(x.get(k))+')'}).join(', ');
+  const a=f(M),b=f(W);if(!a&&!b)return '';
   return 'Приїзд: '+[a?'чоловіки — '+a:'',b?'жінки — '+b:''].filter(Boolean).join('; ')};
  const out=D.map(j=>{
   const a=txt(j.advertisementHtml),d=txt(j.advertisementDetailsHtml);const A=sec(a),S=sec(d);
