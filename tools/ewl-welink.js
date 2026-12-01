@@ -56,6 +56,14 @@ window.__ewlBuild=async function(){
  const clean=s=>(s||'').replace(/https?:\/\/\S+/g,'').replace(/\b[\w.+-]+@[\w-]+\.[\w.]+/g,'').replace(/\+?\d[\d\s-]{8,}\d/g,'').replace(/[^.;]*координатор[^.;]*(підтримк|допомог|супровід)[^.;]*[.;]?/gi,'').replace(/[^.;]*(підтримк|допомог|супровід)[^.;]*координатор[^.;]*[.;]?/gi,'').replace(/\bEWL\b\s*/g,'').replace(/\s{2,}/g,' ').trim();
  const NO=/^(ні|немає|нема|відсутні|відсутність|не передбачені|не передбачено|брак|—|-)\.?$/i;
  const today=new Date();today.setHours(0,0,0,0);
+ // Дати приїзду (projectEndDate) окремо для чоловіків і жінок — лише проєкти з вільними місцями для цієї статі.
+ const tripsOf=(P,g)=>{const M=new Set(),W=new Set();P.forEach(p=>{if(!p.projectEndDate)return;const d=new Date(p.projectEndDate);if(d<today)return;const v=p.vacancies||{};
+  const m=v.currentNumberOfManAndAnyVacancies!=null?v.currentNumberOfManAndAnyVacancies:(p.numberOfManVacancies||0)+(p.numberOfAnyGenderVacancies||0);
+  const w=v.currentNumberOfWomanAndAnyVacancies!=null?v.currentNumberOfWomanAndAnyVacancies:(p.numberOfWomanVacancies||0)+(p.numberOfAnyGenderVacancies||0);
+  if(p.allowGender!=='Female'&&g!=='Жінки'&&m>0)M.add(+d);if(p.allowGender!=='Male'&&g!=='Чоловіки'&&w>0)W.add(+d)});
+  const f=x=>[...x].sort((a,b)=>a-b).map(k=>{const y=new Date(k);return y.getUTCDate()+'.'+String(y.getUTCMonth()+1).padStart(2,'0')}).join(', ');
+  const a=f(M),b=f(W);if(!a&&!b)return '';if(a===b)return 'Приїзд (чоловіки та жінки): '+a;
+  return 'Приїзд: '+[a?'чоловіки — '+a:'',b?'жінки — '+b:''].filter(Boolean).join('; ')};
  const out=D.map(j=>{
   const a=txt(j.advertisementHtml),d=txt(j.advertisementDetailsHtml);const A=sec(a),S=sec(d);
   const nameM=(j.advertisementHtml||'').match(/template-list-job-position-name'>([^<]*)</);const title=dec(nameM?nameM[1]:j.jobPositionName||'').trim();
@@ -67,12 +75,12 @@ window.__ewlBuild=async function(){
   const g=j.allowGender==='Female'?'Жінки':j.allowGender==='Male'?'Чоловіки':j.allowGender==='Any'?'Жінки та чоловіки':(!any&&wom&&!man)?'Жінки':(!any&&man&&!wom)?'Чоловіки':'Жінки та чоловіки';
   let age=null;const am=(A['вікові обмеження']||'').match(/(\d{2})\D+(\d{2})/);if(j.minAge&&j.maxAge)age=[j.minAge,j.maxAge];else if(am)age=[+am[1],+am[2]];
   const seats=P.reduce((s,p)=>s+(p.numberOfVacancies||0),0);
-  const dates=[...new Set(P.map(p=>p.projectEndDate).filter(Boolean).map(x=>new Date(x)).filter(x=>x>=today).sort((x,y)=>x-y).map(x=>x.getDate()+'.'+String(x.getMonth()+1).padStart(2,'0')))];
+  const trips=tripsOf(P,g);
   const rate=Math.max(0,...P.map(p=>g==='Жінки'?(p.rateForFemale||0):(p.rateForMale||0)));
   const r={id:'',src:'trello',corr:j.correlationId,jp:j.jobPositionId,title,_co:(j.orgUnitFriendlyName||'').trim(),_coFull:j.companyName,_about:full(S['про компанію'],400),country,city,_loc:full(A['локація'],100),_addr:full(S['адреса місця роботи'],200),
    salary:full(salLine,80),net:netInfo(salLine+'\n'+comment,salLine)||'',stud:(/студент/i.test(comment)&&/нетто|netto/i.test(comment))?1:'',
    hours:full(A['місячна кількість годин'],30).replace(/\s*-\s*/,'–'),contract:full(A['тип контракту'],60),
-   housing:clean(full(S['проживання'],700)),food:clean(full(S['харчування'],300)),who:g+(age?`, ${age[0]}–${age[1]} р.`:''),trips:dates.length?'Приїзд '+dates.join(', '):'',
+   housing:clean(full(S['проживання'],700)),food:clean(full(S['харчування'],300)),who:g+(age?`, ${age[0]}–${age[1]} р.`:''),trips,
    desc:clean(full([S['опис посади'],S["обов'язки"]].filter(Boolean).join(' '),900)),schedule:clean(full([S['система змін'],S['години роботи та графік']].filter(Boolean).join('. '),500)),night:full(S['нічні зміни'],200),
    transport:clean(full(S['транспорт до роботи'],500)),req:clean(full([S['вимоги'],S['умови на робочому місці']?'Умови роботи: '+S['умови на робочому місці']:''].filter(Boolean).join(' '),700)),
    perks:clean(full([S['пільги'],S['премії та фінансові надбавки']].filter(x=>x&&!NO.test(x.trim())).join(' '),900)),own:full(S['доплата за власне житло'],80),
