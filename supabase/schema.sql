@@ -966,6 +966,36 @@ alter table public.leads drop constraint if exists leads_status_check;
 alter table public.leads add constraint leads_status_check check (status in
   ('new','call','noans','wrote','contacted','dialog','waiting','age','novac','matched','departed','working','paid','rejected'));
 
+-- вік у роках із поля age («34», «34 роки», «05.03.1960», «1960-03-05»)
+create or replace function public.age_years(a text) returns int language plpgsql stable set search_path = public as $$
+declare y text; n text;
+begin
+  if a is null then return null; end if;
+  y := substring(a from '(19\d\d|20\d\d)');
+  if y is not null then return extract(year from now())::int - y::int; end if;
+  n := substring(a from '\d{1,3}');
+  return n::int;
+end $$;
+
+-- 62+ років → одразу статус «Не підходить за віком» (з 02.12.2026)
+create or replace function public.leads_age_auto() returns trigger language plpgsql set search_path = public as $$
+begin
+  if new.status in ('new', 'call') and coalesce(public.age_years(new.age), 0) >= 62 then new.status := 'age'; end if;
+  return new;
+end $$;
+drop trigger if exists leads_age_auto on public.leads;
+create trigger leads_age_auto before insert or update of age on public.leads for each row execute function public.leads_age_auto();
+
+-- один раз: усі наявні кандидати 62+, з якими ще не домовились про вакансію
+do $$
+begin
+  if not exists (select 1 from public.settings where key = 'age62_backfill') then
+    update public.leads set status = 'age'
+     where status in ('new', 'call', 'noans', 'wrote', 'contacted', 'dialog', 'waiting', 'novac') and coalesce(public.age_years(age), 0) >= 62;
+    insert into public.settings(key, value) values ('age62_backfill', now()::text);
+  end if;
+end $$;
+
 -- ============ Якість заявок → Meta (Conversions API для CRM) ============
 -- Функція meta-capi раз на 15 хв надсилає етапи (Lead / Contacted / Qualified / Departed / Working / Disqualified)
 -- для заявок з рекламних форм. Ключ — app_secrets.meta_capi_token.
