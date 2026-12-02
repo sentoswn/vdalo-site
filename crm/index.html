@@ -776,7 +776,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       var list = rr[0]; S.tasks = rr[1];
       S.leads = list;
       var cnt = {}; list.forEach(function(l){ cnt[l.status] = (cnt[l.status] || 0) + 1; });
-      var active = list.filter(function(l){ return l.status !== "rejected" && l.status !== "paid"; }).length;
+      var active = list.filter(function(l){ return l.status !== "rejected" && l.status !== "paid" && l.status !== "age"; }).length;
       var chips = '<button class="chip" data-f="active" aria-pressed="' + (S.filter === "active") + '">Активні<b>' + active + '</b></button>' +
         '<button class="chip" data-f="all" aria-pressed="' + (S.filter === "all") + '">Усі<b>' + list.length + '</b></button>' +
         LS.map(function(x){ return '<button class="chip" data-f="' + x[0] + '" aria-pressed="' + (S.filter === x[0]) + '">' + E(x[0] === "paid" ? "Оплачено" : x[1]) + '<b>' + (cnt[x[0]] || 0) + '</b></button>'; }).join("");
@@ -796,7 +796,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         if (S.own && S.mgr === "none" && mgrsOf(l).length) return false;
         if (S.own && S.mgr !== "all" && S.mgr !== "none" && !hasMgr(l, S.mgr)) return false;
         if (onlyNo) return false;
-        if (S.filter === "active" && (l.status === "rejected" || l.status === "paid")) return false;
+        if (S.filter === "active" && (l.status === "rejected" || l.status === "paid" || l.status === "age")) return false;
         if (S.filter !== "active" && S.filter !== "all" && l.status !== S.filter) return false;
         if (q) { var hay = [l.name, l.phone, l.vacancy_title, l.employer, l.manager_note, l.status_note, l.referrer && pname(l.referrer)].join(" ");
           if (hay.toLowerCase().indexOf(q) < 0 && !(window.VdaloSearch && VdaloSearch.match(hay, VdaloSearch.words(q)))) return false; }
@@ -1257,7 +1257,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       var rows = S.staff.map(function(p){
         var m = L.filter(function(l){ return hasMgr(l, p.id); });
         var od = tasks.filter(function(t){ return t.assignee_id === p.id && !t.done_at && t.due_at && new Date(t.due_at) < now; }).length;
-        return {p: p, n: m.length, act: m.filter(function(l){ return ["new", "call", "noans", "wrote", "contacted", "dialog", "waiting", "age", "novac", "matched"].indexOf(l.status) >= 0; }).length,
+        return {p: p, n: m.length, act: m.filter(function(l){ return ["new", "call", "noans", "wrote", "contacted", "dialog", "waiting", "novac", "matched"].indexOf(l.status) >= 0; }).length,
           dep: m.filter(reached).length, w: m.filter(workedF).length, paid: m.filter(function(l){ return l.status === "paid"; }).length,
           rej: m.filter(function(l){ return l.status === "rejected"; }).length, od: od,
           med: median(m.map(respMs).filter(function(x){ return x !== null; })),
