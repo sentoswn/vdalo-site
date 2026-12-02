@@ -779,7 +779,7 @@ create or replace function public.set_secret(p_key text, p_value text) returns v
 language plpgsql security definer set search_path = public as $$
 begin
   if not public.is_admin() then raise exception 'forbidden'; end if;
-  if p_key not in ('resend_api_key', 'meta_page_token') then raise exception 'unknown key'; end if;
+  if p_key not in ('resend_api_key', 'meta_page_token', 'meta_capi_token') then raise exception 'unknown key'; end if;
   insert into public.app_secrets(key, value, updated_at) values (p_key, trim(p_value), now())
   on conflict (key) do update set value = excluded.value, updated_at = now();
 end $$;
@@ -956,3 +956,24 @@ alter table public.leads add constraint leads_status_check check (status in
 alter table public.leads drop constraint if exists leads_status_check;
 alter table public.leads add constraint leads_status_check check (status in
   ('new','call','noans','wrote','contacted','dialog','waiting','age','novac','matched','departed','working','paid','rejected'));
+
+-- ============ Якість заявок → Meta (Conversions API для CRM) ============
+-- Функція meta-capi раз на 15 хв надсилає етапи (Lead / Contacted / Qualified / Departed / Working / Disqualified)
+-- для заявок з рекламних форм. Ключ — app_secrets.meta_capi_token.
+create table if not exists public.meta_capi_sent (
+  lead_id bigint not null references public.leads(id) on delete cascade,
+  stage   text not null,
+  sent_at timestamptz not null default now(),
+  primary key (lead_id, stage)
+);
+alter table public.meta_capi_sent enable row level security;   -- лише service role
+revoke all on public.meta_capi_sent from anon, authenticated;
+do $$
+begin
+  perform cron.unschedule(jobid) from cron.job where jobname = 'meta-capi';
+  perform cron.schedule('meta-capi', '*/15 * * * *',
+    $j$ select net.http_post(url := 'https://paifsxbbdnnctspowizy.supabase.co/functions/v1/meta-capi',
+         headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb) $j$);
+exception when others then
+  raise notice 'pg_cron/pg_net недоступні: %', sqlerrm;
+end $$;
