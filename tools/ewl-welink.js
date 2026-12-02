@@ -7,7 +7,7 @@
 //   2) await window.__ewlStep()     — повторювати, доки state !== 'done' (кожен виклик ~20 с)
 //   3) await window.__ewlBuild()    — window.__ew (масив вакансій), window.__eb64 (gzip+base64url)
 // Службові поля: corr (correlationId), jp (jobPositionId), _co/_coFull/_about/_loc/_addr, _e (оплата за кандидата
-// з платформи: rateForMale або rateForFemale для жіночих вакансій, максимум по приїздах), _seats (вільні місця).
+// з платформи: rateForMale або rateForFemale для жіночих вакансій, максимум по приїздах), _pd (оплата по кожній даті приїзду), _seats (вільні місця).
 (function(){
 window.__cap=window.__cap||{};
 if(!window.__ewlHooked){window.__ewlHooked=1;
@@ -78,6 +78,14 @@ window.__ewlBuild=async function(){
   const seats=P.reduce((s,p)=>s+(p.numberOfVacancies||0),0);
   const trips=tripsOf(P,g);
   const rate=Math.max(0,...P.map(p=>g==='Жінки'?(p.rateForFemale||0):(p.rateForMale||0)));
+  // _pd — оплата за кандидата окремо по кожній даті приїзду: [[YYYY-MM-DD, чоловіки zł, жінки zł, місць ч, місць ж], …]
+  const _pd=(()=>{const m=new Map();P.forEach(p=>{if(!p.projectEndDate)return;const d=new Date(p.projectEndDate);if(d<today)return;const v=p.vacancies||{};
+   const k=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');
+   const sm=v.currentNumberOfManAndAnyVacancies!=null?v.currentNumberOfManAndAnyVacancies:(p.numberOfManVacancies||0)+(p.numberOfAnyGenderVacancies||0);
+   const sw=v.currentNumberOfWomanAndAnyVacancies!=null?v.currentNumberOfWomanAndAnyVacancies:(p.numberOfWomanVacancies||0)+(p.numberOfAnyGenderVacancies||0);
+   const rm=g==='Жінки'||p.allowGender==='Female'?0:(p.rateForMale||0),rw=g==='Чоловіки'||p.allowGender==='Male'?0:(p.rateForFemale||0);
+   const o=m.get(k)||[k,0,0,0,0];o[1]=Math.max(o[1],Math.round(rm));o[2]=Math.max(o[2],Math.round(rw));o[3]+=rm?sm:0;o[4]+=rw?sw:0;m.set(k,o)});
+   return [...m.values()].filter(x=>x[1]||x[2]).sort((a,b)=>a[0]<b[0]?-1:1)})();
   const r={id:'',src:'trello',corr:j.correlationId,jp:j.jobPositionId,title,_co:(j.orgUnitFriendlyName||'').trim(),_coFull:j.companyName,_about:full(S['про компанію'],400),country,city,_loc:full(A['локація'],100),_addr:full(S['адреса місця роботи'],200),
    salary:full(salLine,80),net:netInfo(salLine+'\n'+comment,salLine)||'',stud:(/студент/i.test(comment)&&/нетто|netto/i.test(comment))?1:'',
    hours:full(A['місячна кількість годин'],30).replace(/\s*-\s*/,'–'),contract:full(A['тип контракту'],60),
@@ -85,7 +93,7 @@ window.__ewlBuild=async function(){
    desc:clean(full([S['опис посади'],S["обов'язки"]].filter(Boolean).join(' '),900)),schedule:clean(full([S['система змін'],S['години роботи та графік']].filter(Boolean).join('. '),500)),night:full(S['нічні зміни'],200),
    transport:clean(full(S['транспорт до роботи'],500)),req:clean(full([S['вимоги'],S['умови на робочому місці']?'Умови роботи: '+S['умови на робочому місці']:''].filter(Boolean).join(' '),700)),
    perks:clean(full([S['пільги'],S['премії та фінансові надбавки']].filter(x=>x&&!NO.test(x.trim())).join(' '),900)),own:full(S['доплата за власне житло'],80),
-   age:age||[18,55],_e:rate,_seats:seats,left:seats>=30?'30+':seats>0?String(seats):''};
+   age:age||[18,55],_e:rate,_pd,_seats:seats,left:seats>=30?'30+':seats>0?String(seats):''};
   ['housing','food','perks','transport','own'].forEach(k=>{if(NO.test((r[k]||'').trim())||/^0([.,]0+)?\s*(PLN|zł)?$/i.test(r[k]||''))r[k]=''});
   ['housing','food'].forEach(k=>{if(/^(так|tak)\.?$/i.test(r[k]))r[k]='Надається'});if(/^(так|tak)\.?$/i.test(r.transport))r.transport='Організований';
   Object.keys(r).forEach(k=>{if(r[k]===''||r[k]===false||r[k]==null)delete r[k]});return r});

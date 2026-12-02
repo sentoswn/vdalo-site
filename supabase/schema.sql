@@ -697,6 +697,7 @@ grant execute on function public.hot_order() to anon, authenticated;
 -- Щоденне завантаження сум із задачі оновлення вакансій (без входу в CRM): лише з секретним ключем.
 -- Тут зберігається тільки SHA-256 ключа; сам ключ — у налаштуваннях задачі.
 create extension if not exists pgcrypto with schema extensions;
+alter table public.vacancy_pay add column if not exists pay_dates jsonb;   -- оплата за кандидата по датах приїзду (EWL)
 create or replace function public.sync_vacancy_pay(p_token text, p_rows jsonb) returns integer
 language plpgsql security definer set search_path = public, extensions as $$
 begin
@@ -707,6 +708,9 @@ begin
   update public.vacancy_pay v set promo_pay = (x->>3)::int, promo_until = nullif(x->>4, '')::date,
          promo2_pay = nullif(x->>5, '')::int, promo2_until = nullif(x->>6, '')::date
     from jsonb_array_elements(p_rows) x where v.id = x->>0 and jsonb_array_length(x) > 3 and x->>3 is not null;
+  -- 8-й елемент: оплата по датах приїзду [[дата, чоловіки, жінки, місць ч, місць ж], …]
+  update public.vacancy_pay v set pay_dates = x->7
+    from jsonb_array_elements(p_rows) x where v.id = x->>0 and jsonb_array_length(x) > 7;
   return jsonb_array_length(p_rows);
 end $$;
 revoke all on function public.sync_vacancy_pay(text, jsonb) from public;

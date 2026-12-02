@@ -91,6 +91,7 @@ select.st{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:12px;pa
 .st-matched,.st-departed{background:#efe5ff;color:#5b2bb5}
 .st-working,.st-contract{background:#e2f5e9;color:var(--green)}
 .st-paid,.st-done{background:var(--green);color:#fff}
+.pdl{display:flex;flex-direction:column;align-items:flex-end;gap:1px;margin-top:3px;font-size:12px;color:var(--muted);font-weight:400}.pdl b{color:var(--ink);font-weight:600}dd .pdl{align-items:flex-start}
 .st-rejected{background:#f6e3e3;color:var(--red)}
 .money{font-weight:800;white-space:nowrap}
 .empty{padding:40px;text-align:center;color:var(--muted)}
@@ -1546,6 +1547,14 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
   function promoOn(p){ if (!p) return null; var t = new Date(), d = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
     if (p.promo_pay != null && (!p.promo_until || p.promo_until >= d)) return {pay: p.promo_pay, until: p.promo_until};
     if (p.promo2_pay != null && (!p.promo2_until || p.promo2_until >= d)) return {pay: p.promo2_pay, until: p.promo2_until}; return null; }
+  // оплата по датах приїзду (EWL): [[YYYY-MM-DD, чоловіки, жінки, місць ч, місць ж], …]
+  function pdRows(pd){ if (!Array.isArray(pd)) return []; var t = new Date(), d = t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2);
+    return pd.filter(function(r){ return r && r[0] >= d && (r[1] || r[2]); }); }
+  function pdSum(r){ var m = +r[1] || 0, w = +r[2] || 0, f = function(n){ return n.toLocaleString("uk-UA"); };
+    return m && w && m !== w ? "чол. " + f(m) + " / жін. " + f(w) + " zł" : f(m || w) + " zł" + (m && !w ? " (чол.)" : !m && w ? " (жін.)" : ""); }
+  function pdHtml(pd, full){ var rs = pdRows(pd); if (!rs.length) return "";
+    var show = full ? rs : rs.slice(0, 4), seats = function(r){ var a = []; if (r[1] && r[3]) a.push("ч " + r[3]); if (r[2] && r[4]) a.push("ж " + r[4]); return a.length ? " · місць: " + a.join(", ") : ""; };
+    return '<div class="pdl">' + show.map(function(r){ return '<span><b>' + E(dd2(r[0])) + '</b> — ' + E(pdSum(r)) + (full ? E(seats(r)) : '') + '</span>'; }).join("") + (rs.length > show.length ? '<span>ще ' + (rs.length - show.length) + ' дат…</span>' : '') + '</div>'; }
   function dd2(iso){ var a = String(iso).split("-"); return a.length === 3 ? a[2] + "." + a[1] : iso; }
   // Вставка акцій із повідомлення оператора: рядки «2183356 - Склад посылок - 1500 zł - приезд до 30.11»
   function parsePromos(txt){
@@ -1608,13 +1617,13 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         '<div class="card stat"><span>Вакансій із сумою</span><b>' + withPay.length + ' / ' + all.length + '</b></div></div>' +
         '<div class="bar"><input type="search" id="pq" placeholder="Пошук: посада, компанія, місто, №" value="' + E(S.payq || "") + '">' +
         chip("all", "Усі", all.length) + chip("hot", "Гарячі", cnt("hot")) + chip("trello", "Trello (EWL)", cnt("trello")) + chip("planfix", "Planfix (Gremi)", cnt("planfix")) + chip("none", "Без суми", cnt("none")) + '<button class="btn sm" id="promo-add">+ Акції з повідомлення</button></div>' +
-        '<p class="note" style="margin:-4px 0 12px">Скільки нам платять за кандидата, від більшого до меншого. Trello — автоматично щодня: множник із картки × 900 zł (чоловіки / усі) або × 600 zł (жінки), + бонус «Проєкту тижня». Planfix (Gremi) — автоматично за категорією: спеціалісти 1000 zł, м’ясо й риба 700 zł, склади та інше 500 zł (мінімальне відпрацювання 14 днів, виплати 15-го і 30-го). Акції вставляйте кнопкою «+ Акції з повідомлення» — вони діють до вказаної дати. Будь-яку суму можна змінити вручну (натисніть на рядок).' + (last ? ' Оновлено: ' + E(dt(last, true)) + '.' : '') + '</p>' +
+        '<p class="note" style="margin:-4px 0 12px">Скільки нам платять за кандидата, від більшого до меншого. EWL — автоматично щодня з платформи: окремо на кожну дату приїзду (під сумою — дата і скільки платять), велике число — максимум. Planfix (Gremi) — автоматично за категорією: спеціалісти 1000 zł, м’ясо й риба 700 zł, склади та інше 500 zł (мінімальне відпрацювання 14 днів, виплати 15-го і 30-го). Акції вставляйте кнопкою «+ Акції з повідомлення» — вони діють до вказаної дати. Будь-яку суму можна змінити вручну (натисніть на рядок).' + (last ? ' Оновлено: ' + E(dt(last, true)) + '.' : '') + '</p>' +
         '<div class="card"><table class="tbl"><thead><tr><th>#</th><th>Вакансія</th><th>Оператор</th><th>Заявок</th><th style="text-align:right">Нам платять</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(x, i){ var v = x.v, pf = v.src === "planfix";
           return '<tr class="row" data-pid="' + E(v.id) + '"><td class="hide-m">' + (i + 1) + '</td><td><b>' + E(v.title) + '</b>' + (v.hot ? ' <span class="st st-new">Гаряча</span>' : '') +
             '<small>' + E([v.company, v.city, v.country].filter(Boolean).join(" · ")) + '</small></td>' +
             '<td class="hide-m">' + (pf ? "Planfix (Gremi)" : v.src === "airtable" ? "Airtable (Job Impuls)" : "Trello (EWL)") + '<small>№' + E(v.id) + '</small></td><td class="hide-m">' + (x.n || "—") + '</td>' +
-            '<td style="text-align:right;white-space:nowrap"><b>' + (x.pay == null ? '—' : x.pay.toLocaleString("uk-UA") + ' zł') + '</b>' + (x.p.bonus_note ? ' <button type="button" class="binfo" title="' + E(x.p.bonus_note) + '" data-binfo>i</button><div class="bnote" hidden>' + E(x.p.bonus_note) + '</div>' : '') + (x.promo ? '<small style="color:var(--red)">акція' + (x.promo.until ? ' до ' + E(dd2(x.promo.until)) : '') + '</small>' : '') + (x.manual ? '<small>вручну</small>' : '') + (x.p.note ? '<small>' + E(x.p.note) + '</small>' : '') + '</td></tr>';
+            '<td style="text-align:right;white-space:nowrap"><b>' + (x.pay == null ? '—' : x.pay.toLocaleString("uk-UA") + ' zł') + '</b>' + (x.p.bonus_note ? ' <button type="button" class="binfo" title="' + E(x.p.bonus_note) + '" data-binfo>i</button><div class="bnote" hidden>' + E(x.p.bonus_note) + '</div>' : '') + pdHtml(x.p.pay_dates) + (x.promo ? '<small style="color:var(--red)">акція' + (x.promo.until ? ' до ' + E(dd2(x.promo.until)) : '') + '</small>' : '') + (x.manual ? '<small>вручну</small>' : '') + (x.p.note ? '<small>' + E(x.p.note) + '</small>' : '') + '</td></tr>';
         }).join("") : '<tr><td colspan="5" class="empty">Нічого не знайдено</td></tr>') + '</tbody></table></div>';
       var pq = document.getElementById("pq"); if (S.payPos != null) { pq.focus(); pq.setSelectionRange(S.payPos, S.payPos); S.payPos = null; }
       pq.oninput = function(){ S.payq = pq.value; S.payPos = pq.selectionStart; rPay(); };
@@ -1652,7 +1661,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
     openDrawer('<div class="dh"><h2>' + E(v.title) + '</h2><button class="btn ghost sm" data-x>✕</button></div><div class="db">' +
       '<dl class="kv"><dt>Оператор</dt><dd>' + (v.src === "planfix" ? '<a href="https://gremi.planfix.com/task/' + E(v.id) + '" target="_blank" rel="noopener">Planfix (Gremi) №' + E(v.id) + '</a>' : v.src === "airtable" ? '<a href="https://airtable.com/apppPRkm823aUVQCv/shr2m2g0K2zcZLpo0/tblFIwc2PUVAREP3Q" target="_blank" rel="noopener">Airtable (Job Impuls) №' + E(v.id) + '</a>' : 'Trello (EWL) №' + E(v.id)) + '</dd>' +
       '<dt>Компанія</dt><dd>' + E(v.company || "—") + '</dd><dt>Де</dt><dd>' + E([v.city, v.country].filter(Boolean).join(", ") || "—") + '</dd>' +
-      (x.p.bonus_note ? '<dt>Дод. бонуси</dt><dd>' + E(x.p.bonus_note) + '</dd>' : '') + '<dt>Автоматично</dt><dd>' + (x.p.pay_auto != null ? E(x.p.pay_auto) + ' zł' : '—') + '</dd><dt>Сторінка</dt><dd><a href="/vakansii/' + E(v.id) + '/" target="_blank">відкрити на сайті</a></dd></dl>' +
+      (x.p.bonus_note ? '<dt>Дод. бонуси</dt><dd>' + E(x.p.bonus_note) + '</dd>' : '') + '<dt>Автоматично</dt><dd>' + (x.p.pay_auto != null ? E(x.p.pay_auto) + ' zł' : '—') + '</dd>' + (pdRows(x.p.pay_dates).length ? '<dt>По датах приїзду</dt><dd>' + pdHtml(x.p.pay_dates, true) + '</dd>' : '') + '<dt>Сторінка</dt><dd><a href="/vakansii/' + E(v.id) + '/" target="_blank">відкрити на сайті</a></dd></dl>' +
       '<div class="fld"><label>Сума за кандидата вручну, zł (порожньо — брати автоматичну)</label><input id="pay-m" type="number" min="0" step="50" value="' + (x.p.pay_manual != null ? E(x.p.pay_manual) : "") + '"></div>' +
       '<div class="fld"><label>Акція, zł</label><input id="pay-pp" type="number" min="0" step="50" value="' + (x.p.promo_pay != null ? E(x.p.promo_pay) : "") + '"></div>' +
       '<div class="fld"><label>Акція діє до (включно)</label><input id="pay-pu" type="date" value="' + E(x.p.promo_until || "") + '"></div>' +
