@@ -659,7 +659,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
     Promise.all(jobs).then(function(r){
       S.leads = r[0]; S.tasks = r[1];
       badge("n-leads", r[0].filter(function(x){ return x.status === "new" && (S.own ? !x.manager_id : true); }).length);
-      var late = r[0].filter(function(x){ return x.status === "new" && (x.manager_id === S.me.id || (S.own && !x.manager_id)) && Date.now() - waitStart(x) > 15 * 6e4; }).length;
+      var late = r[0].filter(function(x){ return x.status === "new" && (x.manager_id === S.me.id || (S.own && !x.manager_id)) && Date.now() - waitStart(x) > NEW_RED; }).length;
       var nb = document.getElementById("n-leads"); if (late) { nb.hidden = false; nb.style.background = "var(--red)"; nb.title = late + " чекають понад 15 хв"; } else nb.style.background = "";
       var eod = new Date(); eod.setHours(23, 59, 59, 999);
       badge("n-tasks", r[1].filter(function(t){ return !t.done_at && t.due_at && new Date(t.due_at) <= eod && t.assignee_id === S.me.id; }).length);
@@ -678,14 +678,15 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
 
   /* ================= Кандидати ================= */
   var STALE = ["call", "noans", "wrote", "contacted", "dialog", "waiting"], STALE_MS = 3 * 36e5;   // «На зв’язку», «Діалог», «Чекає вакансію»: без змін 3 год — червоне
+  var NEW_WARN = 5 * 6e4, NEW_RED = 30 * 6e4;   // нова заявка: 5 хв — жовта, 30 хв — червона
   function isWarn(l){ return l.status === "wrote"; }   // «Написали — чекаємо відповіді»: через 3 год — жовте, не червоне
   function staleMs(l){ return STALE.indexOf(l.status) >= 0 ? Date.now() - new Date(l.status_at || l.updated_at || l.created_at).getTime() : 0; }
   function waitBadge(l){
     var sm = staleMs(l);
     if (sm) return '<small style="color:' + (sm > STALE_MS ? (isWarn(l) ? "#a16207" : "var(--red)") : "var(--muted)") + ';font-weight:700">' + (sm > STALE_MS ? ic("clock", "xs") + " без змін " : "у статусі ") + E(mins(sm)) + '</small>';
     if (l.status !== "new" || (S.own && !l.manager_id && false)) return "";
-    var w = Date.now() - waitStart(l), late = w > 15 * 6e4;
-    return '<small style="color:' + (late ? "var(--red)" : "var(--muted)") + ';font-weight:700">' + (late ? ic("clock", "xs") + " " : "") + 'чекає ' + E(mins(w)) + '</small>';
+    var w = Date.now() - waitStart(l), late = w > NEW_RED, soon = w > NEW_WARN;
+    return '<small style="color:' + (late ? "var(--red)" : soon ? "#a16207" : "var(--muted)") + ';font-weight:700">' + (late || soon ? ic("clock", "xs") + " " : "") + 'чекає ' + E(mins(w)) + '</small>';
   }
   // «Відмова» — одразу причина: готові варіанти або своя
   var AGE_R = "Не підходить за віком";
@@ -812,7 +813,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       var today = new Date(); today.setHours(0, 0, 0, 0); var mon = new Date(today.getFullYear(), today.getMonth(), 1);
       var mineL = S.own ? list : list.filter(function(l){ return hasMgr(l, S.me.id); });
       var nNew = mineL.filter(function(l){ return new Date(l.created_at) >= today; }).length;
-      var nWait = mineL.filter(function(l){ return l.status === "new" && Date.now() - waitStart(l) > 15 * 6e4; }).length;
+      var nWait = mineL.filter(function(l){ return l.status === "new" && Date.now() - waitStart(l) > NEW_RED; }).length;
       var eod = new Date(); eod.setHours(23, 59, 59, 999);
       var nTask = (S.tasks || []).filter(function(t){ return !t.done_at && t.due_at && new Date(t.due_at) <= eod && t.assignee_id === S.me.id; }).length;
       var nWin = mineL.filter(function(l){ return (l.status === "working" || l.status === "paid") && new Date(l.updated_at || l.created_at) >= mon; }).length;
@@ -828,7 +829,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         '<div id="bulk"></div>' +
         '<div class="card"><table class="tbl lt"><thead><tr><th class="ck"><input type="checkbox" class="ck" id="ck-all" title="Вибрати всіх"></th><th>Дата</th><th>Кандидат</th><th><button type="button" class="thf' + (S.vacF ? ' on' : '') + '" id="vac-f" title="Показати кандидатів на конкретну вакансію">' + (S.vacF ? E(S.vacF.length > 28 ? S.vacF.slice(0, 27) + "…" : S.vacF) : "Вакансія") + ' ▾</button>' + (S.vacF ? '<button type="button" class="thx" id="vac-x" title="Скинути">✕</button>' : '') + '</th><th>Канал</th>' + (S.own ? '<th>Менеджер</th>' : '') + '<th>Статус</th><th class="nt-h">Примітки</th><th class="tk-h">Задачі</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(l){
-          return '<tr class="row' + (taskOverdue(l) || (staleMs(l) > STALE_MS && !isWarn(l)) || (l.status === "new" && Date.now() - waitStart(l) > 15 * 6e4) ? " stale" : isWarn(l) && staleMs(l) > STALE_MS ? " warn" : "") + '" data-id="' + l.id + '"><td class="ck"><input type="checkbox" class="ck" data-ck="' + l.id + '"' + (S.sel[l.id] ? " checked" : "") + '></td><td class="hide-m">' + E(dt(l.created_at, true)) + '</td>' +
+          return '<tr class="row' + (taskOverdue(l) || (staleMs(l) > STALE_MS && !isWarn(l)) || (l.status === "new" && Date.now() - waitStart(l) > NEW_RED) ? " stale" : (isWarn(l) && staleMs(l) > STALE_MS) || (l.status === "new" && Date.now() - waitStart(l) > NEW_WARN) ? " warn" : "") + '" data-id="' + l.id + '"><td class="ck"><input type="checkbox" class="ck" data-ck="' + l.id + '"' + (S.sel[l.id] ? " checked" : "") + '></td><td class="hide-m">' + E(dt(l.created_at, true)) + '</td>' +
             '<td class="c-who"><div class="who">' + avatar(l.name) + '<div><b>' + E(l.name) + (l.age ? '<span class="age">, ' + E(ageTxt(l.age)) + '</span>' : '') + ' <span class="lno">№' + l.id + '</span></b><small>' + ((l.phone || "").replace(/\D/g, "").length >= 9 ? '<a class="tel" href="tel:' + E((l.phone || "").replace(/[^\d+]/g, "")) + '" title="Подзвонити">' + E(l.phone) + '</a>' : E(l.phone)) + (l.who ? " · " + E(whoTxt(l)) : "") + '</small></div></div></td>' +
             '<td class="hide-m c-vac">' + E((l.vacancy_title || "Будь-яка").replace(/ · Оператор: .*$/, "")) + opBadge(l) + (l.employer ? '<small>' + E(l.employer) + '</small>' : "") + '</td>' +
             '<td class="hide-m c-ch">' + chBadge(l) + (l.referrer ? '<small>від ' + E(pname(l.referrer)) + '</small>' : "") + '</td>' +
@@ -1268,7 +1269,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
           rej: m.filter(function(l){ return l.status === "rejected"; }).length, od: od,
           med: median(m.map(respMs).filter(function(x){ return x !== null; })),
           fast: (function(){ var a = m.map(respMs).filter(function(x){ return x !== null; }); return a.length ? Math.round(a.filter(function(x){ return x <= 15 * 6e4; }).length / a.length * 100) + "%" : "—"; })(),
-          waiting: m.filter(function(l){ return l.status === "new" && Date.now() - waitStart(l) > 15 * 6e4; }).length};
+          waiting: m.filter(function(l){ return l.status === "new" && Date.now() - waitStart(l) > NEW_RED; }).length};
       }).sort(function(a, b){ return b.w - a.w || b.n - a.n; });
       var un = L.filter(function(l){ return !mgrsOf(l).length; }).length;
       var bonusAcc = ledger.filter(function(g){ return g.kind === "bonus" && inR(g.created_at); }).reduce(function(a, g){ return a + g.amount; }, 0);
