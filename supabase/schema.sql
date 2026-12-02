@@ -887,9 +887,8 @@ end $$;
 
 create or replace function public.lead_start_tasks(lid bigint, who uuid, t0 timestamptz default now()) returns void language plpgsql security definer set search_path = public as $$
 begin
-  -- нова заявка: лише одна стартова задача — подзвонити (з 23.11.2026)
-  insert into public.tasks(title, lead_id, assignee_id, due_at, note) values
-    ('Зателефонувати / написати', lid, who, t0 + interval '15 minutes', 'Набір «Новий кандидат»');
+  -- з 02.12.2026 нові заявки створюються без автоматичних задач
+  return;
 end $$;
 revoke all on function public.lead_start_tasks(bigint, uuid, timestamptz) from public, anon, authenticated;
 
@@ -931,6 +930,16 @@ begin
      where done_at is null and created_by is null and note = 'Набір «Новий кандидат»'
        and title in ('Надіслати 2–3 вакансії', 'Нагадати, якщо не відповів');
     insert into public.settings(key, value) values ('start_tasks_cleanup_2311', now()::text);
+  end if;
+end $$;
+
+-- один раз (02.12.2026): прибрати всі автоматичні задачі «Зателефонувати / написати»
+do $$
+begin
+  if not exists (select 1 from public.settings where key = 'start_tasks_cleanup_0212') then
+    delete from public.tasks
+     where created_by is null and note = 'Набір «Новий кандидат»' and title = 'Зателефонувати / написати';
+    insert into public.settings(key, value) values ('start_tasks_cleanup_0212', now()::text);
   end if;
 end $$;
 
