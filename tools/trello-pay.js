@@ -19,7 +19,7 @@
     const base = g === 'w' ? 600 : 900, bonus = list.startsWith('ПРОЄКТ') ? (g === 'w' ? 200 : 300) : 0;
     const per = new Map(), all = [];
     for (const x of c.name.matchAll(/(\d{1,2})\.(\d{1,2})(?:\.\d{2,4})?\s*\(\s*множ\.?\s*(\d+(?:[.,]\d+)?)\s*\)/gi)) {
-      const d = new Date(today.getFullYear(), +x[2] - 1, +x[1]); if (d - today < -60 * 864e5) d.setFullYear(d.getFullYear() + 1);
+      const d = new Date(today.getFullYear(), +x[2] - 1, +x[1]); if (d.getMonth() < 3 && today.getMonth() > 8) d.setFullYear(d.getFullYear() + 1); // грудень → січень–березень наступного року
       const pay = Math.round(num(x[3]) * base + bonus); all.push(pay);
       const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
       if (d >= today) per.set(k, Math.max(per.get(k) || 0, pay));
