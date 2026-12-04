@@ -406,13 +406,18 @@ def stud_html(v, long=False):
     return f'<p class="stud"><svg class="i"><use href="#i-grad"/></svg><span>{txt}</span></p>'
 
 
+def vdesc_short(s, n=140):
+    """Короткий опис вакансії для картки (той самий спосіб і для перекладів — щоб збігався цілим текстом)."""
+    return re.sub(r"[,;.\s]+$", "", re.sub(r"\s+", " ", str(s))[:n]).strip()
+
+
 def card(v):
     u = vurl(v)
     return ('<article class="vac">'
             f'<div class="vac-top">{flag(v["_cc"])}<span class="loc">{loc(v)}</span>{"<span class=\"badge\">Гаряча</span>" if v.get("hot") else ""}</div>'
             f'<h3><a href="{u}" data-vid="{esc(v["id"])}">{esc(v["title"])}</a></h3>'
             + (f'<p class="co-line"><svg class="i"><use href="#i-bld"/></svg>{esc(v["company"])}</p>' if v.get("company") else "")
-            + (f'<p class="vdesc">{esc(re.sub(r"[,;.\s]+$", "", re.sub(r"\s+", " ", str(v["desc"])))[:140])}</p>' if v.get("desc") else "")
+            + (f'<p class="vdesc">{esc(vdesc_short(v["desc"]))}</p>' if v.get("desc") else "")
             + money_html(v)
             + stud_html(v)
             + card_facts(v)
@@ -1570,6 +1575,16 @@ def main():
             if len(k) <= 60 and k not in d:
                 d[k] = v
         frozen = set(x for x in i18n.desc_texts(items) if x not in ex)
+        # короткі описи в картках (/statti/, посадкові): або повний переклад, обрізаний так само, або оригінал —
+        # без часткової підстановки окремих слів словника
+        for x in i18n.desc_texts(items):
+            sx = vdesc_short(x)
+            if sx == x or not i18n.CYR.search(sx):
+                continue
+            if x in ex:
+                ex[sx] = vdesc_short(ex[x])
+            else:
+                frozen.add(sx)
         tr = i18n.Tr(d, lang, ex, frozen)
         ldir = os.path.join(ROOT, lang)
         if os.path.isdir(ldir):
