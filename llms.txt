@@ -79,6 +79,8 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 - [Робота через агенцію тимчасової праці в Польщі: хто платить, які права і ліміт 18 місяців](https://vdalo-robota.com.ua/statti/robota-cherez-ahentsiiu-tymchasovoi-pratsi/): Робота через агенцію в Польщі: хто ваш роботодавець, трудовий договір чи zlecenie, рівна оплата з працівниками заводу, ліміт 18 місяців, відпустка.
 - [Świadectwo pracy: що це, коли його мають видати і як виправити помилку](https://vdalo-robota.com.ua/statti/svidotstvo-pratsi-swiadectwo-pracy/): Świadectwo pracy (свідоцтво праці) в Польщі: коли роботодавець має його видати, що перевірити, як виправити помилку за 14 днів і навіщо воно потрібне.
 - [Випробувальний термін у Польщі (okres próbny): скільки триває і як звільняють](https://vdalo-robota.com.ua/statti/vyprobuvalnyi-termin-v-polshchi/): Випробувальний термін у Польщі: 1, 2 чи 3 місяці, строк попередження 3 дні, тиждень або 2 тижні, ваші права на umowa na okres próbny і що буде після неї.
+- [Медогляд (badania wstępne) і інструктаж BHP перед роботою в Польщі](https://vdalo-robota.com.ua/statti/medohliad-i-bhp-pered-robotoiu/): Медогляд перед роботою в Польщі: хто направляє й платить, коли висновок від старої роботи ще діє (30 днів), як проходить інструктаж BHP і що на zleceniu.
+- [Добровільне страхування NFZ для українців, які не працюють: ціна й умови](https://vdalo-robota.com.ua/statti/dobrovilne-strakhuvannia-nfz/): Добровільне страхування NFZ: 844,77 zł на місяць у IV кварталі 2026, додаткова оплата за перерву, як застрахувати батьків через родину чи пенсію.
 
 ## Інші мови
 - [Русская версия](https://vdalo-robota.com.ua/ru/)
