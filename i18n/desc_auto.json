@@ -129,6 +129,11 @@
 "pl": "04:00 - 12:00, 10:00 - 22:00. Grafik zmian ustalany jest z 2-tygodniowym wyprzedzeniem. Praca w systemie dwuzmianowym z rotacją (zmiana co 2 tygodnie). Dzienna liczba godzin pracy: 8–12 godzin. Ilość dni roboczych w tygodniu: 6 dni (od poniedziałku do soboty).",
 "ru": "04:00 – 12:00, 10:00 – 22:00. График перемен составляется за 2 недели вперед. Работа в двухсменной системе с ротацией (смена каждые 2 недели). Количество рабочих часов в день: 8–12 часов. Количество рабочих дней в неделю: 6 дней (с понедельника по субботу)."
 },
+"04:00 - 16:00, 06:00 - 14:00, 08:00 - 20:00, 10:00 - 18:00. Відділ сортування: Зміна: 06:00–14:00 (30 хв неоплачуваної перерви) З жовтня: 04:00–16:00 (11 год 10 хв, дві неоплачувані перерви по 20 хв) 6 днів на тиждень — з неділі по п’ятницю. Відділ пакування: Зміна: 10:00–18:00 — 7 год 30 хв (30 хв неоплачуваної перерви) З жовтня: 08:00–20:00 (11 год 10 хв, дві неоплачувані перерви по 20 хв) 6 днів на тиждень — з неділі по п’ятницю. Можлива зміна графіка відповідно до вимог клієнта. Розклад…": {
+"en": "04:00 - 16:00, 06:00 - 14:00, 08:00 - 20:00, 10:00 - 18:00. Sorting department: Shift: 06:00–14:00 (30 min unpaid break) From October: 04:00–16:00 (11 h 10 min, two unpaid breaks of 20 min each) 6 days a week — from Sunday to Friday. Packaging department: Shift: 10:00-18:00 - 7 h 30 min (30 min unpaid break) From October: 08:00-20:00 (11 h 10 min, two unpaid breaks of 20 min each) 6 days a week - from Sunday to Friday. It is possible to change the schedule according to the client's requirements. Schedule…",
+"pl": "04:00 - 16:00, 06:00 - 14:00, 08:00 - 20:00, 10:00 - 18:00. Sortownia: Zmiana: 06:00–14:00 (30 min bezpłatna przerwa) Od października: 04:00–16:00 (11 h 10 min, dwie bezpłatne przerwy po 20 min) 6 dni w tygodniu — od niedzieli do piątku. Dział pakowania: Zmiana: 10:00-18:00 - 7 h 30 min (30 min bezpłatna przerwa) Od października: 08:00-20:00 (11 h 10 min, dwie bezpłatne przerwy po 20 min) 6 dni w tygodniu - od niedzieli do piątku. Istnieje możliwość zmiany harmonogramu zgodnie z wymaganiami klienta. Harmonogram…",
+"ru": "04:00 – 16:00, 06:00 – 14:00, 08:00 – 20:00, 10:00 – 18:00. Отдел сортировки: Изменение: 06:00–14:00 (30 мин неоплачиваемого перерыва) С октября: 04:00–16:00 (11 ч 10 мин, два неоплачиваемых перерыва по 20 мин) 6 дней в неделю — с воскресенья по пятницу. Отдел упаковки: Изменение: 10:00-18:00 - 7 ч 30 мин (30 мин неоплачиваемого перерыва) С октября: 08:00-20:00 (11 ч 10 мин, два неоплачиваемых перерыва по 20 мин) 6 дней в неделю - с воскресенья по пятницу. Возможно изменение графика в соответствии с требованиями клиента. Расписание…"
+},
 "04:00 - 16:00, 16:00 - 04:00. З понеділка по суботу. Работа по 12 годин. Перерва: 1 раз на 20-25 хвилин;": {
 "en": "04:00 - 16:00, 16:00 - 04:00. From Monday to Saturday. Work for 12 hours. Break: 1 time for 20-25 minutes;",
 "pl": "04:00 - 16:00, 16:00 - 04:00. Od poniedziałku do soboty. Pracuj przez 12 godzin. Przerwa: 1 raz na 20-25 minut;",
@@ -308,6 +313,11 @@
 "en": "06:00 - 14:00, 13:00 - 22:00, 13:00 - 00:00. Schedule: From Monday to Friday, 8-12 hours in 2 shifts Saturday 8-hour shift First shift: from 6:00 to 14:00 Second shift: from 13:00 to 22:00 or from 13:00 to 24:00 Shift work is possible.",
 "pl": "06:00 - 14:00, 13:00 - 22:00, 13:00 - 00:00. Grafik: Od poniedziałku do piątku 8-12 godzin na 2 zmiany Sobota 8-godzinna zmiana Pierwsza zmiana: od 6:00 do 14:00 Druga zmiana: od 13:00 do 22:00 lub od 13:00 do 24:00 Istnieje możliwość pracy zmianowej.",
 "ru": "06:00 – 14:00, 13:00 – 22:00, 13:00 – 00:00. График: С понедельника по пятницу, 8-12 часов в 2 смены Суббота 8-часовая смена Первая смена: с 6:00 до 14:00 Вторая смена: с 13:00 до 22:00 или с 13:00 до 24:00 Возможна сдельная работа."
+},
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - 3 зміни по 8 годин перерва 20 хв. на 8 годин праці+ додатково 10 хв. при праці 12 год.": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - 3 shifts of 8 hours with a break of 20 minutes. for 8 hours of work + additional 10 min. at work 12 hours",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - 3 zmiany po 8 godzin z przerwą 20 minut. za 8 godzin pracy + dodatkowe 10 min. w pracy 12 godzin",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - 3 смены по 8 часов перерыв 20 мин. на 8 часов труда+ дополнительно 10 мин. при труде 12 час."
 },
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Робота з понеділка по п’ятницю по 8 або 12 годин залежно від кількості замовлень У разі великих замовлень можлива робота в суботу (лише перша та друга зміни) Початок робочого тижня: понеділок з 6:00 Нічна зміна з понеділка на неділю починається о 22:00. Перерви оплачуються: на денних змінах є 2 перерви протягом зміни, загальний час 30 хвилин на нічних змінах перерва 25 хвилин + додаткові 15 хвилин на каву. Графік: не є постійним, складається щодня…": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Work from Monday to Friday for 8 or 12 hours depending on the number of orders In case of large orders Saturday work is possible (first and second shifts only) Start of the working week: Monday from 6:00 a.m. Night shift from Monday to Sunday starts at 10:00 p.m. Breaks are paid: on day shifts there are 2 breaks during the shift, total time 30 minutes on night shifts a break of 25 minutes + an additional 15 minutes for coffee. The schedule: is not permanent, it is made up every day...",
@@ -1464,6 +1474,11 @@
 "pl": "5-6 dni w tygodniu, od poniedziałku do niedzieli, według ustalonego harmonogramu. Zmiany 12-godzinne: 07:00-19:00 i 19:00-07:00. Przerwa na lunch trwa 45 minut i jest zwykle podzielona na 20 i 25 minut. Dodatkowo przewidziano 15 minut na potrzeby fizjologiczne. Opuszczanie miejsca pracy jest dozwolone wyłącznie za zgodą brygadzisty lub kierownika. Usługi dodatkowe i konserwacja: Inspekcja sanitarna – 200 zł.",
 "ru": "5–6 дней в неделю, с понедельника по воскресенье, по установленному графику. Изменения по 12 часов: 07:00–19:00 и 19:00–07:00. Обеденный перерыв – 45 минут, обычно разделен на 20 и 25 минут. Дополнительно 15 минут на физиологические потребности. Покидать рабочее место разрешено только с разрешения бригадира или руководителя. Дополнительные услуги и содержание: Санитарный осмотр - 200 PLN."
 },
+"5–6 днів на тиждень, по 8-12 годин (робота у вихідні дні теж може бути), Вихідні — плаваючі, графік складається щотижня, Зміни виставляють по графіку підприємства між 06:00 та 00:00. Тобто можуть бути зміни приблизно 6-14, 8-16, 10-18 і тд": {
+"en": "5-6 days a week, 8-12 hours each (work on weekends can also be), Weekends are floating, the schedule is made weekly, Shifts are posted according to the company's schedule between 06:00 and 00:00. That is, there may be changes approximately 6-14, 8-16, 10-18, etc",
+"pl": "5-6 dni w tygodniu po 8-12 godzin każdy (może być również praca w weekendy), Weekendy są zmienne, grafik ustalany jest tygodniowo, Zmiany wystawiane są według grafiku firmy w godzinach 06:00 - 00:00. Oznacza to, że mogą wystąpić zmiany około 6-14, 8-16, 10-18 itd.",
+"ru": "5–6 дней в неделю, по 8-12 часов (работа в выходные дни тоже может быть), Выходные — плавающие, график составляется еженедельно, Изменения выставляют по графику предприятия между 06:00 и 00:00. То есть могут быть изменения примерно 6-14, 8-16, 10-18 и тд."
+},
 "5–6 робочих днів на тиждень; Тривалість робочого дня — 8–10 годин; Початок роботи може бути о 08:00, 15:00, 18:00 або 20:00. Перерва: одна перерва тривалістю 15 хвилин. Додаткові послуги та утримання: Відрахування за проходження санітарного огляду — 195 PLN.": {
 "en": "5-6 working days per week; The duration of the working day is 8–10 hours; The start of work can be at 08:00, 15:00, 18:00 or 20:00. Break: one break lasting 15 minutes. Additional services and maintenance: Deduction for passing a sanitary inspection — PLN 195.",
 "pl": "5-6 dni roboczych w tygodniu; Długość dnia pracy wynosi 8–10 godzin; Rozpoczęcie pracy może nastąpić o godzinie 08:00, 15:00, 18:00 lub 20:00. Przerwa: jedna przerwa trwająca 15 minut. Usługi dodatkowe i utrzymanie: Odliczenie za przejście kontroli sanitarnej – 195 zł.",
@@ -1864,6 +1879,11 @@
 "pl": "Do dyspozycji duża jadalnia, kuchenki mikrofalowe, lodówki, automaty z obiadami i napojami",
 "ru": "Есть большая столовая Микроволновки, холодильники Автоматы с обедами и напитками"
 },
+"Є відділ сервіс (обслуговування каси+макдрайв, приготування напоїв, морозива), І кухня, Допомога у приготуванні бургерів і додаків (різні становиська, всьому навчають), Підтримка чистоти на роботі, Ставити можуть на різні відділи": {
+"en": "There is a service department (cashier service + Mcdrive, preparation of drinks, ice cream), and a kitchen, Help in the preparation of burgers and side dishes (different positions, everything is taught), Maintaining cleanliness at work, You can be assigned to different departments",
+"pl": "Na miejscu znajduje się dział obsługi (obsługa kasjerska + Mcdrive, przygotowywanie napojów, lodów) oraz kuchnia, Pomoc w przygotowaniu burgerów i dodatków (różne stanowiska, wszystkiego się uczy), Utrzymanie czystości w pracy, Można przydzielać Cię do różnych działów",
+"ru": "Есть отдел сервис (обслуживание кассы+макдрайв, приготовление напитков, мороженого), И кухня, Помощь в приготовлении бургеров и прибавок (разные положения, всему обучают), Поддержка чистоты на работе, Ставить могут на разные отделы"
+},
 "Є два основні відділи: первинна обробка птиці та розбирання, первинна обробка птиці, чоловіки — підвішування живих курей за лапи на машину. + премії, жінки — відділення печінки від жовчного міхура та очищення шлунків (очищення шлунків відбувається автоматично за допомогою машини), Розбирання, чоловіки — відділ WAGI-HAKI (HAKI — підвішування тушок курей на лінію, WAGI — зважування вже розібраних частин курки). Потрібні фізично сильні чоловіки, жінки — розбирання поділяється на два основні відділи, загальний — сортування та фасування частин курки, відділ крил — фасування крил за якістю, робота на машині, яка розрізає крила (kolo), — укладання крил у машину, тому потрібні хороші мануальні навички, Навчання — перші три тижні": {
 "en": "There are two main departments: primary processing of poultry and disassembly, primary processing of poultry, men - hanging live chickens by their feet on the machine. + prizes, women — separating the liver from the gall bladder and cleaning the stomachs (cleaning the stomachs is done automatically with the help of a machine), Dissection, men — the WAGI-HAKI department (HAKI — hanging chicken carcasses on a line, WAGI — weighing already disassembled chicken parts). Physically strong men, women needed - Disassembly is divided into two main departments, General - Sorting and packing chicken parts, Wing department - Packing wings according to quality, Working on the machine that cuts the wings (kolo), - Stacking the wings in the machine, so good manual skills are required, Training - First three weeks",
 "pl": "Istnieją dwa główne działy: wstępna obróbka drobiu i demontaż, podstawowa obróbka drobiu, mężczyźni - wieszanie żywych kurczaków za nogi na maszynie. + nagrody, kobiety — oddzielanie wątroby od pęcherzyka żółciowego i oczyszczanie żołądków (czyszczenie żołądków odbywa się automatycznie przy pomocy maszyny), Sekcja, mężczyźni — dział WAGI-HAKI (HAKI — wieszanie tuszek kurczaków na linie, WAGI — ważenie już rozebranych części kurczaków). Silni fizycznie mężczyźni, potrzebne kobiety - Demontaż jest podzielony na dwa główne działy, Ogólne - sortowanie i pakowanie części kurczaków, Dział skrzydeł - Pakowanie skrzydeł według jakości, Praca na maszynie przecinającej skrzydełka (kolo), - Układanie skrzydełek w maszynie, dlatego wymagane są dobre umiejętności manualne, Szkolenie - Pierwsze trzy tygodnie",
@@ -2169,6 +2189,11 @@
 "pl": "Mile widziane doświadczenie w pracy na stanowisku szlifierza, minimum znajomość języka polskiego (rozumiem, odpowiadam)",
 "ru": "Желательно опыт работы шлифером, Минимальный польский язык (понимать, отвечать)"
 },
+"Бажано мати досвід роботи на складі, бажано у сфері e-commerce; Бажано володіння навичками роботи з комп’ютером, сканером та основними складськими системами; готовність працювати позмінно; до 45 років Умови роботи: Робота при температурі від 14 до 25 градусів Заборонено приносити особисті речі На робочому місці забороняється мати при собі: будь-які сторонні предмети в кишенях. телефон, годинник та навушники; сигарети, у тому числі електронні. будь-які прикраси. Прикраси. Заборонено зовнішні або приховані пірсинг (у пупку/язику/вухах). заплетене волосся облягаючий одяг Усі особисті речі слід залишити вдома або в шафці.": {
+"en": "It is desirable to have experience working in a warehouse, preferably in the field of e-commerce; Proficiency in computer, scanner and basic warehouse systems is desirable; willingness to work in shifts; up to 45 years of age Working conditions: Work at a temperature of 14 to 25 degrees. It is forbidden to bring personal belongings. It is forbidden to have with you at the workplace: any foreign objects in your pockets. phone, watch and headphones; cigarettes, including electronic ones. any decorations. Decorations External or hidden piercings (navel/tongue/ears) are prohibited. braided hair tight clothing All personal items should be left at home or in a locker.",
+"pl": "Pożądane jest doświadczenie w pracy na magazynie, najlepiej w branży e-commerce; Mile widziana znajomość obsługi komputera, skanera i podstawowych systemów magazynowych; gotowość do pracy zmianowej; do 45 roku życia Warunki pracy: Praca w temperaturze od 14 do 25 stopni. Zabrania się wnoszenia rzeczy osobistych. Zabrania się posiadania w miejscu pracy: jakichkolwiek obcych przedmiotów w kieszeniach. telefon, zegarek i słuchawki; papierosy, w tym elektroniczne. wszelkie dekoracje. Ozdoby Zewnętrzne lub ukryte kolczyki (pępek/język/uszy) są zabronione. ubranie obcisłe z warkoczem Wszystkie rzeczy osobiste należy pozostawić w domu lub w szafce.",
+"ru": "Желательно иметь опыт работы на складе, желательно в сфере e-commerce; Желательно владение навыками работы с компьютером, сканером и основными складскими системами; готовность работать посменно; до 45 лет Условия работы: Работа при температуре от 14 до 25 градусов Запрещается приносить личные вещи На рабочем месте запрещается иметь при себе: любые посторонние предметы в карманах. телефон, часы и наушники; сигареты, включая электронные. любые украшения. Украшения. Запрещен внешний или скрытый пирсинг (в пупке/языке/ушах). заплетенные волосы облегающая одежда Все личные вещи следует оставить дома или в шкафчике."
+},
 "Бажано мати досвід роботи на складі, у комплектуванні замовлень або роботі зі сканером, а також дотримання норм продуктивності (бажано 6 місяців і більше). Відповідальністьта акуратність. Готовність до фізичної праці. Знання польської мови не є обов'язковим вимаганням – можлива комунікація українською, російською або англійською мовами. Умови роботи: - Пересування на електричному візку , що обмежує необхідність ходити. Новий, чистий склад. Кімнатна температура (~20–22 °C). Робота в захисному шоломі та взутті.": {
 "en": "It is desirable to have experience working in a warehouse, picking orders or working with a scanner, as well as compliance with productivity standards (preferably 6 months or more). Responsibility and accuracy. Readiness for physical work. Knowledge of the Polish language is not a mandatory requirement - communication in Ukrainian, Russian or English is possible. Working conditions: - Moving on an electric cart, which limits the need to walk. New, clean warehouse. Room temperature (~20–22 °C). Work in a protective helmet and shoes.",
 "pl": "Pożądane jest doświadczenie w pracy na magazynie, kompletacji zamówień lub pracy ze skanerem, a także przestrzeganie standardów produktywności (najlepiej 6 miesięcy lub dłużej). Odpowiedzialność i dokładność. Gotowość do pracy fizycznej. Znajomość języka polskiego nie jest wymogiem obowiązkowym – możliwa jest komunikacja w języku ukraińskim, rosyjskim lub angielskim. Warunki pracy: - Poruszanie się na wózku elektrycznym, co ogranicza konieczność chodzenia. Nowy, czysty magazyn. Temperatura pokojowa (~20–22°C). Pracuj w kasku i butach ochronnych.",
@@ -2253,6 +2278,11 @@
 "en": "Basic computer skills (tablet, smartphone, etc.), It is possible without work experience",
 "pl": "Podstawowa umiejętność obsługi komputera (tablet, smartfon itp.), Jest to możliwe bez doświadczenia zawodowego",
 "ru": "Базовые навыки работы с компьютером (планшет, смартфон и т.п.), можно без опыта работы"
+},
+"Базові навички роботи з комп’ютером (всьому навчають), Бажання працювати, Розуміння польської мови": {
+"en": "Basic computer skills (everything is taught), Willingness to work, Understanding of the Polish language",
+"pl": "Podstawowa znajomość obsługi komputera (wszystko jest nauczane), Chęć do pracy, Znajomość języka polskiego",
+"ru": "Базовые навыки работы с компьютером (всему обучают), Желание работать, Понимание польского языка"
 },
 "Без досвіду роботи, Знання польської мови на комунікативному рівні": {
 "en": "No work experience, knowledge of the Polish language at a communicative level",
@@ -2754,6 +2784,11 @@
 "pl": "Duża polska firma specjalizująca się w produkcji wyrobów mięsnych i wędliniarskich.",
 "ru": "Большая польская компания, специализирующаяся на производстве мяса и колбасных изделий."
 },
+"Велика польська мережа магазинів побутової техніки та електроніки з сучасною логістичною інфраструктурою.": {
+"en": "A large Polish chain of household appliances and electronics stores with a modern logistics infrastructure.",
+"pl": "Duża polska sieć sklepów AGD i RTV z nowoczesną infrastrukturą logistyczną.",
+"ru": "Большая польская сеть магазинов бытовой техники и электроники с современной логистической инфраструктурой."
+},
 "Велика польська мережа роздрібної торгівлі побутовою технікою та електронікою.": {
 "en": "A large Polish retail chain of household appliances and electronics.",
 "pl": "Duża polska sieć detaliczna sprzętu AGD i RTV.",
@@ -3043,6 +3078,16 @@
 "en": "Production of automotive parts on the line",
 "pl": "Produkcja części samochodowych na linii",
 "ru": "Производство автомобильных деталей на линии"
+},
+"Виробництво автомобільних запчастин": {
+"en": "Production of automobile spare parts",
+"pl": "Produkcja części zamiennych do samochodów",
+"ru": "Производство автомобильных запчастей"
+},
+"Виробництво автомобільних запчастин з металу та алюмінію, Збір готових деталей після обробки на машинах та їх комплектація, Пакування готових деталей у коробки, Підтримка порядку на робочому місці, складання та підготовка коробок, прибирання робочої зони, Є можливість навчання на оператора машин для працівників із комунікативною польською мовою (вміння читати та писати), з можливістю переходу на umowa o pracę": {
+"en": "Production of automobile spare parts from metal and aluminum, Collection of finished parts after processing on machines and their assembly, Packing of finished parts into boxes, Maintaining order at the workplace, assembling and preparing boxes, cleaning the work area, There is an opportunity to train as a machine operator for employees with communicative Polish (ability to read and write), with the possibility of transition to umowa o pracze",
+"pl": "Produkcja części samochodowych z metalu i aluminium, Odbiór gotowych części po obróbce na maszynach i ich montaż, Pakowanie gotowych części do pudeł, Utrzymanie porządku na stanowisku pracy, składanie i przygotowywanie pudeł, sprzątanie stanowiska pracy, Istnieje możliwość przeszkolenia na operatora maszyn dla pracowników z komunikatywnym językiem polskim (umiejętność czytania i pisania), z możliwością przejścia na umowę o pracę",
+"ru": "Производство автомобильных запчастей из металла и алюминия, Сбор готовых деталей после обработки на машинах и их комплектация, Упаковка готовых деталей в коробки, Поддержка порядка на рабочем месте, сборка и подготовка коробок, уборка рабочей зоны, Есть возможность обучения на оператора машин для работников с коммуникативным польским языком (умение читать и писать)"
 },
 "Виробництво вікон": {
 "en": "Production of windows",
@@ -3759,6 +3804,11 @@
 "pl": "Komunikacją miejską (bilet kosztuje ok. 110 zł/miesiąc)",
 "ru": "Общественным транспортом (проездной стоит около 110 zł/мес.)"
 },
+"Громадським транспортом 23 хв": {
+"en": "23 minutes by public transport",
+"pl": "23 minuty komunikacją miejską",
+"ru": "Общественным транспортом 23 мин"
+},
 "Громадським транспортом з автобусної зупинки plac Wolności (Włocławek)": {
 "en": "By public transport from bus stop plac Wolności (Włocławek)",
 "pl": "Komunikacją miejską z przystanku Plac Wolności (Włocławek)",
@@ -4474,6 +4524,11 @@
 "pl": "Obsługa wózka widłowego (VZV), załadunek i rozładunek materiałów i wyrobów gotowych, transport wyrobów i palet metalowych, kontrola jakościowa i ilościowa wyrobów, utrzymywanie porządku na stanowisku pracy oraz wykonywanie innych zadań zgodnie z poleceniami kierownika.",
 "ru": "Эксплуатация погрузчика (VZV), погрузка и разгрузка материалов и готовой продукции, транспортировка продукции и металлических поддонов, контроль качества и количества продукции, поддержание порядка на рабочем месте и выполнение других задач в соответствии с указаниями руководителя."
 },
+"Експлуатація сканера, завантаження та розвантаження поставок, а також комплектування та переміщення продукції, підготовка відправлень - Упаковка одно- та багатопозиційних пакунків відповідно до інструкції. Правильне використання та догляд за довіреним обладнанням та складським інвентарем. Дотримання правил охорони праці та протипожежної безпеки. Повідомлення керівника про помилки, системні проблеми, пошкодження обладнання та небезпечні ситуації. Сортування товарів mix із центрального контейнера відповідно до інструкції — по контейнерах, закріплених за магазинами.": {
+"en": "Operation of the scanner, loading and unloading of supplies, as well as assembly and movement of products, preparation of shipments - Packaging of single and multi-position packages in accordance with the instructions. Proper use and care of trusted equipment and warehouse inventory. Compliance with the rules of labor protection and fire safety. Notifying the manager of errors, system problems, equipment damage and dangerous situations. Sorting of mix goods from the central container according to the instructions — in containers attached to stores.",
+"pl": "Obsługa skanera, załadunek i rozładunek dostaw oraz montaż i przemieszczanie produktów, przygotowanie wysyłek - Pakowanie paczek jedno i wielopozycyjnych zgodnie z instrukcją. Właściwe użytkowanie i dbałość o zaufany sprzęt i stany magazynowe. Przestrzeganie zasad ochrony pracy i bezpieczeństwa przeciwpożarowego. Powiadamianie menadżera o błędach, problemach z systemem, uszkodzeniach sprzętu i niebezpiecznych sytuacjach. Sortowanie towaru mix z kontenera centralnego zgodnie z instrukcją – w kontenerach dołączonych do sklepów.",
+"ru": "Эксплуатация сканера, загрузка и разгрузка поставок, а также комплектование и перемещение продукции, подготовка отправок - Упаковка одно- и многопозиционных упаковок в соответствии с инструкцией. Правильное использование и уход за вверенным оборудованием и складским инвентарем. Соблюдение правил охраны труда и противопожарной сохранности. Сообщения руководителя об ошибках, системных проблемах, повреждении оборудования и опасных ситуациях. Сортировка товаров mix из центрального контейнера в соответствии с инструкцией по контейнерам, закрепленным за магазинами."
+},
 "Ефективне обслуговування поставок і замовлень клієнтів у складських процесах із дотриманням високих стандартів": {
 "en": "Efficient handling of deliveries and customer orders in warehouse processes with high standards",
 "pl": "Sprawna obsługa dostaw i zamówień klientów w procesach magazynowych z zachowaniem wysokich standardów",
@@ -4963,6 +5018,11 @@
 "en": "Collect champignons by hand, selecting them by size, Carefully sort and stack mushrooms in containers, Collection on the upper shelves takes place on electric mobile carts that help to get to the shelves. The highest shelves are up to 3 meters. There is a norm, you need to collect 15 kg of mushrooms per hour",
 "pl": "Zbieraj pieczarki ręcznie, wybierając je według wielkości. Pieczarki starannie sortuj i układaj w pojemnikach. Zbieranie na górnych półkach odbywa się na elektrycznych wózkach mobilnych, które pomagają dostać się na półki. Najwyższe półki mają aż 3 metry. Istnieje norma, należy zebrać 15 kg grzybów na godzinę",
 "ru": "Собирать шампиньоны вручную, отбирая их по размеру, аккуратно сортировать и складывать грибы в контейнеры, сбор на верхних полках происходит на электрических передвижных тележках, которые помогают доставать до полок. Самые высокие полки — до 3 метров. Есть норма, нужно собирать 15 кг грибов в час"
+},
+"Збирати та комплектувати замовлення, Працювати зі сканером: працівнику на сканер приходить інформація про те, який товар, у якій кількості та в якому місці на складі потрібно взяти, Упаковувати готові замовлення. Робота на ногах (іноді зустрічаються товари вагою близько 20 кг, для транспортування надається візок, але такі замовлення трапляються рідко), Працювати на прийомі та комплектації замовлень, Займатися розвантаженням та контролювати якість товару": {
+"en": "Collect and complete orders, Work with the scanner: the employee receives information on the scanner about which product, in what quantity and at which place in the warehouse needs to be taken, Pack ready orders. Work on your feet (sometimes there are goods weighing about 20 kg, a cart is provided for transportation, but such orders are rare), Work on the reception and assembly of orders, Engage in unloading and control the quality of goods",
+"pl": "Zbieranie i kompletowanie zamówień, Praca ze skanerem: pracownik otrzymuje na skanerze informację, jaki produkt, w jakiej ilości i z którego miejsca w magazynie należy przyjąć, Pakowanie gotowych zamówień. Praca na nogach (czasami są towary ważące około 20 kg, do transportu zapewniany jest wózek, ale takie zamówienia są rzadkie), Praca przy przyjęciu i montażu zamówień, Angażowanie się w rozładunek i kontrolę jakości towaru",
+"ru": "Собирать и комплектовать заказы, Работать со сканером: работнику на сканер приходит информация о том, какой товар, в каком количестве и в каком месте на складе нужно взять, упаковывать готовые заказы. Работа на ногах (иногда встречаются товары весом около 20 кг, для транспортировки предоставляется тележка, но такие заказы случаются редко), Работать на приеме и комплектации заказов, заниматься разгрузкой и контролировать качество товара"
 },
 "Збирати і комплектувати замовлення на складі за допомогою bluetooth-гарнітури, куди надходить інформація про товар, який потрібно зібрати, Керувати електронавантажувачем (Order picker), Готувати до відправлення товари в магазини Action, Відео: https://www.youtube.com/watch?v=QXt1pkyGBsE": {
 "en": "Collect and complete orders in the warehouse using a bluetooth headset, which receives information about the goods to be collected, Control the electronic loader (Order picker), Prepare goods for shipment to Action stores, Video: https://www.youtube.com/watch?v=QXt1pkyGBsE",
@@ -5548,6 +5608,11 @@
 "en": "Communicative Polish Good hand motility Good eyesight Willingness to work standing Willingness to work in shifts. The ability to use a computer. Working conditions: - an interview is held at the company before being hired, work in a standing position, a ban on wearing jewelry",
 "pl": "Komunikatywny Polski Dobra motoryka rąk Dobry wzrok Chęć pracy na stojąco Chęć pracy zmianowej. Umiejętność obsługi komputera. Warunki pracy: - przed zatrudnieniem odbywa się rozmowa kwalifikacyjna w firmie, praca na stojąco, zakaz noszenia biżuterii",
 "ru": "Коммуникативный польский язык Хорошая моторика рук Хорошее зрение Готовность работать стоя Готовность к работе посменно. Умение пользоваться компьютером Условия работы: - перед принятием на работу проводится собеседование на предприятии работа в стоящем положении запрет на ношение украшений"
+},
+"Комунікативна польська мова, Готовність до роботи у змінному графіку, Хороша фізична форма": {
+"en": "Communicative Polish, Willingness to work in a flexible schedule, Good physical shape",
+"pl": "Komunikatywny język polski, Chęć pracy w elastycznym grafiku, Dobra kondycja fizyczna",
+"ru": "Коммуникативный польский язык, Готовность к работе в сменном графике, Хорошая физическая форма"
 },
 "Комунікативна польська мова, Досвід роботи на CNC (хоча би мінімальний)": {
 "en": "Communicative Polish language, CNC experience (at least minimal)",
@@ -6248,6 +6313,11 @@
 "en": "City transport",
 "pl": "Transport miejski",
 "ru": "Городской транспорт"
+},
+"Міський транспорт, надбавка до місячного проїзного квитка — 120 злотих брутто": {
+"en": "City transport, supplement to a monthly travel ticket - 120 zlotys gross",
+"pl": "Komunikacja miejska, dodatek do biletu miesięcznego - 120 zł brutto",
+"ru": "Городской транспорт, прибавка к месячному проездному билету — 120 злотых."
 },
 "Міським транспортом": {
 "en": "By city transport",
@@ -7334,6 +7404,11 @@
 "pl": "Przyjmowanie przesyłek Składowanie towarów Kompletacja zamówień Uzupełnianie linii produkcyjnych Załadunek i wysyłka Obsługa urządzeń magazynowych Utrzymanie porządku i bezpieczeństwa na stanowisku pracy",
 "ru": "Получение отправлений Хранение товаров Сборка заказов Пополнение производственных линий Погрузка и отгрузка Эксплуатация складской техники Поддержка порядка и безопасности на рабочем месте"
 },
+"Охайний зовнішній вигляд": {
+"en": "Neat appearance",
+"pl": "Schludny wygląd",
+"ru": "Аккуратный внешний вид"
+},
 "ПН-СБ 2 зміни по 12 годин. (є можливість працювати по 8-10), 6:00-18:00, 18:00-6:00": {
 "en": "Mon-Sat 2 shifts of 12 hours. (there is an opportunity to work 8-10), 6:00-18:00, 18:00-6:00",
 "pl": "Praca od poniedziałku do soboty na 2 zmiany po 12 godzin. (istnieje możliwość pracy w godzinach 8-10), 6:00-18:00, 18:00-6:00",
@@ -7564,6 +7639,11 @@
 "pl": "Pon - Piątek, w systemie zmianowym, 10-12 godzin, Sobota - na zamówienie, Istnieje możliwość podjęcia...",
 "ru": "Пн - Пт, посменно, 10-12 часов, Суббота – по желанию, Есть возможность брать…"
 },
+"Пн – Пт, 06:00-18:00, 07:00-19:00, 08:00-20:00, 10:00-22:00, 14:00-02:00, (можуть бути робочі суботи), Зміни змінюються, нічна випадає один раз на три тижні": {
+"en": "Mon - Fri, 06:00-18:00, 07:00-19:00, 08:00-20:00, 10:00-22:00, 14:00-02:00, (may be working Saturdays), Shifts vary, night shifts once every three weeks",
+"pl": "Pon - Piątek, 06:00-18:00, 07:00-19:00, 08:00-20:00, 10:00-22:00, 14:00-02:00, (może pracować w soboty), Zmiany różne, zmiany nocne raz na trzy tygodnie",
+"ru": "Пн – Пт, 06:00-18:00, 07:00-19:00, 08:00-20:00, 10:00-22:00, 14:00-02:00, (могут быть рабочие субботы), Смены меняются, ночная выпадает один раз в три недели"
+},
 "Пн – Пт, Зміни: 6:00–14:00, 14:00–22:00. При великому обсязі роботи дають надгодини, Перерви по 20 хвилин кожні 4 години": {
 "en": "Mon - Fri, Shifts: 6:00 - 14:00, 14:00 - 22:00. With a large volume of work, overtime is given, breaks of 20 minutes every 4 hours",
 "pl": "Pon. - Pt., Zmiany: 6:00 - 14:00, 14:00 - 22:00. Przy dużym natężeniu pracy podawane są nadgodziny, przerwy 20 minut co 4 godziny",
@@ -7593,6 +7673,11 @@
 "en": "Mon-Fri, work for 8 hours, 16:00 - 24:00; 22:00 - 06:00, 2:00-8:00",
 "pl": "pon-pt, praca 8 godzin, 16:00 - 24:00; 22:00 - 06:00, 2:00-8:00",
 "ru": "Пн-ПТ, работа по 8 часов, 16:00 – 24:00; 22:00 - 06:00, 2:00-8:00"
+},
+"Пн-Пт 3 зміни по 8 год + можливість надгодин за потреби закладу (Графік встановлюється кожного четверга), 1 зміна: 6:00–14:00, 2 зміна: 14:00–22:00, 3 зміна: 22:00–6:00": {
+"en": "Mon-Fri 3 shifts of 8 hours each + the possibility of overtime if the institution needs it (the schedule is set every Thursday), 1st shift: 6:00–14:00, 2nd shift: 14:00–22:00, 3rd shift: 22:00–6:00",
+"pl": "pn.-pt. 3 zmiany po 8 godzin + możliwość nadgodzin w przypadku potrzeby placówki (harmonogram ustalany jest w każdy czwartek), I zmiana: 6:00–14:00, II zmiana: 14:00–22:00, III zmiana: 22:00–6:00",
+"ru": "Пн-Пт 3 смены по 8 ч + возможность часов при необходимости заведения (График устанавливается каждый четверг), 1 смена: 6:00–14:00, 2 смена: 14:00–22:00, 3 смена: 22:00–6:00"
 },
 "Пн-Пт 6:00(8:00)-16:00(18:00)": {
 "en": "Mon-Fri 6:00(8:00)-16:00(18:00)",
@@ -8144,6 +8229,11 @@
 "pl": "Polska firma zajmująca się produkcją i dostawą gotowych zestawów zdrowej żywności na terenie całej Polski.",
 "ru": "Польская компания, производящая и доставляющая готовые наборы здорового питания по всей Польше."
 },
+"Польська кооперативна агрофірма з Західного Помор’я, заснована у 1950 році.": {
+"en": "Polish cooperative agricultural company from West Pomerania, founded in 1950.",
+"pl": "Polska spółdzielcza firma rolnicza z Pomorza Zachodniego, założona w 1950 roku.",
+"ru": "Польская кооперативная агрофирма из Западного Поморья основана в 1950 году."
+},
 "Польська мова на комунікативному рівні, Вміння працювати в команді": {
 "en": "Polish language at a communicative level, ability to work in a team",
 "pl": "Język polski na poziomie komunikatywnym, umiejętność pracy w zespole",
@@ -8189,6 +8279,11 @@
 "pl": "Polska marka słodyczy, w tym pralinek czekoladowych.",
 "ru": "Польский бренд сладостей, в частности шоколадных пралине."
 },
+"Польський бренд солодощів, що спеціалізується на шоколадному праліне.": {
+"en": "Polish brand of sweets, specializing in chocolate praline.",
+"pl": "Polska marka słodyczy, specjalizująca się w pralinkach czekoladowych.",
+"ru": "Польский бренд сладостей, специализирующийся на шоколадном пралине."
+},
 "Польський виробник безглютенових хлібобулочних виробів для людей із целіакією та непереносимістю глютену.": {
 "en": "Polish manufacturer of gluten-free bakery products for people with celiac disease and gluten intolerance.",
 "pl": "Polski producent bezglutenowych wyrobów piekarniczych dla osób chorych na celiakię i nietolerancję glutenu.",
@@ -8215,6 +8310,8 @@
 "ru": "Польский производитель наружной двери, работает с 1999 года."
 },
 "Польський виробник зовнішніх дверей, що працює з 1999 року.": {
+"en": "Polish manufacturer of exterior doors, operating since 1999.",
+"pl": "Polski producent drzwi zewnętrznych działający od 1999 roku.",
 "ru": "Польский производитель наружной двери, работающий с 1999 года."
 },
 "Польський виробник морозива та сорбетів за сімейними рецептами, заснований у 2004 році, з мережею по всій країні.": {
@@ -8252,6 +8349,11 @@
 "pl": "Firma poligraficzna, która od prawie 35 lat zajmuje się produkcją etykiet, opakowań giętkich i wieczek aluminiowych.",
 "ru": "Полиграфическая компания, почти 35 лет производящая этикетки, гибкую упаковку и алюминиевые крышки."
 },
+"Помити, почистити та підготувати овочі, фрукти, Нарізати м'ясо на відбивні, стейки, Підготувати робочого місця, Бути правою рукою кухаря, Мити посуд та прибирати робоче місце": {
+"en": "Wash, clean and prepare vegetables, fruits, Cut meat into chops, steaks, Prepare workplaces, Be the right hand of the cook, Wash dishes and clean the workplace",
+"pl": "Umyj, oczyść i przygotuj warzywa, owoce, Pokrój mięso w kotlety, steki, Przygotuj miejsca pracy, Bądź prawą ręką kucharza, Zmyj naczynia i posprzątaj miejsce pracy",
+"ru": "Помыть, почистить и подготовить овощи, фрукты, Нарезать мясо на отбивные, стейки, Подготовить рабочее место, Быть правой рукой повара, Мыть посуду и убирать рабочее место"
+},
 "Помічник виробничого працівника": {
 "en": "Assistant production worker",
 "pl": "Asystent pracownika produkcyjnego",
@@ -8261,6 +8363,11 @@
 "en": "Welder's assistant at a car factory",
 "pl": "Pomocnik spawacza w fabryce samochodów",
 "ru": "Помощник сварщика на автозавод"
+},
+"Помічник кухаря": {
+"en": "Cook's assistant",
+"pl": "Asystent Cooka",
+"ru": "Помощник повара"
 },
 "Помічник оператора столярного верстата": {
 "en": "Assistant operator of a carpentry machine",
@@ -8505,6 +8612,11 @@
 "en": "Work in the production of sweets",
 "pl": "Praca przy produkcji słodyczy",
 "ru": "Труд на производстве сладостей"
+},
+"Праця на виробництві солодощів - склеювання картонних коробок (вага коробки від 5 до 8 кг); пакування продукції етикетування продукції; переміщення та підйом упакованої продукції; сортування та візуальний контроль продукції;": {
+"en": "Work in the production of sweets - gluing cardboard boxes (box weight from 5 to 8 kg); product packaging, product labeling; movement and lifting of packaged products; sorting and visual control of products;",
+"pl": "Praca przy produkcji słodyczy - klejenie pudełek kartonowych (waga pudełka od 5 do 8 kg); opakowanie produktu, oznakowanie produktu; przemieszczanie i podnoszenie zapakowanych produktów; sortowanie i kontrola wizualna produktów;",
+"ru": "Работа на производстве сладостей – склеивание картонных коробок (вес коробки от 5 до 8 кг); упаковка продукции; этикетирование продукции; перемещение и подъем упакованной продукции; сортировка и визуальный контроль продукции;"
 },
 "Працівник буде готувати та обслуговувати обладнання для виробництва виробів із пластмаси. До його обов’язків входитиме налаштування параметрів лиття під тиском, запуск обладнання, контроль виробничого процесу та якості готових деталей, а також заміна прес-форм і усунення дрібних несправностей.": {
 "en": "The employee will prepare and maintain equipment for the production of plastic products. His responsibilities will include adjusting the parameters of injection molding, starting the equipment, controlling the production process and the quality of finished parts, as well as changing molds and fixing minor malfunctions.",
@@ -8866,6 +8978,11 @@
 "pl": "Pracownik działu technicznego",
 "ru": "Работник технического отдела"
 },
+"Працівник фастфуду": {
+"en": "Fast food worker",
+"pl": "Pracownik fastfoodu",
+"ru": "Работник фастфуда"
+},
 "Працівникам надається житло — будинки або квартири. Кімнати розраховані на 2-3-4-5-6 особи (стандартні ліжка). Ковдри, подушки та постільна білизна є в кожній квартирі. Усі кухні оснащені необхідним обладнанням та посудом. Безкоштовні пральні машини. У кожній квартирі є безкоштовний Wi-Fi.": {
 "en": "Employees are provided with housing - houses or apartments. The rooms are designed for 2-3-4-5-6 persons (standard beds). Blankets, pillows and bed linen are provided in each apartment. All kitchens are equipped with the necessary equipment and utensils. Free washing machines. Each apartment has free Wi-Fi.",
 "pl": "Pracownikom zapewniane są mieszkania - domy lub mieszkania. Pokoje przeznaczone są dla 2-3-4-5-6 osób (łóżka standardowe). W każdym apartamencie zapewnione są koce, poduszki i pościel. Wszystkie kuchnie wyposażone są w niezbędny sprzęt i przybory kuchenne. Darmowe pralki. W każdym apartamencie można korzystać z bezpłatnego Wi-Fi.",
@@ -8925,6 +9042,11 @@
 "en": "Employees will drive to work independently (approximately 40-50 minutes). As compensation for the lack of organized transport, they will be paid extra for transport in the amount of PLN 0.63 net for each hour worked",
 "pl": "Pracownicy będą dojeżdżać do pracy samodzielnie (około 40-50 minut). W ramach rekompensaty za brak zorganizowanego transportu otrzymają dopłatę za transport w wysokości 0,63 zł netto za każdą przepracowaną godzinę",
 "ru": "Работники будут доезжать до работы самостоятельно (приблизительно 40–50 мин.). В качестве компенсации за отсутствие организованного транспорта для них будет доплата за транспорт в размере 0.63 злотых нетто за каждый отработанный час"
+},
+"Працівники з власним житлом": {
+"en": "Employees with their own housing",
+"pl": "Pracownicy posiadający własne mieszkania",
+"ru": "Работники с собственным жильем"
 },
 "Працівники на склад автозапчастин": {
 "en": "Workers at the auto parts warehouse",
@@ -9191,6 +9313,16 @@
 "pl": "Przyjazd: kobiety — 2,12 (5 miejsc), 3,12 (4 miejsca)",
 "ru": "Приезд: женщины - 2.12 (5 мест), 3.12 (4 места)"
 },
+"Приїзд: жінки — 3.12 (2 місця)": {
+"en": "Arrival: women — 3.12 (2 places)",
+"pl": "Przyjazd: kobiety — 3,12 (2 miejsca)",
+"ru": "Приезд: женщины - 3.12 (2 места)"
+},
+"Приїзд: жінки — 3.12 (8 місць), 4.12 (9 місць)": {
+"en": "Arrival: women — 3.12 (8 places), 4.12 (9 places)",
+"pl": "Przyjazd: kobiety — 3,12 (8 miejsc), 4,12 (9 miejsc)",
+"ru": "Приезд: женщины - 3.12 (8 мест), 4.12 (9 мест)"
+},
 "Приїзд: жінки — 3.12 (9 місць), 4.12 (9 місць)": {
 "en": "Arrival: women — 3.12 (9 places), 4.12 (9 places)",
 "pl": "Przyjazd: kobiety — 3,12 (9 miejsc), 4,12 (9 miejsc)",
@@ -9215,6 +9347,11 @@
 "en": "Arrival: women — 4.12 (4 places), 8.12 (2 places)",
 "pl": "Przyjazd: kobiety — 4,12 (4 miejsca), 8,12 (2 miejsca)",
 "ru": "Приезд: женщины - 4.12 (4 места), 8.12 (2 места)"
+},
+"Приїзд: жінки — 9.12 (1 місце)": {
+"en": "Arrival: women — 9.12 (1st place)",
+"pl": "Przyjazd: kobiety — 9,12 (1 miejsce)",
+"ru": "Приезд: женщины - 9.12 (1 место)"
 },
 "Приїзд: жінки — 9.12 (3 місця)": {
 "en": "Arrival: women — 9.12 (3 places)",
@@ -9316,10 +9453,20 @@
 "pl": "Przyjazd: mężczyźni — 11.12 (10 miejsc); kobiety — 11.12 (10 miejsc)",
 "ru": "Приезд: мужчины - 11.12 (10 мест); женщины - 11.12 (10 мест)"
 },
+"Приїзд: чоловіки — 11.12 (15 місць); жінки — 11.12 (15 місць)": {
+"en": "Arrival: men — 11.12 (15 seats); women — 11.12 (15 places)",
+"pl": "Przyjazd: mężczyźni — 11.12 (15 miejsc); kobiety — 11.12 (15 miejsc)",
+"ru": "Приезд: мужчины - 11.12 (15 мест); женщины - 11.12 (15 мест)"
+},
 "Приїзд: чоловіки — 11.12 (16 місць); жінки — 11.12 (16 місць)": {
 "en": "Arrival: men — 11.12 (16 seats); women — 11.12 (16 places)",
 "pl": "Przyjazd: mężczyźni — 11.12 (16 miejsc); kobiety — 11.12 (16 miejsc)",
 "ru": "Приезд: мужчины - 11.12 (16 мест); женщины - 11.12 (16 мест)"
+},
+"Приїзд: чоловіки — 11.12 (3 місця), 18.12 (30 місць); жінки — 11.12 (3 місця), 18.12 (30 місць)": {
+"en": "Arrival: men — 11.12 (3 places), 18.12 (30 places); women — 11.12 (3 places), 18.12 (30 places)",
+"pl": "Przyjazd: mężczyźni — 11.12 (3 miejsca), 18.12 (30 miejsc); kobiety — 11,12 (3 miejsca), 18,12 (30 miejsc)",
+"ru": "Приезд: мужчины - 11.12 (3 места), 18.12 (30 мест); женщины - 11.12 (3 места), 18.12 (30 мест)"
 },
 "Приїзд: чоловіки — 11.12 (6 місць); жінки — 11.12 (6 місць)": {
 "en": "Arrival: men — 11.12 (6 seats); women — 11.12 (6 places)",
@@ -9331,6 +9478,11 @@
 "pl": "Przyjazd: mężczyźni — 14.12 (1. miejsce); kobiety — 14,12 (1 miejsce)",
 "ru": "Приезд: мужчины - 14.12 (1 место); женщины - 14.12 (1 место)"
 },
+"Приїзд: чоловіки — 14.12 (18 місць); жінки — 14.12 (12 місць)": {
+"en": "Arrival: men — 14.12 (18 seats); women — 14.12 (12 seats)",
+"pl": "Przyjazd: mężczyźni — 14.12 (18 miejsc); kobiety — 14,12 (12 miejsc)",
+"ru": "Приезд: мужчины - 14.12 (18 мест); женщины - 14.12 (12 мест)"
+},
 "Приїзд: чоловіки — 14.12 (18 місць); жінки — 14.12 (14 місць)": {
 "en": "Arrival: men — 14.12 (18 seats); women — 14.12 (14 places)",
 "pl": "Przyjazd: mężczyźni — 14.12 (18 miejsc); kobiety — 14,12 (14 miejsc)",
@@ -9340,6 +9492,11 @@
 "en": "Arrival: men — 14.12 (6 places); women — 14.12 (3 places)",
 "pl": "Przyjazd: mężczyźni — 14.12 (6 miejsc); kobiety — 14,12 (3 miejsca)",
 "ru": "Приезд: мужчины - 14.12 (6 мест); женщины - 14.12 (3 места)"
+},
+"Приїзд: чоловіки — 16.12 (14 місць); жінки — 16.12 (14 місць)": {
+"en": "Arrival: men — 16.12 (14 seats); women — 16.12 (14 places)",
+"pl": "Przyjazd: mężczyźni — 16.12 (14 miejsc); kobiety — 16,12 (14 miejsc)",
+"ru": "Приезд: мужчины - 16.12 (14 мест); женщины - 16.12 (14 мест)"
 },
 "Приїзд: чоловіки — 2.12 (1 місце)": {
 "en": "Arrival: men — 2.12 (1st place)",
@@ -9516,6 +9673,11 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (10 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (10 мест)"
 },
+"Приїзд: чоловіки — 3.12 (10 місць), 4.12 (20 місць), 7.12 (20 місць), 10.12 (20 місць), 14.12 (20 місць)": {
+"en": "Arrival: men — 3.12 (10 seats), 4.12 (20 seats), 7.12 (20 seats), 10.12 (20 seats), 14.12 (20 seats)",
+"pl": "Przyjazd: mężczyźni — 3,12 (10 miejsc), 4,12 (20 miejsc), 7,12 (20 miejsc), 10,12 (20 miejsc), 14,12 (20 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (10 мест), 4.12 (20 мест), 7.12 (20 мест), 10.12 (20 мест), 14.12 (20 мест)"
+},
 "Приїзд: чоловіки — 3.12 (10 місць); жінки — 3.12 (10 місць)": {
 "en": "Arrival: men — 3.12 (10 seats); women — 3.12 (10 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (10 miejsc); kobiety — 3,12 (10 miejsc)",
@@ -9541,10 +9703,25 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (15 miejsc); kobiety — 3,12 (15 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (15 мест); женщины - 3.12 (15 мест)"
 },
+"Приїзд: чоловіки — 3.12 (18 місць); жінки — 3.12 (18 місць)": {
+"en": "Arrival: men — 3.12 (18 seats); women — 3.12 (18 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (18 miejsc); kobiety — 3,12 (18 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (18 мест); женщины - 3.12 (18 мест)"
+},
 "Приїзд: чоловіки — 3.12 (2 місця)": {
 "en": "Arrival: men — 3.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (2 miejsca)",
 "ru": "Приезд: мужчины - 3.12 (2 места)"
+},
+"Приїзд: чоловіки — 3.12 (2 місця), 4.12 (2 місця)": {
+"en": "Arrival: men — 3.12 (2 places), 4.12 (2 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (2 miejsca), 4,12 (2 miejsca)",
+"ru": "Приезд: мужчины - 3.12 (2 места), 4.12 (2 места)"
+},
+"Приїзд: чоловіки — 3.12 (20 місць), 7.12 (14 місць)": {
+"en": "Arrival: men — 3.12 (20 places), 7.12 (14 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (20 miejsc), 7,12 (14 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (20 мест), 7.12 (14 мест)"
 },
 "Приїзд: чоловіки — 3.12 (20 місць), 7.12 (7 місць)": {
 "en": "Arrival: men — 3.12 (20 places), 7.12 (7 places)",
@@ -9556,15 +9733,30 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (21 miejsc), 4,12 (3 miejsca), 7,12 (20 miejsc), 10,12 (14 miejsc), 14,12 (23 miejsca), 16,12 (19 miejsc); kobiety — 3,12 (21 miejsc), 4,12 (3 miejsca), 7,12 (20 miejsc), 10,12 (14 miejsc), 14,12 (23 miejsca), 16,12 (19 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (21 место), 4.12 (3 места), 7.12 (20 мест), 10.12 (14 мест), 14.12 (23 места), 16.12 (19 мест); женщины - 3.12 (21 место), 4.12 (3 места), 7.12 (20 мест), 10.12 (14 мест), 14.12 (23 места), 16.12 (19 мест)"
 },
+"Приїзд: чоловіки — 3.12 (22 місця), 4.12 (3 місця), 7.12 (18 місць), 10.12 (14 місць), 14.12 (23 місця), 16.12 (19 місць), 17.12 (5 місць); жінки — 3.12 (22 місця), 4.12 (3 місця), 7.12 (18 місць), 10.12 (14 місць), 14.12 (23 місця), 16.12 (19 місць), 17.12 (5 місць)": {
+"en": "Arrival: men — 3.12 (22 places), 4.12 (3 places), 7.12 (18 places), 10.12 (14 places), 14.12 (23 places), 16.12 (19 places), 17.12 (5 places); women — 3.12 (22 places), 4.12 (3 places), 7.12 (18 places), 10.12 (14 places), 14.12 (23 places), 16.12 (19 places), 17.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (22 miejsca), 4,12 (3 miejsca), 7,12 (18 miejsc), 10,12 (14 miejsc), 14,12 (23 miejsca), 16,12 (19 miejsc), 17,12 (5 miejsc); kobiety — 3,12 (22 miejsca), 4,12 (3 miejsca), 7,12 (18 miejsc), 10,12 (14 miejsc), 14,12 (23 miejsca), 16,12 (19 miejsc), 17,12 (5 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (22 места), 4.12 (3 места), 7.12 (18 мест), 10.12 (14 мест), 14.12 (23 места), 16.12 (19 мест), 17.12 (5 мест); женщины - 3.12 (22 места), 4.12 (3 места), 7.12 (18 мест), 10.12 (14 мест), 14.12 (23 места), 16.12 (19 мест), 17.12 (5 мест)"
+},
 "Приїзд: чоловіки — 3.12 (24 місця), 7.12 (23 місця), 18.12 (12 місць); жінки — 3.12 (22 місця), 7.12 (22 місця), 18.12 (11 місць)": {
 "en": "Arrival: men — 3.12 (24 places), 7.12 (23 places), 18.12 (12 places); women — 3.12 (22 places), 7.12 (22 places), 18.12 (11 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (24 miejsca), 7,12 (23 miejsca), 18,12 (12 miejsc); kobiety — 3,12 (22 miejsca), 7,12 (22 miejsca), 18,12 (11 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (24 места), 7.12 (23 места), 18.12 (12 мест); женщины - 3.12 (22 места), 7.12 (22 места), 18.12 (11 мест)"
 },
+"Приїзд: чоловіки — 3.12 (24 місця), 7.12 (23 місця); жінки — 3.12 (22 місця), 7.12 (22 місця)": {
+"en": "Arrival: men — 3.12 (24 places), 7.12 (23 places); women — 3.12 (22 places), 7.12 (22 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (24 miejsca), 7,12 (23 miejsca); kobiety — 3,12 (22 miejsca), 7,12 (22 miejsca)",
+"ru": "Приезд: мужчины - 3.12 (24 места), 7.12 (23 места); женщины - 3.12 (22 места), 7.12 (22 места)"
+},
 "Приїзд: чоловіки — 3.12 (3 місця)": {
 "en": "Arrival: men — 3.12 (3 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (3 miejsca)",
 "ru": "Приезд: мужчины - 3.12 (3 места)"
+},
+"Приїзд: чоловіки — 3.12 (3 місця), 7.12 (36 місць), 10.12 (19 місць), 14.12 (35 місць), 17.12 (69 місць); жінки — 3.12 (3 місця), 7.12 (36 місць), 10.12 (19 місць), 14.12 (35 місць), 17.12 (69 місць)": {
+"en": "Arrival: men — 3.12 (3 places), 7.12 (36 places), 10.12 (19 places), 14.12 (35 places), 17.12 (69 places); women — 3.12 (3 places), 7.12 (36 places), 10.12 (19 places), 14.12 (35 places), 17.12 (69 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (3 miejsca), 7,12 (36 miejsc), 10,12 (19 miejsc), 14,12 (35 miejsc), 17,12 (69 miejsc); kobiety — 3,12 (3 miejsca), 7,12 (36 miejsc), 10,12 (19 miejsc), 14,12 (35 miejsc), 17,12 (69 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (3 места), 7.12 (36 мест), 10.12 (19 мест), 14.12 (35 мест), 17.12 (69 мест); женщины - 3.12 (3 места), 7.12 (36 мест), 10.12 (19 мест), 14.12 (35 мест), 17.12 (69 мест)"
 },
 "Приїзд: чоловіки — 3.12 (30 місць); жінки — 3.12 (30 місць)": {
 "en": "Arrival: men — 3.12 (30 places); women — 3.12 (30 places)",
@@ -9606,6 +9798,11 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (5 miejsc); kobiety — 3,12 (5 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (5 мест); женщины - 3.12 (5 мест)"
 },
+"Приїзд: чоловіки — 3.12 (6 місць), 4.12 (1 місце), 7.12 (16 місць), 10.12 (14 місць), 14.12 (14 місць); жінки — 3.12 (6 місць), 4.12 (1 місце), 7.12 (16 місць), 10.12 (14 місць), 14.12 (14 місць)": {
+"en": "Arrival: men — 3.12 (6 places), 4.12 (1 place), 7.12 (16 places), 10.12 (14 places), 14.12 (14 places); women — 3.12 (6 places), 4.12 (1 place), 7.12 (16 places), 10.12 (14 places), 14.12 (14 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (6 miejsc), 4,12 (1 miejsce), 7,12 (16 miejsc), 10,12 (14 miejsc), 14,12 (14 miejsc); kobiety — 3,12 (6 miejsc), 4,12 (1 miejsce), 7,12 (16 miejsc), 10,12 (14 miejsc), 14,12 (14 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (6 мест), 4.12 (1 место), 7.12 (16 мест), 10.12 (14 мест), 14.12 (14 мест); женщины - 3.12 (6 мест), 4.12 (1 место), 7.12 (16 мест), 10.12 (14 мест), 14.12 (14 мест)"
+},
 "Приїзд: чоловіки — 3.12 (6 місць), 7.12 (16 місць), 10.12 (10 місць), 14.12 (20 місць), 17.12 (50 місць); жінки — 3.12 (6 місць), 7.12 (16 місць), 10.12 (10 місць), 14.12 (20 місць), 17.12 (50 місць)": {
 "en": "Arrival: men — 3.12 (6 places), 7.12 (16 places), 10.12 (10 places), 14.12 (20 places), 17.12 (50 places); women — 3.12 (6 places), 7.12 (16 places), 10.12 (10 places), 14.12 (20 places), 17.12 (50 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (6 miejsc), 7,12 (16 miejsc), 10,12 (10 miejsc), 14,12 (20 miejsc), 17,12 (50 miejsc); kobiety — 3,12 (6 miejsc), 7,12 (16 miejsc), 10,12 (10 miejsc), 14,12 (20 miejsc), 17,12 (50 miejsc)",
@@ -9616,10 +9813,25 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (6 miejsc), 7,12 (36 miejsc), 10,12 (19 miejsc), 14,12 (37 miejsc), 17,12 (70 miejsc); kobiety — 3,12 (6 miejsc), 7,12 (36 miejsc), 10,12 (19 miejsc), 14,12 (37 miejsc), 17,12 (70 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (6 мест), 7.12 (36 мест), 10.12 (19 мест), 14.12 (37 мест), 17.12 (70 мест); женщины - 3.12 (6 мест), 7.12 (36 мест), 10.12 (19 мест), 14.12 (37 мест), 17.12 (70 мест)"
 },
+"Приїзд: чоловіки — 3.12 (7 місць), 9.12 (7 місць), 11.12 (5 місць)": {
+"en": "Arrival: men — 3.12 (7 places), 9.12 (7 places), 11.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (7 miejsc), 9,12 (7 miejsc), 11,12 (5 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (7 мест), 9.12 (7 мест), 11.12 (5 мест)"
+},
 "Приїзд: чоловіки — 3.12 (8 місць), 4.12 (1 місце), 7.12 (16 місць), 10.12 (14 місць), 14.12 (14 місць); жінки — 3.12 (8 місць), 4.12 (1 місце), 7.12 (16 місць), 10.12 (14 місць), 14.12 (14 місць)": {
 "en": "Arrival: men — 3.12 (8 places), 4.12 (1 place), 7.12 (16 places), 10.12 (14 places), 14.12 (14 places); women — 3.12 (8 places), 4.12 (1 place), 7.12 (16 places), 10.12 (14 places), 14.12 (14 places)",
 "pl": "Przyjazd: mężczyźni — 3,12 (8 miejsc), 4,12 (1 miejsce), 7,12 (16 miejsc), 10,12 (14 miejsc), 14,12 (14 miejsc); kobiety — 3,12 (8 miejsc), 4,12 (1 miejsce), 7,12 (16 miejsc), 10,12 (14 miejsc), 14,12 (14 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (8 мест), 4.12 (1 место), 7.12 (16 мест), 10.12 (14 мест), 14.12 (14 мест); женщины - 3.12 (8 мест), 4.12 (1 место), 7.12 (16 мест), 10.12 (14 мест), 14.12 (14 мест)"
+},
+"Приїзд: чоловіки — 3.12 (8 місць); жінки — 3.12 (8 місць)": {
+"en": "Arrival: men — 3.12 (8 seats); women — 3.12 (8 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (8 miejsc); kobiety — 3,12 (8 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (8 мест); женщины - 3.12 (8 мест)"
+},
+"Приїзд: чоловіки — 3.12 (9 місць), 4.12 (9 місць), 8.12 (42 місця), 11.12 (97 місць), 15.12 (33 місця), 18.12 (96 місць); жінки — 3.12 (9 місць), 4.12 (9 місць), 8.12 (42 місця), 11.12 (97 місць), 15.12 (33 місця), 18.12 (96 місць)": {
+"en": "Arrival: men — 3.12 (9 places), 4.12 (9 places), 8.12 (42 places), 11.12 (97 places), 15.12 (33 places), 18.12 (96 places); women — 3.12 (9 places), 4.12 (9 places), 8.12 (42 places), 11.12 (97 places), 15.12 (33 places), 18.12 (96 places)",
+"pl": "Przyjazd: mężczyźni — 3,12 (9 miejsc), 4,12 (9 miejsc), 8,12 (42 miejsca), 11,12 (97 miejsc), 15,12 (33 miejsca), 18,12 (96 miejsc); kobiety — 3,12 (9 miejsc), 4,12 (9 miejsc), 8,12 (42 miejsca), 11,12 (97 miejsc), 15,12 (33 miejsca), 18,12 (96 miejsc)",
+"ru": "Приезд: мужчины - 3.12 (9 мест), 4.12 (9 мест), 8.12 (42 места), 11.12 (97 мест), 15.12 (33 места), 18.12 (96 мест); женщины - 3.12 (9 мест), 4.12 (9 мест), 8.12 (42 места), 11.12 (97 мест), 15.12 (33 места), 18.12 (96 мест)"
 },
 "Приїзд: чоловіки — 31.12 (1 місце); жінки — 31.12 (1 місце)": {
 "en": "Arrival: men — 31.12 (1st place); women — 31.12 (1st place)",
@@ -9630,6 +9842,11 @@
 "en": "Arrival: men — 31.12 (24 places); women — 31.12 (24 places)",
 "pl": "Przyjazd: mężczyźni — 31.12 (24 miejsca); kobiety — 31,12 (24 miejsca)",
 "ru": "Приезд: мужчины - 31.12 (24 места); женщины - 31.12 (24 места)"
+},
+"Приїзд: чоловіки — 4.12 (1 місце)": {
+"en": "Arrival: men — 4.12 (1st place)",
+"pl": "Przyjazd: mężczyźni — 4,12 (1. miejsce)",
+"ru": "Приезд: мужчины - 4.12 (1 место)"
 },
 "Приїзд: чоловіки — 4.12 (1 місце); жінки — 3.12 (1 місце)": {
 "en": "Arrival: men — 4.12 (1st place); women — 3.12 (1st place)",
@@ -9645,6 +9862,11 @@
 "en": "Arrival: men — 4.12 (10 places)",
 "pl": "Przyjazd: mężczyźni — 4,12 (10 miejsc)",
 "ru": "Приезд: мужчины - 4.12 (10 мест)"
+},
+"Приїзд: чоловіки — 4.12 (11 місць)": {
+"en": "Arrival: men — 4.12 (11 places)",
+"pl": "Przyjazd: mężczyźni — 4,12 (11 miejsc)",
+"ru": "Приезд: мужчины - 4.12 (11 мест)"
 },
 "Приїзд: чоловіки — 4.12 (14 місць), 8.12 (11 місць); жінки — 4.12 (14 місць), 8.12 (11 місць)": {
 "en": "Arrival: men — 4.12 (14 places), 8.12 (11 places); women — 4.12 (14 places), 8.12 (11 places)",
@@ -9721,10 +9943,25 @@
 "pl": "Przyjazd: mężczyźni — 4,12 (37 miejsc)",
 "ru": "Приезд: мужчины - 4.12 (37 мест)"
 },
+"Приїзд: чоловіки — 4.12 (38 місць), 11.12 (19 місць)": {
+"en": "Arrival: men — 4.12 (38 places), 11.12 (19 places)",
+"pl": "Przyjazd: mężczyźni — 4,12 (38 miejsc), 11,12 (19 miejsc)",
+"ru": "Приезд: мужчины - 4.12 (38 мест), 11.12 (19 мест)"
+},
+"Приїзд: чоловіки — 4.12 (39 місць), 11.12 (40 місць)": {
+"en": "Arrival: men — 4.12 (39 places), 11.12 (40 places)",
+"pl": "Przyjazd: mężczyźni — 4,12 (39 miejsc), 11,12 (40 miejsc)",
+"ru": "Приезд: мужчины - 4.12 (39 мест), 11.12 (40 мест)"
+},
 "Приїзд: чоловіки — 4.12 (4 місця)": {
 "en": "Arrival: men — 4.12 (4 places)",
 "pl": "Przyjazd: mężczyźni — 4,12 (4 miejsca)",
 "ru": "Приезд: мужчины - 4.12 (4 места)"
+},
+"Приїзд: чоловіки — 4.12 (4 місця), 7.12 (5 місць)": {
+"en": "Arrival: men — 4.12 (4 places), 7.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 4,12 (4 miejsca), 7,12 (5 miejsc)",
+"ru": "Приезд: мужчины - 4.12 (4 места), 7.12 (5 мест)"
 },
 "Приїзд: чоловіки — 4.12 (4 місця), 8.12 (5 місць), 9.12 (4 місця)": {
 "en": "Arrival: men — 4.12 (4 places), 8.12 (5 places), 9.12 (4 places)",
@@ -9776,6 +10013,11 @@
 "pl": "Przyjazd: mężczyźni — 4,12 (6 miejsc), 11,12 (3 miejsca); kobiety — 4,12 (5 miejsc), 11,12 (3 miejsca)",
 "ru": "Приезд: мужчины - 4.12 (6 мест), 11.12 (3 места); женщины - 4.12 (5 мест), 11.12 (3 места)"
 },
+"Приїзд: чоловіки — 4.12 (6 місць), 8.12 (5 місць); жінки — 8.12 (1 місце)": {
+"en": "Arrival: men — 4.12 (6 places), 8.12 (5 places); women — 8.12 (1st place)",
+"pl": "Przyjazd: mężczyźni — 4,12 (6 miejsc), 8,12 (5 miejsc); kobiety — 8,12 (1. miejsce)",
+"ru": "Приезд: мужчины - 4.12 (6 мест), 8.12 (5 мест); женщины - 8.12 (1 место)"
+},
 "Приїзд: чоловіки — 4.12 (8 місць); жінки — 4.12 (8 місць)": {
 "en": "Arrival: men — 4.12 (8 seats); women — 4.12 (8 places)",
 "pl": "Przyjazd: mężczyźni — 4,12 (8 miejsc); kobiety — 4,12 (8 miejsc)",
@@ -9790,6 +10032,11 @@
 "en": "Arrival: men — 5.01 (10 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (10 places), 8.01 (15 places), 12.01 (15 places)",
 "pl": "Przyjazd: mężczyźni — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест); женщины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест)"
+},
+"Приїзд: чоловіки — 5.01 (6 місць), 7.01 (12 місць); жінки — 5.01 (6 місць), 7.01 (12 місць)": {
+"en": "Arrival: men — 5.01 (6 places), 7.01 (12 places); women — 5.01 (6 places), 7.01 (12 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (6 miejsc), 7,01 (12 miejsc); kobiety — 5,01 (6 miejsc), 7,01 (12 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (6 мест), 7.01 (12 мест); женщины - 5.01 (6 мест), 7.01 (12 мест)"
 },
 "Приїзд: чоловіки — 7.12 (1 місце)": {
 "en": "Arrival: men — 7.12 (1 place)",
@@ -9811,6 +10058,16 @@
 "pl": "Przyjazd: mężczyźni — 7,12 (13 miejsc), 8,12 (3 miejsca), 9,12 (3 miejsca); kobiety — 7,12 (13 miejsc), 8,12 (3 miejsca), 9,12 (3 miejsca)",
 "ru": "Приезд: мужчины - 7.12 (13 мест), 8.12 (3 места), 9.12 (3 места); женщины - 7.12 (13 мест), 8.12 (3 места), 9.12 (3 места)"
 },
+"Приїзд: чоловіки — 7.12 (14 місць); жінки — 7.12 (14 місць)": {
+"en": "Arrival: men — 7.12 (14 places); women — 7.12 (14 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (14 miejsc); kobiety — 7,12 (14 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (14 мест); женщины - 7.12 (14 мест)"
+},
+"Приїзд: чоловіки — 7.12 (15 місць), 9.12 (14 місць); жінки — 7.12 (15 місць), 9.12 (14 місць)": {
+"en": "Arrival: men — 7.12 (15 places), 9.12 (14 places); women — 7.12 (15 places), 9.12 (14 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (15 miejsc), 9,12 (14 miejsc); kobiety — 7,12 (15 miejsc), 9,12 (14 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (15 мест), 9.12 (14 мест); женщины - 7.12 (15 мест), 9.12 (14 мест)"
+},
 "Приїзд: чоловіки — 7.12 (15 місць); жінки — 7.12 (15 місць), 14.12 (8 місць)": {
 "en": "Arrival: men — 7.12 (15 seats); women — 7.12 (15 places), 14.12 (8 places)",
 "pl": "Przyjazd: mężczyźni — 7,12 (15 miejsc); kobiety — 7,12 (15 miejsc), 14,12 (8 miejsc)",
@@ -9825,6 +10082,11 @@
 "en": "Arrival: men — 7.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 7.12 (2 miejsca)",
 "ru": "Приезд: мужчины - 7.12 (2 места)"
+},
+"Приїзд: чоловіки — 7.12 (29 місць); жінки — 7.12 (29 місць), 14.12 (12 місць)": {
+"en": "Arrival: men — 7.12 (29 places); women — 7.12 (29 places), 14.12 (12 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (29 miejsc); kobiety — 7,12 (29 miejsc), 14,12 (12 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (29 мест); женщины - 7.12 (29 мест), 14.12 (12 мест)"
 },
 "Приїзд: чоловіки — 7.12 (29 місць); жінки — 7.12 (29 місць), 14.12 (13 місць)": {
 "en": "Arrival: men — 7.12 (29 seats); women — 7.12 (29 places), 14.12 (13 places)",
@@ -9841,6 +10103,16 @@
 "pl": "Przyjazd: mężczyźni — 7,12 (30 miejsc), 14,12 (40 miejsc); kobiety — 7,12 (30 miejsc), 14,12 (40 miejsc)",
 "ru": "Приезд: мужчины - 7.12 (30 мест), 14.12 (40 мест); женщины - 7.12 (30 мест), 14.12 (40 мест)"
 },
+"Приїзд: чоловіки — 7.12 (30 місць), 9.12 (20 місць); жінки — 7.12 (30 місць), 9.12 (20 місць)": {
+"en": "Arrival: men — 7.12 (30 places), 9.12 (20 places); women — 7.12 (30 places), 9.12 (20 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (30 miejsc), 9,12 (20 miejsc); kobiety — 7,12 (30 miejsc), 9,12 (20 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (30 мест), 9.12 (20 мест); женщины - 7.12 (30 мест), 9.12 (20 мест)"
+},
+"Приїзд: чоловіки — 7.12 (34 місця), 14.12 (40 місць)": {
+"en": "Arrival: men — 7.12 (34 places), 14.12 (40 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (34 miejsca), 14,12 (40 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (34 места), 14.12 (40 мест)"
+},
 "Приїзд: чоловіки — 7.12 (36 місць)": {
 "en": "Arrival: men — 7.12 (36 places)",
 "pl": "Przyjazd: mężczyźni — 7,12 (36 miejsc)",
@@ -9856,15 +10128,30 @@
 "pl": "Przyjazd: mężczyźni — 7,12 (4 miejsca); kobiety — 7,12 (4 miejsca)",
 "ru": "Приезд: мужчины - 7.12 (4 места); женщины - 7.12 (4 места)"
 },
+"Приїзд: чоловіки — 7.12 (40 місць), 14.12 (43 місця); жінки — 14.12 (1 місце)": {
+"en": "Arrival: men — 7.12 (40 places), 14.12 (43 places); women — 14.12 (1st place)",
+"pl": "Przyjazd: mężczyźni — 7,12 (40 miejsc), 14,12 (43 miejsca); kobiety — 14,12 (1 miejsce)",
+"ru": "Приезд: мужчины - 7.12 (40 мест), 14.12 (43 места); женщины - 14.12 (1 место)"
+},
 "Приїзд: чоловіки — 7.12 (43 місця), 14.12 (60 місць); жінки — 7.12 (43 місця), 14.12 (60 місць)": {
 "en": "Arrival: men — 7.12 (43 places), 14.12 (60 places); women — 7.12 (43 places), 14.12 (60 places)",
 "pl": "Przyjazd: mężczyźni — 7,12 (43 miejsca), 14,12 (60 miejsc); kobiety — 7,12 (43 miejsca), 14,12 (60 miejsc)",
 "ru": "Приезд: мужчины - 7.12 (43 места), 14.12 (60 мест); женщины - 7.12 (43 места), 14.12 (60 мест)"
 },
+"Приїзд: чоловіки — 7.12 (5 місць), 14.12 (2 місця); жінки — 7.12 (6 місць), 14.12 (4 місця)": {
+"en": "Arrival: men — 7.12 (5 places), 14.12 (2 places); women — 7.12 (6 places), 14.12 (4 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (5 miejsc), 14,12 (2 miejsca); kobiety — 7,12 (6 miejsc), 14,12 (4 miejsca)",
+"ru": "Приезд: мужчины - 7.12 (5 мест), 14.12 (2 места); женщины - 7.12 (6 мест), 14.12 (4 места)"
+},
 "Приїзд: чоловіки — 7.12 (5 місць), 14.12 (5 місць)": {
 "en": "Arrival: men — 7.12 (5 places), 14.12 (5 places)",
 "pl": "Przyjazd: mężczyźni — 7.12 (5 miejsc), 14.12 (5 miejsc)",
 "ru": "Приезд: мужчины - 7.12 (5 мест), 14.12 (5 мест)"
+},
+"Приїзд: чоловіки — 7.12 (5 місць); жінки — 7.12 (5 місць)": {
+"en": "Arrival: men — 7.12 (5 seats); women — 7.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 7,12 (5 miejsc); kobiety — 7,12 (5 miejsc)",
+"ru": "Приезд: мужчины - 7.12 (5 мест); женщины - 7.12 (5 мест)"
 },
 "Приїзд: чоловіки — 7.12 (6 місць); жінки — 7.12 (6 місць)": {
 "en": "Arrival: men — 7.12 (6 seats); women — 7.12 (6 places)",
@@ -9901,6 +10188,16 @@
 "pl": "Przyjazd: mężczyźni — 8,12 (2 miejsca); kobiety — 8,12 (2 miejsca)",
 "ru": "Приезд: мужчины - 8.12 (2 места); женщины - 8.12 (2 места)"
 },
+"Приїзд: чоловіки — 8.12 (20 місць), 14.12 (26 місць); жінки — 8.12 (20 місць), 14.12 (26 місць)": {
+"en": "Arrival: men — 8.12 (20 places), 14.12 (26 places); women — 8.12 (20 places), 14.12 (26 places)",
+"pl": "Przyjazd: mężczyźni — 8,12 (20 miejsc), 14,12 (26 miejsc); kobiety — 8,12 (20 miejsc), 14,12 (26 miejsc)",
+"ru": "Приезд: мужчины - 8.12 (20 мест), 14.12 (26 мест); женщины - 8.12 (20 мест), 14.12 (26 мест)"
+},
+"Приїзд: чоловіки — 8.12 (28 місць), 11.12 (10 місць); жінки — 8.12 (28 місць), 11.12 (10 місць)": {
+"en": "Arrival: men — 8.12 (28 places), 11.12 (10 places); women — 8.12 (28 places), 11.12 (10 places)",
+"pl": "Przyjazd: mężczyźni — 8,12 (28 miejsc), 11,12 (10 miejsc); kobiety — 8,12 (28 miejsc), 11,12 (10 miejsc)",
+"ru": "Приезд: мужчины - 8.12 (28 мест), 11.12 (10 мест); женщины - 8.12 (28 мест), 11.12 (10 мест)"
+},
 "Приїзд: чоловіки — 8.12 (29 місць), 11.12 (10 місць); жінки — 8.12 (29 місць), 11.12 (10 місць)": {
 "en": "Arrival: men — 8.12 (29 places), 11.12 (10 places); women — 8.12 (29 places), 11.12 (10 places)",
 "pl": "Przyjazd: mężczyźni — 8,12 (29 miejsc), 11,12 (10 miejsc); kobiety — 8,12 (29 miejsc), 11,12 (10 miejsc)",
@@ -9936,6 +10233,16 @@
 "pl": "Przyjazd: mężczyźni — 8,12 (8 miejsc); kobiety — 8,12 (8 miejsc)",
 "ru": "Приезд: мужчины - 8.12 (8 мест); женщины - 8.12 (8 мест)"
 },
+"Приїзд: чоловіки — 8.12 (9 місць)": {
+"en": "Arrival: men — 8.12 (9 places)",
+"pl": "Przyjazd: mężczyźni — 8.12 (9 miejsc)",
+"ru": "Приезд: мужчины - 8.12 (9 мест)"
+},
+"Приїзд: чоловіки — 9.12 (1 місце), 10.12 (1 місце); жінки — 10.12 (1 місце)": {
+"en": "Arrival: men — 9.12 (1 place), 10.12 (1 place); women — 10.12 (1st place)",
+"pl": "Przyjazd: mężczyźni — 9,12 (1 miejsce), 10,12 (1 miejsce); kobiety — 10,12 (1 miejsce)",
+"ru": "Приезд: мужчины - 9.12 (1 место), 10.12 (1 место); женщины - 10.12 (1 место)"
+},
 "Приїзд: чоловіки — 9.12 (1 місце); жінки — 9.12 (1 місце)": {
 "en": "Arrival: men — 9.12 (1st place); women — 9.12 (1st place)",
 "pl": "Przyjazd: mężczyźni — 9,12 (1 miejsce); kobiety — 9,12 (1 miejsce)",
@@ -9945,6 +10252,11 @@
 "en": "Arrival: men — 9.12 (2 places), 10.12 (10 places), 14.12 (128 places); women — 9.12 (2 places), 10.12 (10 places), 14.12 (128 places)",
 "pl": "Przyjazd: mężczyźni — 9,12 (2 miejsca), 10,12 (10 miejsc), 14,12 (128 miejsc); kobiety — 9,12 (2 miejsca), 10,12 (10 miejsc), 14,12 (128 miejsc)",
 "ru": "Приезд: мужчины - 9.12 (2 места), 10.12 (10 мест), 14.12 (128 мест); женщины - 9.12 (2 места), 10.12 (10 мест), 14.12 (128 мест)"
+},
+"Приїзд: чоловіки — 9.12 (2 місця), 10.12 (9 місць), 14.12 (133 місця); жінки — 9.12 (2 місця), 10.12 (9 місць), 14.12 (133 місця)": {
+"en": "Arrival: men — 9.12 (2 places), 10.12 (9 places), 14.12 (133 places); women — 9.12 (2 places), 10.12 (9 places), 14.12 (133 places)",
+"pl": "Przyjazd: mężczyźni — 9,12 (2 miejsca), 10,12 (9 miejsc), 14,12 (133 miejsca); kobiety — 9,12 (2 miejsca), 10,12 (9 miejsc), 14,12 (133 miejsca)",
+"ru": "Приезд: мужчины - 9.12 (2 места), 10.12 (9 мест), 14.12 (133 места); женщины - 9.12 (2 места), 10.12 (9 мест), 14.12 (133 места)"
 },
 "Приїзд: чоловіки — 9.12 (3 місця)": {
 "en": "Arrival: men — 9.12 (3 places)",
@@ -9970,6 +10282,16 @@
 "en": "Arrival: men — 9.12 (5 places), 14.12 (47 places); women — 9.12 (5 places), 14.12 (47 places)",
 "pl": "Przyjazd: mężczyźni — 9,12 (5 miejsc), 14,12 (47 miejsc); kobiety — 9,12 (5 miejsc), 14,12 (47 miejsc)",
 "ru": "Приезд: мужчины - 9.12 (5 мест), 14.12 (47 мест); женщины - 9.12 (5 мест), 14.12 (47 мест)"
+},
+"Приїзд: чоловіки — 9.12 (6 місць); жінки — 9.12 (6 місць)": {
+"en": "Arrival: men — 9.12 (6 seats); women — 9.12 (6 places)",
+"pl": "Przyjazd: mężczyźni — 9,12 (6 miejsc); kobiety — 9,12 (6 miejsc)",
+"ru": "Приезд: мужчины - 9.12 (6 мест); женщины - 9.12 (6 мест)"
+},
+"Приїзд: чоловіки — 9.12 (8 місць); жінки — 9.12 (8 місць)": {
+"en": "Arrival: men — 9.12 (8 seats); women — 9.12 (8 places)",
+"pl": "Przyjazd: mężczyźni — 9,12 (8 miejsc); kobiety — 9,12 (8 miejsc)",
+"ru": "Приезд: мужчины - 9.12 (8 мест); женщины - 9.12 (8 мест)"
 },
 "Приїзд: чоловіки — 9.12 (9 місць), 5.01 (6 місць), 7.01 (12 місць); жінки — 9.12 (9 місць), 5.01 (6 місць), 7.01 (12 місць)": {
 "en": "Arrival: men — 9.12 (9 places), 5.01 (6 places), 7.01 (12 places); women — 9.12 (9 places), 5.01 (6 places), 7.01 (12 places)",
@@ -11481,6 +11803,11 @@
 "pl": "Dzień pracy — 8–10 godzin; Praca od poniedziałku do piątku lub soboty; W sezonie (październik-grudzień) praca w soboty wynosi 8 lub 12 godzin. Przerwa: 25 minut. Dodatkowe usługi i konserwacja:",
 "ru": "Рабочий день – 8–10 часов; Работа с понедельника по пятницу или субботу; В сезон (октябрь-декабрь) работа в субботу - 8 или 12 часов. Перерыв: 25 минут. Дополнительные услуги и содержание:"
 },
+"Робочі процеси можуть змінюватися, не переводять на новий процес, поки не навчишся попередньому, Є знижки на харчування (їжу виносити не можна), На території є кухня, роздягальня, їдальня": {
+"en": "Work processes may change, you will not be transferred to a new process until you learn the previous one, There are discounts on food (food cannot be taken out), There is a kitchen, changing room, dining room on the territory",
+"pl": "Procesy pracy mogą ulec zmianie, nie zostaniesz przeniesiony do nowego procesu, dopóki nie nauczysz się poprzedniego, Istnieją zniżki na jedzenie (jedzenia nie można wyjąć), Na terenie znajduje się kuchnia, przebieralnia, jadalnia",
+"ru": "Рабочие процессы могут меняться, не переводят на новый процесс, пока не научишься предыдущему, Есть скидки на питание (еду выносить нельзя), На территории есть кухня, раздевалка, столовая"
+},
 "Робітник на логістичний склад": {
 "en": "Logistics warehouse worker",
 "pl": "Pracownik magazynu logistycznego",
@@ -11620,6 +11947,11 @@
 "en": "Understanding of the Polish language, No experience required, Willingness to work and develop the company (possible promotion)",
 "pl": "Znajomość języka polskiego, Nie wymagamy doświadczenia, Chęć pracy i rozwoju firmy (możliwy awans)",
 "ru": "Понимание польского языка, Опыт не нужен, Желание работать и развивать предприятие (возможно повышение в должности)"
+},
+"Розуміти та вміти відповідати на польській мові, Бути готовим до плаваючого графіку, Працювати з нарощеними віями та нігтями категорично не можна (робота з продукцією)": {
+"en": "Understand and be able to answer in Polish, Be ready for a floating schedule, It is absolutely not possible to work with eyelash extensions and nails (work with products)",
+"pl": "Rozumieć i odpowiadać po polsku, Być przygotowanym na płynny grafik, Absolutnie nie jest możliwa praca przy przedłużaniu rzęs i paznokciach (praca z produktami)",
+"ru": "Понимать и уметь отвечать на польском языке, быть готовым к плавающему графику, работать с наращенными ресницами и ногтями категорически нельзя (работа с продукцией)"
 },
 "Ручне завантаження/розвантаження фур парами та комплектація на візок, Транспортування палет по території складу за допомогою вилкового фронтального навантажувача, Розміщення палет на стелажах, Робота з комп'ютером, сканером, Транспортування продукції за допомогою рохлі": {
 "en": "Manual loading/unloading of vans in pairs and equipment on a cart, Transporting pallets around the warehouse using a fork-lift front loader, Placing pallets on racks, Working with a computer, scanner, Transporting products using a rack",
@@ -11770,6 +12102,11 @@
 "en": "UDT certificate Knowledge of Polish or English at a communicative level Knowledge of technical drawing Ability to work with a computer Working conditions: -Modern enterprise",
 "pl": "Certyfikat UDT Znajomość języka polskiego lub angielskiego na poziomie komunikatywnym Znajomość rysunku technicznego Umiejętność pracy z komputerem Warunki pracy: -Nowoczesne przedsiębiorstwo",
 "ru": "Сертификат UDT Знание польского или английского языка на коммуникативном уровне Знание технического чертежа Умение работать с компьютером Условия работы: -Современное предприятие"
+},
+"Склад автомобільних запчастин": {
+"en": "Warehouse of automobile spare parts",
+"pl": "Magazyn części zamiennych do samochodów",
+"ru": "Состав автомобильных запчастей"
 },
 "Склад брендового одягу Jasionka": {
 "en": "Composition of branded clothing Jasionka",
@@ -12886,6 +13223,11 @@
 "pl": "Część międzynarodowej grupy Dellner jest producentem systemów połączeń kolejowych i jest największym pracodawcą w Miszewce.",
 "ru": "Часть международной группы Dellner – производитель систем соединения поездов, крупнейший работодатель в Мишевке."
 },
+"Чисте та нове приміщення, Є їдальня, чайник та мікрохвильова піч, Температура в приміщенні — кімнатна, На підприємстві шумно (за необхідності видають засоби захисту слуху)": {
+"en": "Clean and new premises, There is a dining room, a kettle and a microwave, The temperature in the room is room temperature, The company is noisy (hearing protection is provided if necessary)",
+"pl": "Czysty i nowy lokal, Jest jadalnia, czajnik i kuchenka mikrofalowa, Temperatura w pomieszczeniu jest temperaturą pokojową, W firmie panuje hałas (w razie potrzeby zapewnione są ochronniki słuchu)",
+"ru": "Чистое и новое помещение, Есть столовая, чайник и микроволновка, Температура в помещении — комнатная, На предприятии шумно (при необходимости выдают средства защиты слуха)"
+},
 "Чищення, шліфування та лакування форм до машин, допомога при зварюванні простих елементів зварювання Migomat, робота з різними електроінструментами, прибирання після процесу, На підприємстві все показують та навчають, головне бажання працювати, Людину під час роботи можуть ставити на різні процеси та відділи!": {
 "en": "Cleaning, grinding and varnishing of forms for machines, assistance in welding simple Migomat welding elements, work with various power tools, cleaning after the process, Everything is shown and taught at the enterprise, the main desire to work, A person can be assigned to different processes and departments during work!",
 "pl": "Czyszczenie, szlifowanie i lakierowanie form do maszyn, pomoc przy spawaniu prostych elementów spawalniczych Migomat, praca z różnymi elektronarzędziami, sprzątanie po procesie, Wszystko jest pokazywane i nauczane w przedsiębiorstwie, główna chęć do pracy, Osoba może być przydzielona do różnych procesów i działów w trakcie pracy!",
@@ -13795,6 +14137,11 @@
 "en": "availability of current health care tests willingness to work in shifts willingness to work standing up responsibility for assigned tasks willingness to work long-term seasonal work",
 "pl": "dostępność aktualnych badań lekarskich chęć pracy zmianowej chęć pracy na stojąco odpowiedzialność za powierzone zadania chęć do pracy długoterminowa praca sezonowa",
 "ru": "наличие актуальных анализов санэпида готовность работать посменно готовность работать стоя ответственность за порученные задания готовность работать долгосрочно труд на сезон"
+},
+"наявність актуальних аналізів санепіду готовність працювати позмінно готовність працювати стоячи відповідальність за доручені завдання готовність працювати довгостроково праця на сезон Умови роботи: Що заборонено: носити ювелірні вироби, прикраси розпущене волосся нафарбовані нігті макіяж, накладні вії": {
+"en": "availability of up-to-date medical tests willingness to work in shifts willingness to work standing responsible for assigned tasks willingness to work long-term work for the season Working conditions: What is prohibited: wearing jewelry, ornaments loose hair painted nails makeup, false eyelashes",
+"pl": "dostępność aktualnych badań lekarskich chęć pracy zmianowej chęć do pracy na stanowisku odpowiedzialnym za powierzone zadania chęć do pracy długoterminowa praca sezonowa Warunki pracy: Co jest zabronione: noszenie biżuterii, ozdób rozpuszczone włosy pomalowane paznokcie makijaż, sztuczne rzęsy",
+"ru": "наличие актуальных анализов санэпида готовность работать посменно готовность работать стоя ответственность за порученные задания готовность работать долгосрочно труд на сезон Условия работы: Что запрещено: носить ювелирные изделия, украшения распущенные волосы накрашенные ногти макияж, накладные ресницы"
 },
 "недалеко від роботи, оплачується незалежно від відпрацьованих днів; доплата +2 зл нетто/год при власному житлі (за умови 100% ефективності).": {
 "en": "not far from work, paid regardless of days worked; surcharge + PLN 2 net/hour for own housing (subject to 100% efficiency).",
