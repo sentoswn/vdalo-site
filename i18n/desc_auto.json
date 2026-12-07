@@ -7179,6 +7179,11 @@
 "pl": "operatora UDT",
 "ru": "Оператор УДТ"
 },
+"Оператор бокового вилкового електронавантажувача з UDT": {
+"en": "Electric side fork lift operator with UDT",
+"pl": "Operator elektrycznego wózka widłowego bocznego z UDT",
+"ru": "Оператор бокового вилочного электропогрузчика с UDT"
+},
 "Оператор бокового вилкового електропогрузчика з UDT": {
 "en": "Electric forklift operator with UDT",
 "pl": "Operator wózka widłowego elektrycznego z UDT",
