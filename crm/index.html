@@ -684,6 +684,9 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
   var STALE = ["call", "noans", "wrote", "contacted", "dialog", "waiting"], STALE_MS = 3 * 36e5;   // «На зв’язку», «Діалог», «Чекає вакансію»: без змін 3 год — червоне
   var NEW_WARN = 5 * 6e4, NEW_RED = 30 * 6e4;   // нова заявка: 5 хв — жовта, 30 хв — червона
   // насичено-червоне: нову заявку взагалі не чіпали (статус «Нова», без нотатки) 30+ хв, або будь-яка активна заявка без зміни статусу 2+ дні
+  // підсвічуються лише нові заявки: 5 хв — жовта, 30 хв — червона, 30 хв без жодної дії (без нотатки) — насичено-червона; решта — білі
+  function rowHi(l){ if (l.status !== "new") return ""; var w = Date.now() - waitStart(l);
+    return w > NEW_RED ? (String(l.manager_note || "").trim() ? " stale" : " crit stale") : w > NEW_WARN ? " warn" : ""; }
   function isCrit(l){ var st = l.status; if (st === "rejected" || st === "paid" || st === "age") return false;
     var since = Date.now() - new Date(st === "new" ? waitStart(l) : (l.status_at || l.updated_at || l.created_at)).getTime();
     return st === "new" ? since > NEW_RED && !String(l.manager_note || "").trim() : since > 2 * 864e5; }
@@ -691,7 +694,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
   function staleMs(l){ return STALE.indexOf(l.status) >= 0 ? Date.now() - new Date(l.status_at || l.updated_at || l.created_at).getTime() : 0; }
   function waitBadge(l){
     var sm = staleMs(l);
-    if (sm) return '<small style="color:' + (sm > STALE_MS ? (isWarn(l) ? "#a16207" : "var(--red)") : "var(--muted)") + ';font-weight:700">' + (sm > STALE_MS ? ic("clock", "xs") + " без змін " : "у статусі ") + E(mins(sm)) + '</small>';
+    if (sm) return '<small style="color:' + "var(--muted)" + ';font-weight:700">' + "у статусі " + E(mins(sm)) + '</small>';
     if (l.status !== "new" || (S.own && !l.manager_id && false)) return "";
     var w = Date.now() - waitStart(l), late = w > NEW_RED, soon = w > NEW_WARN;
     return '<small style="color:' + (late ? "var(--red)" : soon ? "#a16207" : "var(--muted)") + ';font-weight:700">' + (late || soon ? ic("clock", "xs") + " " : "") + 'чекає ' + E(mins(w)) + '</small>';
@@ -837,7 +840,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         '<div id="bulk"></div>' +
         '<div class="card"><table class="tbl lt"><thead><tr><th class="ck"><input type="checkbox" class="ck" id="ck-all" title="Вибрати всіх"></th><th>Дата</th><th>Кандидат</th><th><button type="button" class="thf' + (S.vacF ? ' on' : '') + '" id="vac-f" title="Показати кандидатів на конкретну вакансію">' + (S.vacF ? E(S.vacF.length > 28 ? S.vacF.slice(0, 27) + "…" : S.vacF) : "Вакансія") + ' ▾</button>' + (S.vacF ? '<button type="button" class="thx" id="vac-x" title="Скинути">✕</button>' : '') + '</th><th>Канал</th>' + (S.own ? '<th>Менеджер</th>' : '') + '<th>Статус</th><th class="nt-h">Примітки</th><th class="tk-h">Задачі</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(l){
-          return '<tr class="row' + (isCrit(l) ? " crit" : "") + (taskOverdue(l) || (staleMs(l) > STALE_MS && !isWarn(l)) || (l.status === "new" && Date.now() - waitStart(l) > NEW_RED) ? " stale" : (isWarn(l) && staleMs(l) > STALE_MS) || (l.status === "new" && Date.now() - waitStart(l) > NEW_WARN) ? " warn" : "") + '" data-id="' + l.id + '"><td class="ck"><input type="checkbox" class="ck" data-ck="' + l.id + '"' + (S.sel[l.id] ? " checked" : "") + '></td><td class="hide-m">' + E(dt(l.created_at, true)) + '</td>' +
+          return '<tr class="row' + rowHi(l) + '" data-id="' + l.id + '"><td class="ck"><input type="checkbox" class="ck" data-ck="' + l.id + '"' + (S.sel[l.id] ? " checked" : "") + '></td><td class="hide-m">' + E(dt(l.created_at, true)) + '</td>' +
             '<td class="c-who"><div class="who">' + avatar(l.name) + '<div><b>' + E(l.name) + (l.age ? '<span class="age">, ' + E(ageTxt(l.age)) + '</span>' : '') + ' <span class="lno">№' + l.id + '</span></b><small>' + ((l.phone || "").replace(/\D/g, "").length >= 9 ? '<a class="tel" href="tel:' + E((l.phone || "").replace(/[^\d+]/g, "")) + '" title="Подзвонити">' + E(l.phone) + '</a>' : E(l.phone)) + (l.who ? " · " + E(whoTxt(l)) : "") + '</small></div></div></td>' +
             '<td class="hide-m c-vac">' + E((l.vacancy_title || "Будь-яка").replace(/ · Оператор: .*$/, "")) + opBadge(l) + (l.employer ? '<small>' + E(l.employer) + '</small>' : "") + '</td>' +
             '<td class="hide-m c-ch">' + chBadge(l) + (l.referrer ? '<small>від ' + E(pname(l.referrer)) + '</small>' : "") + '</td>' +
