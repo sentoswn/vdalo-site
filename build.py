@@ -18,6 +18,7 @@ import json
 import os
 import re
 import shutil
+import sys
 from zoneinfo import ZoneInfo
 
 from articles import ARTICLES
@@ -1613,6 +1614,13 @@ def main():
     print(f"OK: головна + {len(live)} посадкових + {len(items)} сторінок вакансій; sitemap: {len(sitemap)} URL")
     for p, lst in live:
         print(f"  /{p['slug']}/  {len(lst)}")
+    # редакторська перевірка статей (посилання, title/desc, FAQ) — лише звіт, збірку не зупиняє
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import check_articles
+        check_articles.main([])
+    except Exception as e:  # noqa: BLE001
+        print("check_articles: не вдалося виконати перевірку:", e)
 
 
 if __name__ == "__main__":

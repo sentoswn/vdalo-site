@@ -1,0 +1,121 @@
+"""Редакторська перевірка статей /statti/ перед публікацією.
+
+    python3 tools/check_articles.py              # усі статті
+    python3 tools/check_articles.py slug1 slug2  # лише вказані
+
+Перевіряє в кожній статті:
+  • внутрішні посилання (href="/...") — сторінка має існувати: стаття з ARTICLES,
+    посадкова з PAGES (build.py) або згенерована тека з index.html;
+  • довжину title без « | Вдало» (≤ 60) і desc (≤ 155), заповненість h1/lead/updated;
+  • блок «Часті запитання» (h2 + щонайменше 4 пари h3/p — з нього будується FAQPage);
+  • 3–5+ внутрішніх посилань і непорожній список sources (лише http/https);
+  • заборонені згадки (назви партнерів, телефони) і <script> у тексті;
+  • дублі slug і однакові h1/title (канібалізація).
+Помилки — рядки «ПОМИЛКА», попередження — «увага». Код виходу 1, якщо є помилки.
+build.py викликає перевірку наприкінці й лише друкує звіт (збірку не зупиняє).
+"""
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from articles import ARTICLES  # noqa: E402
+
+SUFFIX = " | Вдало"
+FORBIDDEN = re.compile(r"\bEWL\b|\bGremi\b|KRAZ\s*(?:nr|№|номер)\s*\d|\+48\s?\d{3}|\+420\s?\d{3}|\+370\s?\d{3}", re.I)
+SERVICE = {"", "statti", "vakansii", "zayavka", "kontakty", "pro-nas", "pytannia", "yak-tse-pratsiuie",
+           "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v"}
+
+
+def landing_slugs():
+    try:
+        from build import PAGES  # noqa: WPS433
+        return {p["slug"] for p in PAGES}
+    except Exception:  # build.py може бути недоступний поза репозиторієм
+        return set()
+
+
+def page_exists(path, arts, lands):
+    path = path.split("#")[0].split("?")[0]
+    parts = [p for p in path.strip("/").split("/") if p]
+    if parts and parts[0] in ("ru", "en", "pl"):
+        parts = parts[1:]
+    if not parts:
+        return True
+    if parts[0] == "statti":
+        return len(parts) == 1 or parts[1] in arts
+    if parts[0] in SERVICE or parts[0] in lands:
+        return True
+    return os.path.exists(os.path.join(ROOT, *parts, "index.html"))
+
+
+def check(a, arts, lands):
+    errs, warns = [], []
+    t = a.get("title", "")
+    base = t[:-len(SUFFIX)] if t.endswith(SUFFIX) else t
+    if not t.endswith(SUFFIX):
+        warns.append("title без « | Вдало»")
+    if len(base) > 60:
+        errs.append(f"title {len(base)} > 60 символів")
+    if len(a.get("desc", "")) > 155:
+        errs.append(f"desc {len(a['desc'])} > 155 символів")
+    for k in ("h1", "desc", "lead", "updated", "body"):
+        if not a.get(k):
+            errs.append(f"порожнє поле {k}")
+    if a.get("updated") and not re.fullmatch(r"\d\d\.\d\d\.20\d\d", a["updated"]):
+        errs.append(f"updated не у форматі ДД.ММ.РРРР: {a['updated']}")
+    body = a.get("body", "")
+    if re.search(r"<script", body, re.I):
+        errs.append("<script> у тексті статті")
+    m = FORBIDDEN.search(" ".join((body, a.get("lead", ""), a.get("desc", ""))))
+    if m:
+        errs.append(f"заборонена згадка: «{m.group(0)}»")
+    links = re.findall(r'href="(/[^"]*)"', body)
+    bad = sorted({h for h in links if not page_exists(h, arts, lands)})
+    for h in bad:
+        errs.append(f"посилання на неіснуючу сторінку: {h}")
+    if any(h.rstrip("/") == f"/statti/{a['slug']}" for h in links):
+        warns.append("стаття посилається сама на себе")
+    if len(set(links)) < 3:
+        warns.append(f"лише {len(set(links))} внутрішніх посилань (треба 3–5)")
+    faq = re.search(r"<h2>Часті запитання</h2>(.*?)(?=<h2|$)", body, re.S)
+    n = len(re.findall(r"<h3>.*?</h3>\s*<p>", faq.group(1), re.S)) if faq else 0
+    if n < 4:
+        warns.append(f"блок «Часті запитання»: {n} питань (треба 4–6)")
+    src = a.get("sources") or []
+    if not src:
+        warns.append("немає джерел (sources)")
+    for name, url in src:
+        if not re.match(r"https?://", url):
+            errs.append(f"джерело без http(s): {name}")
+    return errs, warns
+
+
+def main(argv):
+    arts = {a["slug"] for a in ARTICLES}
+    lands = landing_slugs()
+    total = 0
+    seen = {}
+    for a in ARTICLES:
+        for k in ("slug", "h1", "title"):
+            v = a.get(k, "").strip().lower()
+            if v in seen.setdefault(k, {}):
+                print(f"ПОМИЛКА  {a['slug']}: такий самий {k}, як у {seen[k][v]}")
+                total += 1
+            seen[k][v] = a["slug"]
+    for a in ARTICLES:
+        if argv and a["slug"] not in argv:
+            continue
+        errs, warns = check(a, arts, lands)
+        total += len(errs)
+        for e in errs:
+            print(f"ПОМИЛКА  {a['slug']}: {e}")
+        for w in warns:
+            print(f"увага    {a['slug']}: {w}")
+    print(f"Перевірено статей: {len(argv) if argv else len(ARTICLES)}; помилок: {total}")
+    return 1 if total else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
