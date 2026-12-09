@@ -1146,12 +1146,31 @@ def article_page(a):
             "</section>\n  ")
 
 
+def published_dates():
+    """Дати публікації статей з журналу tools/seo-plan.md («- [x] ДД.ММ.РРРР slug — …»).
+    Поле "published" у статті (ДД.ММ.РРРР) має пріоритет; якщо дати немає — datePublished не пишемо."""
+    try:
+        txt = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "seo-plan.md"), encoding="utf-8").read()
+    except OSError:
+        return {}
+    return {s: d for d, s in re.findall(r"^- \[x\] (\d\d\.\d\d\.\d{4}) ([a-z0-9-]+) —", txt, re.M)}
+
+
+PUBLISHED = published_dates()
+
+
 def article_ld(a, path):
-    d = "-".join(reversed(a["updated"].split(".")))
-    return {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"],
-            "inLanguage": "uk", "dateModified": d, "mainEntityOfPage": SITE + path,
-            "author": {"@type": "Organization", "name": "Вдало", "url": SITE + "/"},
-            "publisher": {"@type": "Organization", "name": "Вдало", "url": SITE + "/"}}
+    iso = lambda x: "-".join(reversed(x.split(".")))
+    d = iso(a["updated"])
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"],
+          "inLanguage": "uk", "image": SITE + "/og.png", "dateModified": d, "mainEntityOfPage": SITE + path,
+          "author": {"@type": "Organization", "name": "Вдало", "url": SITE + "/"},
+          "publisher": {"@type": "Organization", "name": "Вдало", "url": SITE + "/",
+                        "logo": {"@type": "ImageObject", "url": SITE + "/og.png"}}}
+    pub = a.get("published") or PUBLISHED.get(a["slug"])
+    if pub:
+        ld["datePublished"] = min(iso(pub), d)
+    return ld
 
 
 def article_faq_ld(a):
