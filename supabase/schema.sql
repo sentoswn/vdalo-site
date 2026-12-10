@@ -392,14 +392,14 @@ create policy s_write on public.settings for all using (public.is_admin()) with 
 drop policy if exists l_insert on public.leads;
 create policy l_insert on public.leads for insert with check (true);
 drop policy if exists l_staff on public.leads;
-create policy l_staff on public.leads for select using (public.is_admin() or (public.is_staff() and (manager_id = auth.uid() or auth.uid() = any(managers))));
+create policy l_staff on public.leads for select using (public.is_staff());   -- з 10.12.2026 усі менеджери бачать усі заявки
 drop policy if exists l_staff_upd on public.leads;
-create policy l_staff_upd on public.leads for update using (public.is_admin() or (public.is_staff() and (manager_id = auth.uid() or auth.uid() = any(managers)))) with check (public.is_staff());
+create policy l_staff_upd on public.leads for update using (public.is_staff()) with check (public.is_staff());
 drop policy if exists l_staff_del on public.leads;
 create policy l_staff_del on public.leads for delete using (public.is_admin());
 
 drop policy if exists le_staff on public.lead_events;
-create policy le_staff on public.lead_events for select using (public.is_admin() or exists (select 1 from public.leads l where l.id = lead_id and (l.manager_id = auth.uid() or auth.uid() = any(l.managers))));
+create policy le_staff on public.lead_events for select using (public.is_staff());
 
 drop policy if exists e_insert on public.employer_leads;
 create policy e_insert on public.employer_leads for insert with check (status = 'new' and manager_note is null);

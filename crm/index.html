@@ -558,7 +558,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       try { localStorage.setItem("vdalo-staff", "1"); } catch (e) {}
       if (!S.own && !me.onboarded_at) { managerForm(true); return; }
       document.querySelectorAll("#tabs [data-own]").forEach(function(b){ b.hidden = !S.own; });
-      document.getElementById("t-leads").textContent = S.own ? "Кандидати" : "Мої кандидати";
+      document.getElementById("t-leads").textContent = "Кандидати";
       document.getElementById("t-pay").textContent = S.own ? "Оплата за кандидата" : "Пріоритетні вакансії";
       API.staff().then(function(st){ S.staff = st; }).catch(function(){});
       API.settings().then(function(st){ S.st = st; }).catch(function(){});
