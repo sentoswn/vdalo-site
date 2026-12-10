@@ -1110,6 +1110,47 @@ def rate_label():
     return "середнім банківським курсом" if RATES.get("src") == "bank" else "курсом НБУ"
 
 
+# групи на сторінці /statti/: (id-якір, заголовок); стаття може задати поле "group" явно
+ARTICLE_GROUPS = [("polshcha", "Робота в Польщі"), ("chekhiia", "Робота в Чехії"), ("lytva", "Робота в Литві"),
+                  ("slovachchyna", "Робота в Словаччині"), ("doroha", "Дорога, житло й безпека")]
+GENERAL_ARTICLES = {"yak-ne-potrapyty-do-shakhraiv", "shcho-vziaty-v-dorohu", "zhytlo-vid-robotodavtsia",
+                    "robota-dlia-par-za-kordonom", "vyizd-cholovikiv-18-22-na-robotu", "yak-perevirytu-ahentsiiu-kraz",
+                    "minimalna-zarplata-lytva-chekhiia-slovachchyna"}
+
+
+def article_group(a):
+    if a.get("group"):
+        return a["group"]
+    s = a["slug"]
+    if s in GENERAL_ARTICLES:
+        return "doroha"
+    for key, g in (("chekh", "chekhiia"), ("lytv", "lytva"), ("slovach", "slovachchyna")):
+        if key in s:
+            return g
+    first = (a.get("pages") or [""])[0]
+    return {"robota-v-chekhii": "chekhiia", "robota-v-lytvi": "lytva", "robota-v-slovachchyni": "slovachchyna"}.get(first, "polshcha")
+
+
+def statti_hub_html():
+    """Сторінка /statti/: навігація-якорі + розділи за країнами (h2), картки статей (h3)."""
+    groups = [(gid, name, [a for a in ARTICLES if article_group(a) == gid]) for gid, name in ARTICLE_GROUPS]
+    groups = [g for g in groups if g[2]]
+    nav = '<nav class="atoc" aria-label="Розділи статей">' + "".join(
+        f'<a href="#{gid}">{esc(name)} · {len(lst)}</a>' for gid, name, lst in groups) + "</nav>"
+    secs = "".join(f'<section class="agroup" id="{gid}"><h2>{esc(name)}</h2><div class="alist">'
+                   + "".join(article_card(a, "h3") for a in lst) + "</div></section>"
+                   for gid, name, lst in groups)
+    return nav + secs
+
+
+def statti_list_ld(path):
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Статті про роботу за кордоном",
+            "url": SITE + path, "inLanguage": "uk",
+            "mainEntity": {"@type": "ItemList", "numberOfItems": len(ARTICLES), "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/statti/{a['slug']}/", "name": a["h1"]}
+                for i, a in enumerate(ARTICLES)]}}
+
+
 def article_card(a, tag="h3"):
     return (f'<a class="acard" href="/statti/{a["slug"]}/"><{tag}>{esc(a["h1"])}</{tag}>'
             f'<p>{esc(a["lead"])}</p><span>Читати · {esc(a["read"])}</span></a>')
@@ -1355,10 +1396,10 @@ def main():
     cr = [("Головна", "/"), ("Статті", path)]
     t = region(tpl, "head", head("Статті про роботу за кордоном для українців | Вдало",
                                  "Корисні гайди: скільки на руки в Польщі, документи, договір доручення чи трудовий, робота без знання мови, як уникнути шахраїв.",
-                                 path, [crumbs_ld(cr)], {"ids": [v["id"] for v in hot]}))
+                                 path, [crumbs_ld(cr), statti_list_ld(path)], {"ids": [v["id"] for v in hot]}))
     t = region(t, "hero", "\n  " + crumbs([("Головна", "/"), ("Статті", "")])
                + '\n  <section id="hero"><div class="statti-head"><h1>Статті про роботу за кордоном</h1><p>Простими словами про документи, договори, дорогу й безпеку — щоб ви їхали підготовленими.</p></div>'
-               + '<div class="alist">' + "".join(article_card(a, "h2") for a in ARTICLES) + "</div></section>\n  ")
+               + statti_hub_html() + "</section>\n  ")
     t = region(t, "vach", "Вакансії, відкриті зараз")
     t = region(t, "grid", grid_html(hot))
     t = region(t, "text", text_section("Напрямки", [], None, live, None))
