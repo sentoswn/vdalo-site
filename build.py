@@ -1156,6 +1156,42 @@ def article_card(a, tag="h3"):
             f'<p>{esc(a["lead"])}</p><span>Читати · {esc(a["read"])}</span></a>')
 
 
+TRANSLIT = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюяёыэъ",
+                    ["a", "b", "v", "h", "g", "d", "e", "ie", "zh", "z", "y", "i", "i", "i", "k", "l", "m", "n", "o", "p", "r", "s",
+                     "t", "u", "f", "kh", "ts", "ch", "sh", "shch", "", "iu", "ia", "e", "y", "e", ""]))
+
+
+def anchor_id(text, used):
+    """Латинський якір для h2: «Часті запитання» → chasti-zapytannia (унікальний у межах сторінки)."""
+    t = re.sub(r"<[^>]+>", "", html.unescape(text)).lower()
+    t = "".join(TRANSLIT.get(c, c) for c in t)
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    t = "-".join(t.split("-")[:6]) or "rozdil"
+    base, n = t, 2
+    while t in used:
+        t, n = f"{base}-{n}", n + 1
+    used.add(t)
+    return t
+
+
+def article_toc(body):
+    """Зміст статті з h2 (від 4 розділів): додає id до h2 і повертає (body, nav).
+    Якорі дають Google посилання «Перейти до розділу» у видачі й зручну навігацію на телефоні."""
+    heads = re.findall(r"<h2>(.*?)</h2>", body, re.S)
+    if len(heads) < 4:
+        return body, ""
+    used, items = set(), []
+
+    def add_id(m):
+        aid = anchor_id(m.group(1), used)
+        items.append((aid, m.group(1)))
+        return f'<h2 id="{aid}">{m.group(1)}</h2>'
+    body = re.sub(r"<h2>(.*?)</h2>", add_id, body, flags=re.S)
+    nav = ('<nav class="art-toc" aria-label="Зміст статті"><b>Зміст</b><ol>'
+           + "".join(f'<li><a href="#{aid}">{t}</a></li>' for aid, t in items) + "</ol></nav>")
+    return body, nav
+
+
 def article_page(a):
     from urllib.parse import quote
     src = ""
@@ -1164,13 +1200,14 @@ def article_page(a):
                + "<br>".join(f'<a href="{esc(u)}" target="_blank" rel="noopener nofollow">{esc(t)}</a>' for t, u in a["sources"]) + "</div>")
     msg = "Вітаю! Прочитав(ла) статтю «" + a["h1"] + "» на сайті. Хочу підібрати роботу."
     others = related_articles(a)
+    body, toc = article_toc(a["body"])
     return (crumbs([("Головна", "/"), ("Статті", "/statti/"), (a["h1"], "")])
             + '\n  <section class="vpage" id="hero">'
             '<article class="vbox art">'
             f'<h1>{esc(a["h1"])}</h1>'
             f'<div class="art-meta"><span>Оновлено {esc(a["updated"])}</span><span>Читати {esc(a["read"])}</span></div>'
             f'<p class="lead">{esc(a["lead"])}</p>'
-            + a["body"] + src +
+            + toc + body + src +
             "</article>"
             '<aside class="side">'
             "<h2>Підберемо роботу безкоштовно</h2>"
