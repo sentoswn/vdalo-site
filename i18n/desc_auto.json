@@ -1769,6 +1769,11 @@
 "pl": "900 zł/miesiąc. Hostel, 3-4 osoby w pokoju lub 2 pary rodzinne. Prosimy o przywiezienie własnej pościeli i naczyń. Płatność naliczana jest od pierwszego dnia pobytu",
 "ru": "900 zł/мес. Хостел, по 3–4 человека в комнате или по 2 семейные пары. Просим брать с собой свое постельное белье и посуду. Оплата начисляется с первого дня заселения"
 },
+"900 zł/місяць. У кімнаті проживає 2–3 особи. Квартира розташована майже в центрі Gdańsk": {
+"en": "900 zł/month. 2-3 people live in the room. The apartment is located almost in the center of Gdańsk",
+"pl": "900 zł/miesiąc. W pokoju mieszkają 2-3 osoby. Mieszkanie zlokalizowane jest niemal w centrum Gdańska",
+"ru": "900 zł/месяц. В комнате проживает 2-3 человека. Квартира расположена почти в центре Gdańsk"
+},
 "900 зл в місяць (знімається з зарплати). 2 - 3 людини в кімнаті. Прохання мати власну постільну білизну": {
 "en": "PLN 900 per month (deducted from salary). 2 - 3 people in the room. Please bring your own bed linen",
 "pl": "900 zł miesięcznie (odliczane od wynagrodzenia). 2 - 3 osoby w pokoju. Proszę zabrać ze sobą własną pościel",
@@ -4628,6 +4633,11 @@
 "en": "Experience and knowledge of the language are not required. Women are not allowed to wear gel nail polish, eyelash extensions and make-up. Perfume is also not allowed before and during work By submitting your resume or responding to this ad, do you consent to the processing of your personal data by APT Connection for recruitment purposes in accordance with the GDPR Regulation (RODO)?",
 "pl": "Doświadczenie i znajomość języka nie są wymagane. Kobietom nie wolno nosić żelu do paznokci, przedłużania rzęs ani makijażu. Zakaz używania perfum również przed i w trakcie pracy Wysyłając CV lub odpowiadając na to ogłoszenie wyrażasz zgodę na przetwarzanie Twoich danych osobowych przez APT Connection dla celów rekrutacyjnych zgodnie z Rozporządzeniem RODO (RODO)?",
 "ru": "Опыт и знание языка не являются обязательными, Женщинам запрещен гель-покрытие на ногтях, наращенные ресницы и макияж. Также не разрешается использовать духи до и во время работы, отправляя резюме или отзываясь на это объявление, даете ли вы согласие на обработку ваших персональных данных компанией APT Connection с целью рекрутинга в соответствии с Регламентом GDPR (RODO)?"
+},
+"Досвід у роботах з наведення порядку та благоустрою буде великим плюсом, але не є обов’язковим, обов'язково досвід роботи на будівництві, Мінімальна польська мова (розуміти, відповідати)": {
+"en": "Experience in cleaning and landscaping works will be a big plus, but not mandatory, experience in construction is a must, Minimum Polish language (understand, respond)",
+"pl": "Doświadczenie w pracach porządkowych i małej architektury będzie dużym plusem, ale nie jest obowiązkowe, doświadczenie na budowie wymagane, minimum znajomość języka polskiego (rozumiem, odpowiadam)",
+"ru": "Опыт в работах по наведению порядка и благоустройства будет большим плюсом, но не является обязательным, обязательно опыт работы на строительстве, Минимальный польский язык"
 },
 "Досвід і знання мови не обов’язкові, Хороший зір і швидкість вище середнього": {
 "en": "Experience and knowledge of the language are not necessary, Good eyesight and above average speed",
@@ -8154,6 +8164,11 @@
 "pl": "pn.-sob., zmianowe (w sezonie możliwa jest praca w niedziele), I zmiana: 5:00-15:00, II zmiana: 15:00-01:00",
 "ru": "Пн-Сб., посменно (в сезон возможна работа в воскресенье), 1 смена: 5:00-15:00, 2 смена: 15:00-01:00"
 },
+"Пн-Сб., позмінно (в сезон можлива робота в неділю), 1 зміна: 5:00-15:00, 2 зміна: 15:00-01:00": {
+"en": "Mon.-Sat., in shifts (working on Sundays is possible during the season), 1st shift: 5:00-15:00, 2nd shift: 15:00-01:00",
+"pl": "pn.-sob., w systemie zmianowym (w sezonie możliwa jest praca w niedziele), I zmiana: 5:00-15:00, II zmiana: 15:00-01:00",
+"ru": "Пн-Сб., посменно (в сезон возможна работа в воскресенье), 1 смена: 5:00-15:00, 2 смена: 15:00-01:00"
+},
 "Пн-Сб., позмінно.(в сезон можлива работа в неділю), 1 зміна: 05:00 - 15:00, 2 зміна: 15:00 - 01:00, Цех пакування - пакування готової продукції в картон, стрейчування, Пн-Сб., позмінно.(в сезон можлива работа в неділю), 1 зміна: 5:00-15:00, 2 зміна: 15:00-01:00": {
 "en": "Mon.-Sat., in shifts. (work on Sundays is possible during the season), 1st shift: 05:00 - 15:00, 2nd shift: 15:00 - 01:00. 5:00-15:00, 2nd shift: 15:00-01:00",
 "pl": "Pon.-Sob., w systemie zmianowym. (w sezonie możliwa jest praca w niedzielę), I zmiana: 05:00 - 15:00, II zmiana: 15:00 - 01:00. 5:00-15:00, II zmiana: 15:00-01:00",
@@ -8408,6 +8423,11 @@
 "en": "Mon.–Fri., work in two shifts of 8-10-12 hours, 06:00–16:00/18, 12/14:00–22:00, In the future it is possible to introduce working Saturdays, Average number of hours",
 "pl": "pon.–pt., praca na dwie zmiany po 8-10-12 godzin, 06:00–16:00/18, 12/14:00–22:00, w przyszłości istnieje możliwość wprowadzenia pracujących sobót, przeciętny wymiar godzin",
 "ru": "Пн.–Пт, работа в две смены по 8-10-12 часов, 06:00–16:00/18, 12/14:00–22:00, В будущем возможен ввод рабочих суббот, Среднее количество часов"
+},
+"Пн.–Пт. 07:00–16:00Сб. 07:00–14:00": {
+"en": "Mon.-Fri. 07:00–16:00 Sat. 07:00–14:00",
+"pl": "pon.-pt. 07:00–16:00 sob. 07:00–14:00",
+"ru": "Пн.–Пт. 07:00–16:00Сб. 07:00–14:00"
 },
 "Пн.–Пт. 08:00–17:00 / 08:00–19:00, Додаткові години можливі лише у разі збільшення кількості замовлень": {
 "en": "Mon.-Fri. 08:00–17:00 / 08:00–19:00, Additional hours are possible only in case of an increase in the number of orders",
@@ -8749,6 +8769,11 @@
 "pl": "Poniedziałek - Sobota (pierwsze 2-3 tygodnie grafiku to poniedziałek-piątek), 6:00-18:00...",
 "ru": "Понедельник - суббота (первые 2-3 недели график понедельник-пятница), 6:00-18:00…"
 },
+"Понеділок - субота, Робота починається з 6:00, Зміна по 10 годин в день": {
+"en": "Monday - Saturday, Work starts at 6:00 a.m., 10-hour shift per day",
+"pl": "Poniedziałek - Sobota, Praca rozpoczyna się o godzinie 6:00, 10-godzinna zmiana dziennie",
+"ru": "Понедельник - суббота, Работа начинается с 6:00, Смена по 10 часов в день"
+},
 "Понеділок - субота, Робота починається з 6:00, Зміна по 10-12 годин в день": {
 "en": "Monday - Saturday, Work starts at 6:00, Shift 10-12 hours a day",
 "pl": "Poniedziałek - Sobota, Praca rozpoczyna się o godzinie 6:00, Zmiana 10-12 godzin dziennie",
@@ -8793,6 +8818,11 @@
 "en": "Near the place of residence there are public transport stops and a wide network is available…",
 "pl": "W pobliżu miejsca zamieszkania znajdują się przystanki komunikacji miejskiej, dostępna jest szeroka sieć…",
 "ru": "Рядом с местом жительства есть остановки общественного транспорта и доступная широкая сеть."
+},
+"Посадка плюща та інших рослин, Засипання декоративною корою, Висадка та пересадка дерев, Заміна дерев, які не прижилися, Укладання спеціальної сітки, її закріплення та засипання ґрунтом, Роботи, пов’язані з благоустроєм та наведенням порядку на території": {
+"en": "Planting ivy and other plants, Backfilling with decorative bark, Planting and transplanting trees, Replacing trees that have not taken root, Laying a special net, fixing it and filling it with soil, Works related to beautification and bringing order to the territory",
+"pl": "Sadzenie bluszczu i innych roślin, Zasypywanie korą dekoracyjną, Sadzenie i przesadzanie drzew, Wymiana drzew, które się nie zakorzeniły, Układanie specjalnej siatki, mocowanie jej i wypełnianie ziemią, Prace związane z upiększaniem i porządkowaniem terenu",
+"ru": "Посадка плюща и других растений, Засыпание декоративной корой, Высадка и пересадка деревьев, Замена неприжившихся деревьев, Укладка специальной сетки, ее закрепление и засыпание грунтом, Работы, связанные с благоустройством и наведением порядка на территории"
 },
 "Посвідчення UDT 1WJO (обов'язково), досвід роботи на Wózek wysokiego składowania (VNA), надіслати коротке резюме, щодо досвіду роботи": {
 "en": "UDT 1WJO certificate (mandatory), work experience at Wózek wysokiego składowania (VNA), send a short CV, regarding work experience",
@@ -9047,6 +9077,11 @@
 "en": "An employee from UDT to the Nunner warehouse",
 "pl": "Pracownik z UDT do magazynu Nunner",
 "ru": "Работник по UDT на склад Nunner"
+},
+"Працівник з благоустрою та озеленення": {
+"en": "Landscaping and landscaping worker",
+"pl": "Architekt krajobrazu i pracownik architektury krajobrazu",
+"ru": "Работник по благоустройству и озеленению"
 },
 "Працівник з монтажу електронних пристроїв, який збирає, монтує, перевіряє якість готових пристроїв (роутерів) і готує їх до транспортування.": {
 "en": "An electronic device assembly worker who assembles, mounts, checks the quality of finished devices (routers) and prepares them for transportation.",
@@ -9427,6 +9462,11 @@
 "en": "Workers at the auto parts warehouse",
 "pl": "Pracownicy magazynu części samochodowych",
 "ru": "Работники на склад автозапчастей"
+},
+"Працівники на склад повернень RTV Euro AGD": {
+"en": "Workers at the RTV Euro AGD returns warehouse",
+"pl": "Pracownicy magazynu zwrotów RTV Euro AGD",
+"ru": "Сотрудники на склад возвратов RTV Euro AGD"
 },
 "Працівники на склад повернень euro rtv agd": {
 "en": "Employees at the warehouse returns euro rtv agd",
@@ -11578,6 +11618,11 @@
 "pl": "Praca w sklepie, komfortowa temperatura",
 "ru": "Работа в цехе, комфортная температура"
 },
+"Робота виконується за будь-якої погоди": {
+"en": "Work is performed in any weather",
+"pl": "Prace wykonywane są przy każdej pogodzie",
+"ru": "Работа выполняется в любую погоду"
+},
 "Робота водієм навантажувача (VZV): завантаження, розвантаження та транспортування матеріалів і готової продукції.": {
 "en": "Work as a forklift driver (VZV): loading, unloading and transportation of materials and finished products.",
 "pl": "Praca jako kierowca wózka widłowego (VZV): załadunek, rozładunek i transport materiałów i wyrobów gotowych.",
@@ -13382,6 +13427,11 @@
 "en": "The temperature is about +5°С +7°С, Eyelash extensions, nail polish, jewelry are prohibited. There is a canteen for employees, a changing room, showers.",
 "pl": "Temperatura wynosi około +5°С +7°С. Zabrania się przedłużania rzęs, lakierowania paznokci i biżuterii. Dla pracowników dostępna jest stołówka, przebieralnia, prysznice.",
 "ru": "Температура около +5°С +7°С, Запрещенные наращенные ресницы, лак на ногтях, бижутерия, Есть столовая для работников, раздевалка, душевые кабины, Перерыв на смену 8 часов - 30 минут, если работают больше часов есть дополнительный перерыв"
+},
+"Температура близько +5°С +7°С, Заборонені нарощені вії, лак на нігтях, біжутерія, Є їдальня для працівників, роздягальня, душові кабіни, Перерва на зміну 8 годин - 30 хвилин, якщо працюють більше годин є додаткова перерва": {
+"en": "The temperature is about +5°С +7°С, Eyelash extensions, nail polish, jewelry are prohibited. There is a canteen for employees, a changing room, showers.",
+"pl": "Temperatura wynosi około +5°С +7°С. Zabrania się przedłużania rzęs, lakierowania paznokci i biżuterii. Dla pracowników dostępna jest stołówka, przebieralnia, prysznice.",
+"ru": "Температура воздуха около +5°С +7°С. Наращивание ресниц, лак для ногтей, украшения запрещены. Имеется столовая для сотрудников, раздевалка, душевые."
 },
 "Температура в приміщенні +5+8°C, Безкоштовне харчування 2 рази за зміну, Є їдальня, мікрохвильовка, холодильник та роздягальня, Два перерви по 15 хвилин": {
 "en": "The temperature in the room is +5+8°C, Free meals 2 times per shift, There is a dining room, a microwave, a refrigerator and a changing room, Two breaks of 15 minutes each",
