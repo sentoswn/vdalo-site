@@ -9,6 +9,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: seo-pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,7 +30,9 @@ jobs:
           git add -A
           git diff --cached --quiet && exit 0
           git commit -m "Оновлення SEO-сторінок"
-          git push
+          # main міг змінитися за час збірки (вакансії, статті) — підтягуємо й повторюємо; у згенерованих файлах лишаємо свіжу збірку
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && ok=1 && break; git rebase --abort 2>/dev/null; sleep 10; done
+          [ "$ok" = 1 ] || { echo "push не вдався після 3 спроб"; exit 1; }
           echo "changed=1" >> "$GITHUB_OUTPUT"
         id: commit
       - name: IndexNow (Bing, ChatGPT search, Copilot, Yandex, Seznam)
