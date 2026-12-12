@@ -237,6 +237,10 @@ if (!sameItems) {
 fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
 log(JSON.stringify({ ewl: summary.ewl, planfix: summary.planfix, ewlFresh: summary.ewlFresh, planfixFresh: summary.planfixFresh,
   added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed }));
+// короткий підсумок запуску в репозиторії (без логінів і сум) — щоб бачити результат без доступу до логів Actions
+fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({
+  at: new Date().toISOString(), ewlFresh: !!ewlFresh, planfixFresh: !!pfFresh, ewl: ewlOut.length, planfix: pfOut.length,
+  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems }, null, 1) + '\n');
 // поки власник не вписав жодного логіна — нікого не турбуємо
 const noSecrets = problems.length && problems.every(p => /не задано/.test(p));
 if (problems.length && !noSecrets) fs.writeFileSync(path.join(OUT, 'notify.txt'),
