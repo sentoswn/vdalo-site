@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T07:28:08.182Z",
+ "at": "2026-12-12T07:52:01.145Z",
  "ewlFresh": true,
  "planfixFresh": false,
  "ewl": 74,
@@ -24,9 +24,9 @@
     "gremi.planfix.com:Lang",
     ".planfix.com:_gid",
     ".planfix.com:_gat_UA-57748039-1",
+    ".planfix.com:amp_9c0ed7",
     ".planfix.com:_ga_6F5PP4D1PL",
-    ".planfix.com:_ga",
-    ".planfix.com:amp_9c0ed7"
+    ".planfix.com:_ga"
    ],
    "title": "Planfix :: Вхід",
    "inputs": [
