@@ -1,4 +1,4 @@
-# Щоденне оновлення вакансій у хмарі (без комп'ютера): EWL WeLink + Planfix Gremi → vacancies.json → сторінки сайту.
+# Щогодинне (7:30–19:30 за Києвом) оновлення вакансій у хмарі (без комп'ютера): EWL WeLink + Planfix Gremi → vacancies.json → сторінки сайту.
 # Скрипт: tools/cloud/update-vacancies.mjs. Логіни вписує власник сам у Settings → Secrets and variables → Actions:
 #   EWL_LOGIN, EWL_PASSWORD         — вхід у платформу EWL (platform-prod.ewl.com.pl)
 #   PLANFIX_LOGIN, PLANFIX_PASSWORD — вхід у gremi.planfix.com
@@ -8,8 +8,7 @@ name: Вакансії (хмара)
 
 on:
   schedule:
-    - cron: "30 5 * * *"    # ~07:30 за Києвом (взимку)
-    - cron: "30 11 * * *"   # ~13:30 за Києвом
+    - cron: "30 4-17 * * *"  # щогодини; зайві години (поза 7:30–19:30 за Києвом) відсікає крок gate — так розклад не зсувається при переході на літній час
   push:
     branches: [main]
     paths: [tools/cloud/**, .github/workflows/vacancies.yml]
@@ -21,7 +20,18 @@ permissions:
 concurrency: vacancies
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        run: |
+          h=$(TZ=Europe/Kyiv date +%-H)
+          if [ "${{ github.event_name }}" != "schedule" ] || { [ "$h" -ge 7 ] && [ "$h" -le 19 ]; }; then echo run=1 >> "$GITHUB_OUTPUT"; else echo "Поза 7:30–19:30 за Києвом ($h год) — пропускаю."; echo run=0 >> "$GITHUB_OUTPUT"; fi
   update:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -80,7 +90,9 @@ jobs:
         run: |
           msg=""
           [ -f out/notify.txt ] && msg=$(cat out/notify.txt)
-          [ "$FETCH" = "failure" ] && [ -z "$msg" ] && msg="Вакансії Вдало: хмарне оновлення впало з помилкою, вакансії на сайті вчорашні. Деталі — у GitHub → Actions → «Вакансії (хмара)»."
+          # падіння повідомляємо один раз, а не щогодини: якщо попередній запуск теж упав — мовчимо
+          prevcrash=$(git show HEAD~1:tools/cloud/last-run.json 2>/dev/null | grep -c '"crash"' || true)
+          [ "$FETCH" = "failure" ] && [ -z "$msg" ] && [ "$prevcrash" = "0" ] && msg="Вакансії Вдало: хмарне оновлення впало з помилкою, вакансії на сайті вчорашні. Деталі — у GitHub → Actions → «Вакансії (хмара)»."
           [ -z "$msg" ] && { echo "Проблем немає."; exit 0; }
           echo "$msg"
           if [ -z "$DB_URL" ] || [ -z "$BOT" ]; then echo "Секрети бота не задано — не надсилаю."; exit 0; fi

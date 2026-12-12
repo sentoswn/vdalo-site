@@ -13,6 +13,10 @@ const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'out');
 fs.mkdirSync(OUT, { recursive: true });
 const problems = [];
+// попередній запуск: щоб не слати однакові повідомлення щогодини і не ломитись у Planfix після невдалих входів
+let prevRun = {}; try { prevRun = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'last-run.json'), 'utf8')); } catch {}
+const scheduled = process.env.GITHUB_EVENT_NAME === 'schedule';
+let pfLoginFails = prevRun.pfLoginFails || 0;
 const log = (...a) => console.log('[vacancies]', ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const host = u => { try { return new URL(u).host; } catch { return '?'; } };
@@ -243,12 +247,16 @@ function mergePf(ewl, pitems) {
 }
 
 // ---------- запуск ----------
-const crash = e => { try { fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({ at: new Date().toISOString(), crash: String(e && e.message || e).slice(0, 300), diag }, null, 1) + '\n'); } catch {} console.error(e); process.exit(1); };
+const crash = e => { try { fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({ at: new Date().toISOString(), crash: String(e && e.message || e).slice(0, 300), pfLoginFails, diag }, null, 1) + '\n'); } catch {} console.error(e); process.exit(1); };
 process.on('uncaughtException', crash); process.on('unhandledRejection', crash);
 const browser = await chromium.launch();
 let ewlFresh = null, pfFresh = null;
 try { ewlFresh = await fetchEwl(browser); } catch (e) { problems.push(String(e.message || e)); log('ПОМИЛКА', e.message); }
-try { pfFresh = await fetchPlanfix(browser); } catch (e) { problems.push(String(e.message || e)); log('ПОМИЛКА', e.message); }
+if (scheduled && pfLoginFails >= 2) problems.push('Planfix: пропущено — два входи поспіль не пройшли, щоб акаунт не заблокувало. Після зміни логіна чи пароля запустіть оновлення вручну');
+else try { pfFresh = await fetchPlanfix(browser); pfLoginFails = 0; } catch (e) {
+  const m = String(e.message || e); problems.push(m); log('ПОМИЛКА', m);
+  if (/не вдалося увійти|не прийняла/.test(m)) pfLoginFails++;
+}
 await browser.close();
 
 let ewlOut = oldEwl, ewlIds = old.ewlIds || {}, added = [], manualCity = [];
@@ -283,8 +291,9 @@ log(JSON.stringify({ ewl: summary.ewl, planfix: summary.planfix, ewlFresh: summa
 // короткий підсумок запуску в репозиторії (без логінів і сум) — щоб бачити результат без доступу до логів Actions
 fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({
   at: new Date().toISOString(), ewlFresh: !!ewlFresh, planfixFresh: !!pfFresh, ewl: ewlOut.length, planfix: pfOut.length,
-  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems, diag }, null, 1) + '\n');
+  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems, pfLoginFails, diag }, null, 1) + '\n');
 // поки власник не вписав жодного логіна — нікого не турбуємо
 const noSecrets = problems.length && problems.every(p => /не задано/.test(p));
-if (problems.length && !noSecrets) fs.writeFileSync(path.join(OUT, 'notify.txt'),
+const sameProblems = JSON.stringify(problems) === JSON.stringify(prevRun.problems || []);
+if (problems.length && !noSecrets && !sameProblems) fs.writeFileSync(path.join(OUT, 'notify.txt'),
   'Вакансії Вдало (хмарне оновлення): ' + problems.join('; ') + '. Решту оновлено, вакансії цього джерела лишились учорашні.');
