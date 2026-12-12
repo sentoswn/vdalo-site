@@ -57,6 +57,22 @@ async function login(page, user, pass, isDone, label) {
   return isDone();
 }
 
+// що видно на сторінці входу (без значень полів і без пошти) — щоб розібратися, чому вхід не пройшов
+const diag = {};
+async function pageDiag(page, ctx) {
+  const u = new URL(page.url());
+  const info = await page.evaluate(() => ({
+    title: document.title,
+    inputs: [...document.querySelectorAll('input')].filter(e => e.offsetParent).map(e => [e.type, e.name, e.id, e.placeholder].join('|')).slice(0, 12),
+    buttons: [...document.querySelectorAll('button, input[type=submit], a[role=button]')].filter(e => e.offsetParent).map(e => (e.innerText || e.value || '').trim().slice(0, 40)).filter(Boolean).slice(0, 12),
+    frames: [...document.querySelectorAll('iframe')].map(f => { try { return new URL(f.src).host; } catch { return ''; } }),
+    text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 400),
+  })).catch(() => ({}));
+  if (info.text) info.text = info.text.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[email]');
+  const cookies = (await ctx.cookies()).map(c => c.domain + ':' + c.name);
+  return { host: u.host, path: u.pathname, query: [...u.searchParams.keys()], cookies, ...info };
+}
+
 // ---------- EWL WeLink ----------
 async function fetchEwl(browser) {
   if (!process.env.EWL_LOGIN || !process.env.EWL_PASSWORD) throw new Error('EWL: секрети EWL_LOGIN / EWL_PASSWORD не задано');
@@ -107,8 +123,8 @@ async function fetchPlanfix(browser) {
     const hasRt = async () => (await ctx.cookies('https://gremi.planfix.com')).some(c => c.name === 'rtoken' && c.value) && !(await page.locator(PASS_SEL).count());
     if (!(await hasRt())) {
       log('Planfix: вхід');
-      const ok = await login(page, process.env.PLANFIX_LOGIN, process.env.PLANFIX_PASSWORD, hasRt, 'Planfix');
-      if (!ok) throw new Error('Planfix: не вдалося увійти (сторінка входу не пропустила далі)');
+      const ok = await login(page, process.env.PLANFIX_LOGIN, process.env.PLANFIX_PASSWORD, hasRt, 'Planfix').catch(async e => { diag.planfix = await pageDiag(page, ctx); throw e; });
+      if (!ok) { diag.planfix = await pageDiag(page, ctx); throw new Error('Planfix: не вдалося увійти (сторінка входу не пропустила далі)'); }
     }
     if (!/filter=5812558/.test(page.url())) await page.goto(PF_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
@@ -147,9 +163,14 @@ function newTitle(t) {
   if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
   return t;
 }
+const fold = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 function newCompany(v) {
   let c = (v._co || '').replace(/\s*(Sp\.?\s*z\s*o\.?\s*o\.?|S\.A\.|sp\.\s*k\.|GmbH|s\.r\.o\.)\s*$/i, '').trim();
-  return c && c.length <= 40 && !/ewl/i.test(c) ? c : '';
+  if (!c || c.length > 40 || /ewl/i.test(c) || /[а-яіїєґ]/i.test(c) || /^[a-ząćęłńóśźż]/.test(c) || fold(c) === fold(v.title)) return '';
+  const w = c.split(/\s+/); if (w.length > 1 && fold(w[w.length - 1]) === fold(firstWord(v.city))) w.pop();
+  c = w.join(' ');
+  if (c === c.toUpperCase()) c = c.split(' ').map(x => x.length > 3 ? x.charAt(0) + x.slice(1).toLowerCase() : x).join(' ');
+  return c;
 }
 
 function mergeEwl(fresh) {
@@ -177,7 +198,7 @@ function mergeEwl(fresh) {
       const c = (o && o.city) || (cfix.fill || {})[id] || cityFrom(r);
       if (c) { r.city = c; manualCity.push(`${id} ${c}`); }
     }
-    if (r.city) r.city = rename(r.city);
+    if (r.city) r.city = rename(r.city.replace(/(?:-\S+)?\s+\d+$/, '').trim());
     return r;
   });
   // гарячі: топ-20 за оплатою (_e), потім за місцями; без лікарів
@@ -240,7 +261,7 @@ log(JSON.stringify({ ewl: summary.ewl, planfix: summary.planfix, ewlFresh: summa
 // короткий підсумок запуску в репозиторії (без логінів і сум) — щоб бачити результат без доступу до логів Actions
 fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({
   at: new Date().toISOString(), ewlFresh: !!ewlFresh, planfixFresh: !!pfFresh, ewl: ewlOut.length, planfix: pfOut.length,
-  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems }, null, 1) + '\n');
+  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems, diag }, null, 1) + '\n');
 // поки власник не вписав жодного логіна — нікого не турбуємо
 const noSecrets = problems.length && problems.every(p => /не задано/.test(p));
 if (problems.length && !noSecrets) fs.writeFileSync(path.join(OUT, 'notify.txt'),
