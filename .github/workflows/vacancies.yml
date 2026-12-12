@@ -1,0 +1,86 @@
+# Щоденне оновлення вакансій у хмарі (без комп'ютера): EWL WeLink + Planfix Gremi → vacancies.json → сторінки сайту.
+# Скрипт: tools/cloud/update-vacancies.mjs. Логіни вписує власник сам у Settings → Secrets and variables → Actions:
+#   EWL_LOGIN, EWL_PASSWORD         — вхід у платформу EWL (platform-prod.ewl.com.pl)
+#   PLANFIX_LOGIN, PLANFIX_PASSWORD — вхід у gremi.planfix.com
+# Якщо секретів джерела немає або платформа просить код/капчу — вакансії цього джерела лишаються вчорашні,
+# а власникам (адміни CRM) приходить повідомлення від @vdalo_robota_bot. Репозиторій публічний: скрипт не пише в лог логінів і сум.
+name: Вакансії (хмара)
+
+on:
+  schedule:
+    - cron: "30 5 * * *"    # ~07:30 за Києвом (взимку)
+    - cron: "30 11 * * *"   # ~13:30 за Києвом
+  push:
+    branches: [main]
+    paths: [tools/cloud/**, .github/workflows/vacancies.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: vacancies
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Playwright
+        run: |
+          npm i --no-save --no-package-lock playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Збір вакансій
+        id: fetch
+        continue-on-error: true
+        env:
+          TZ: Europe/Kyiv
+          EWL_LOGIN: ${{ secrets.EWL_LOGIN }}
+          EWL_PASSWORD: ${{ secrets.EWL_PASSWORD }}
+          PLANFIX_LOGIN: ${{ secrets.PLANFIX_LOGIN }}
+          PLANFIX_PASSWORD: ${{ secrets.PLANFIX_PASSWORD }}
+        run: node tools/cloud/update-vacancies.mjs
+      - name: Сторінки сайту
+        if: steps.fetch.outcome == 'success'
+        env: {TZ: Europe/Kyiv}
+        run: |
+          git diff --quiet -- vacancies.json && { echo "Вакансії не змінились."; exit 0; }
+          python3 build.py
+          python3 ai.py
+      - name: Commit
+        id: commit
+        if: steps.fetch.outcome == 'success'
+        run: |
+          git config user.name "vdalo-bot"
+          git config user.email "vdalo-bot@users.noreply.github.com"
+          git add -A -- . ':!out' ':!node_modules'
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Оновлення вакансій $(TZ=Europe/Kyiv date +%F) (хмара)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+          echo "changed=1" >> "$GITHUB_OUTPUT"
+      - name: IndexNow
+        if: steps.commit.outputs.changed == '1'
+        run: sleep 90 && python3 indexnow.py
+        env: {TZ: Europe/Kyiv}
+      - name: Повідомлення власникам
+        if: always()
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          FETCH: ${{ steps.fetch.outcome }}
+        run: |
+          msg=""
+          [ -f out/notify.txt ] && msg=$(cat out/notify.txt)
+          [ "$FETCH" = "failure" ] && [ -z "$msg" ] && msg="Вакансії Вдало: хмарне оновлення впало з помилкою, вакансії на сайті вчорашні. Деталі — у GitHub → Actions → «Вакансії (хмара)»."
+          [ -z "$msg" ] && { echo "Проблем немає."; exit 0; }
+          echo "$msg"
+          if [ -z "$DB_URL" ] || [ -z "$BOT" ]; then echo "Секрети бота не задано — не надсилаю."; exit 0; fi
+          command -v psql >/dev/null || sudo apt-get install -y -qq postgresql-client >/dev/null
+          for c in $(psql "$DB_URL" -X -q -A -t -c "select tg_id from public.profiles where role='admin' and tg_id is not null"); do
+            curl -s -o /dev/null -w "tg %{http_code}\n" "https://api.telegram.org/bot${BOT}/sendMessage" \
+              --data-urlencode chat_id="$c" --data-urlencode text="$msg" -d disable_web_page_preview=true
+          done
