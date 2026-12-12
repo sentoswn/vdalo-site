@@ -53,14 +53,19 @@ jobs:
           python3 ai.py
       - name: Commit
         id: commit
-        if: steps.fetch.outcome == 'success'
+        if: always()
+        env:
+          FETCH: ${{ steps.fetch.outcome }}
         run: |
           git config user.name "vdalo-bot"
           git config user.email "vdalo-bot@users.noreply.github.com"
-          git add -A -- . ':!out' ':!node_modules'
+          if [ "$FETCH" = "success" ]; then git add -A -- . ':!out' ':!node_modules'
+          else git checkout -- vacancies.json 2>/dev/null; git add tools/cloud/last-run.json 2>/dev/null || true; fi
           git diff --cached --quiet && exit 0
           git commit -q -m "Оновлення вакансій $(TZ=Europe/Kyiv date +%F) (хмара)"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 10; done
+          # сторінки могли щойно перезібратись іншим запуском — при конфлікті беремо нашу (свіжішу) версію
+          ok=0; for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep 15; done
+          [ "$ok" = 1 ] || { echo "Не вдалося запушити оновлення"; exit 1; }
           echo "changed=1" >> "$GITHUB_OUTPUT"
       - name: IndexNow
         if: steps.commit.outputs.changed == '1'

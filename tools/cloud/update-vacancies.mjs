@@ -223,6 +223,8 @@ function mergePf(ewl, pitems) {
 }
 
 // ---------- запуск ----------
+const crash = e => { try { fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({ at: new Date().toISOString(), crash: String(e && e.message || e).slice(0, 300), diag }, null, 1) + '\n'); } catch {} console.error(e); process.exit(1); };
+process.on('uncaughtException', crash); process.on('unhandledRejection', crash);
 const browser = await chromium.launch();
 let ewlFresh = null, pfFresh = null;
 try { ewlFresh = await fetchEwl(browser); } catch (e) { problems.push(String(e.message || e)); log('ПОМИЛКА', e.message); }
