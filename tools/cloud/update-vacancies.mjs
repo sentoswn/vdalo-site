@@ -113,6 +113,26 @@ async function fetchEwl(browser) {
 }
 
 // ---------- Planfix Gremi ----------
+// форма Planfix перевіряє логін за натисканнями клавіш, тому вводимо посимвольно; лише одна спроба за запуск
+async function planfixLogin(page, isDone) {
+  const us = page.locator('#tbUserName:visible, input[name=tbUserName]:visible').first();
+  const pw = page.locator('#tbUserPassword:visible, input[type=password]:visible').first();
+  await us.waitFor({ timeout: 30000 });
+  await us.click(); await us.fill('');
+  await us.pressSequentially(process.env.PLANFIX_LOGIN.trim(), { delay: 40 });
+  await us.press('Tab'); await sleep(1500);
+  await pw.click(); await pw.fill('');
+  await pw.pressSequentially(process.env.PLANFIX_PASSWORD, { delay: 40 });
+  await sleep(500);
+  const btn = page.getByText(/^(Увійти|Войти|Sign in|Log in)$/).first();
+  if (await btn.count()) await btn.click(); else await pw.press('Enter');
+  await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+  for (let i = 0; i < 10 && !(await isDone()); i++) await sleep(2000);
+  return isDone();
+}
+// лише ознаки логіна, без самого значення (лог публічний)
+const secretShape = v => { const t = (v || '').trim(); return { at: t.includes('@'), cyr: /[а-яіїєґё]/i.test(t), space: /\s/.test(t), quote: /["'«»]/.test(t), edgeSpace: (v || '') !== t }; };
+
 async function fetchPlanfix(browser) {
   if (!process.env.PLANFIX_LOGIN || !process.env.PLANFIX_PASSWORD) throw new Error('Planfix: секрети PLANFIX_LOGIN / PLANFIX_PASSWORD не задано');
   const ctx = await browser.newContext({ locale: 'uk-UA', viewport: { width: 1400, height: 900 } });
@@ -123,8 +143,8 @@ async function fetchPlanfix(browser) {
     const hasRt = async () => (await ctx.cookies('https://gremi.planfix.com')).some(c => c.name === 'rtoken' && c.value) && !(await page.locator(PASS_SEL).count());
     if (!(await hasRt())) {
       log('Planfix: вхід');
-      const ok = await login(page, process.env.PLANFIX_LOGIN, process.env.PLANFIX_PASSWORD, hasRt, 'Planfix').catch(async e => { diag.planfix = await pageDiag(page, ctx); throw e; });
-      if (!ok) { diag.planfix = await pageDiag(page, ctx); throw new Error('Planfix: не вдалося увійти (сторінка входу не пропустила далі)'); }
+      const ok = await planfixLogin(page, hasRt).catch(async e => { diag.planfix = await pageDiag(page, ctx); throw e; });
+      if (!ok) { diag.planfix = await pageDiag(page, ctx); diag.planfix.secret = secretShape(process.env.PLANFIX_LOGIN); throw new Error('Planfix: не вдалося увійти (сторінка входу не пропустила далі)'); }
     }
     if (!/filter=5812558/.test(page.url())) await page.goto(PF_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
