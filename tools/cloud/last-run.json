@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-12T07:05:44.070Z",
+ "ewlFresh": true,
+ "planfixFresh": false,
+ "ewl": 74,
+ "planfix": 54,
+ "added": 12,
+ "removed": 50,
+ "noCity": 0,
+ "changed": true,
+ "problems": [
+  "Planfix: не вдалося увійти (сторінка входу не пропустила далі)"
+ ]
+}
