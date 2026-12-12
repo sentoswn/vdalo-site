@@ -470,3 +470,7 @@ Telegram, Viber, WhatsApp або дзвінок — пишіть, як вам з
 Місць немає, запис у резерв ¦ Мест нет, запись в резерв ¦ No places left, waiting list only ¦ Brak miejsc, zapis na listę rezerwową
 Зміст ¦ Содержание ¦ Contents ¦ Spis treści
 Зміст статті ¦ Содержание статьи ¦ Article contents ¦ Spis treści artykułu
+# ---- Навігація «На сторінці» (посадкові)
+На сторінці: ¦ На странице: ¦ On this page: ¦ Na tej stronie:
+На сторінці ¦ На странице ¦ On this page ¦ Na tej stronie
+Умови й поради ¦ Условия и советы ¦ Conditions and tips ¦ Warunki i porady

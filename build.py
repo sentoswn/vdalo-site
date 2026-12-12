@@ -859,7 +859,7 @@ def text_section(h2, paras, s, live, current, arts=()):
     fx = facts_html(s) if s else ""
     ah = ('<h3 style="margin-top:26px">Корисні статті</h3><div class="links">'
           + "".join(f'<a href="/statti/{a["slug"]}/">{esc(a["h1"])}</a>' for a in arts) + "</div>") if arts else ""
-    return ('\n  <section aria-labelledby="seo-h"><div class="seo">'
+    return ('\n  <section id="umovy" aria-labelledby="seo-h"><div class="seo">'
             f'<div class="seo-grid{" has-f" if fx else ""}"><div class="seo-txt"><h2 id="seo-h">{esc(h2)}</h2>{body}</div>{fx}</div>'
             + ah
             + f'<h3 style="margin-top:26px">Інші напрямки</h3>{links_html(live, current)}'
@@ -889,6 +889,17 @@ def foot_links(live):
 
 def h1_block(h1, lead):
     return f"\n      <h1>{esc(h1)}</h1>\n      <p class=\"lead\">{esc(lead)}</p>\n      "
+
+
+def page_nav(has_faq):
+    """Навігація «На сторінці» для посадкових: якорі на вакансії, умови (текст), як це працює, FAQ і заявку.
+    Один рядок-чипи під lead (на телефоні — горизонтальна прокрутка), тож не дублює колонку вакансій."""
+    items = [("vacancies", "Вакансії"), ("umovy", "Умови й поради"), ("how", "Як це працює")]
+    if has_faq:
+        items.append(("faq", "Часті питання"))
+    items.append(("apply", "Залишити заявку"))
+    return ('<nav class="page-toc" aria-label="На сторінці"><b>На сторінці:</b>'
+            + "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in items) + "</nav>\n      ")
 
 
 ORG = {"@context": "https://schema.org", "@type": "EmploymentAgency", "name": "Вдало", "url": SITE + "/",
@@ -1380,7 +1391,7 @@ def main():
             page = {"who": p["who"]}
         lfaq, lfaq_ld = landing_faq(p)
         t = region(tpl, "head", head(fill(p["title"], s), fill(p["desc"], s), path, [crumbs_ld(cr)] + ([lfaq_ld] if lfaq_ld else []), page))
-        hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]))
+        hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]) + page_nav(bool(lfaq)))
         t = region(t, "hero", "\n  " + crumbs(cr) + hero)
         t = region(t, "vach", f"Вакансії: {p['label'] if p.get('city') else p['label'].lower() if not p.get('country') else p['h1'].lower()}")
         t = region(t, "grid", grid_html(lst))
