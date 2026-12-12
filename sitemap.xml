@@ -161,7 +161,7 @@
   <url><loc>https://vdalo-robota.com.ua/statti/robota-dlia-par-za-kordonom/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/yak-perevirytu-ahentsiiu-kraz/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/udt-vodii-navantazhuvacha/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/pershyi-tyzhden-na-roboti/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/yak-doikhaty-do-polshchi/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-dlia-zhinok-50/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -200,6 +200,7 @@
   <url><loc>https://vdalo-robota.com.ua/statti/profil-zaufany-dlia-ukraintsiv/</loc><lastmod>2026-12-10</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-dlia-pensioneriv-z-ukrainy/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/povernennia-podatku-v-lytvi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/yak-tse-pratsiuie/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pryvedy-druha/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -691,9 +692,9 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/udt-vodii-navantazhuvacha/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/udt-vodii-navantazhuvacha/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/udt-vodii-navantazhuvacha/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/ru/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/en/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/pl/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-11-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/bankivskyi-rakhunok-u-polshchi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/pershyi-tyzhden-na-roboti/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/pershyi-tyzhden-na-roboti/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/pershyi-tyzhden-na-roboti/</loc><lastmod>2026-11-25</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -808,6 +809,9 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/povernennia-podatku-v-lytvi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/povernennia-podatku-v-lytvi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/povernennia-podatku-v-lytvi/</loc><lastmod>2026-12-12</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>

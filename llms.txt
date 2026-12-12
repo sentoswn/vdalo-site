@@ -94,6 +94,7 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 - [Profil Zaufany для українців: як створити, підтвердити й продовжити](https://vdalo-robota.com.ua/statti/profil-zaufany-dlia-ukraintsiv/): Profil Zaufany для українців: як створити безкоштовно в гміні, через банк чи в консульстві, скільки діє, як продовжити і де знадобиться — e-PIT, ZUS, IKP.
 - [Робота в Польщі для пенсіонерів з України: пенсія, ZUS, страховка NFZ](https://vdalo-robota.com.ua/statti/robota-dlia-pensioneriv-z-ukrainy/): Робота в Польщі для пенсіонерів з України: чи збережеться українська пенсія, які внески ZUS платити і як отримати страховку NFZ через переказ пенсії.
 - [Нещасний випадок на роботі в Польщі: що робити, протокол і виплати ZUS](https://vdalo-robota.com.ua/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/): Нещасний випадок на роботі в Польщі: що робити одразу, протокол за 14 днів, лікарняний 100% з першого дня і одноразова виплата ZUS — 1781 zł за 1%.
+- [Повернення податку в Литві за 2026 рік: декларація, NPD і строки](https://vdalo-robota.com.ua/statti/povernennia-podatku-v-lytvi/): Повернення податку в Литві за 2026 рік: коли VMI поверне переплату, як працює річний NPD, декларація GPM311 до 1 травня 2027 — з прикладами.
 
 ## Інші мови
 - [Русская версия](https://vdalo-robota.com.ua/ru/)
