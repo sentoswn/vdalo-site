@@ -1,14 +1,43 @@
 {
- "at": "2026-12-12T07:05:44.070Z",
+ "at": "2026-12-12T07:28:08.182Z",
  "ewlFresh": true,
  "planfixFresh": false,
  "ewl": 74,
  "planfix": 54,
- "added": 12,
- "removed": 50,
+ "added": 0,
+ "removed": 0,
  "noCity": 0,
  "changed": true,
  "problems": [
   "Planfix: не вдалося увійти (сторінка входу не пропустила далі)"
- ]
+ ],
+ "diag": {
+  "planfix": {
+   "host": "gremi.planfix.com",
+   "path": "/",
+   "query": [
+    "action",
+    "filter"
+   ],
+   "cookies": [
+    ".gremi.planfix.com:PHPSESSID",
+    "gremi.planfix.com:Lang",
+    ".planfix.com:_gid",
+    ".planfix.com:_gat_UA-57748039-1",
+    ".planfix.com:_ga_6F5PP4D1PL",
+    ".planfix.com:_ga",
+    ".planfix.com:amp_9c0ed7"
+   ],
+   "title": "Planfix :: Вхід",
+   "inputs": [
+    "text|tbUserName|tbUserName|",
+    "password|tbUserPassword|tbUserPassword|"
+   ],
+   "buttons": [],
+   "frames": [
+    ""
+   ],
+   "text": "Логін або email Користувача з таким логіном не знайдено Пароль запам'ятати мене Увійти Забули пароль?"
+  }
+ }
 }
