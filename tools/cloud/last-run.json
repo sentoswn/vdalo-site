@@ -1,5 +1,5 @@
 {
- "at": "2026-12-12T08:00:34.051Z",
+ "at": "2026-12-12T10:16:43.771Z",
  "ewlFresh": true,
  "planfixFresh": true,
  "ewl": 74,
@@ -9,5 +9,6 @@
  "noCity": 0,
  "changed": true,
  "problems": [],
+ "pfLoginFails": 0,
  "diag": {}
 }
