@@ -44,7 +44,7 @@ async function login(page, user, pass, isDone, label) {
     const us = page.locator(USER_SEL).first();
     const hasPw = await pw.count(), hasUs = await us.count();
     if (!hasPw && !hasUs) { await sleep(3000); continue; }
-    if (hasUs && !(await us.inputValue().catch(() => ''))) await us.fill(user);
+    if (hasUs && !(await us.inputValue().catch(() => ''))) await us.fill(user.trim());
     if (hasPw) { await pw.fill(pass); await submit(page, pw); }
     else await submit(page, us);
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
