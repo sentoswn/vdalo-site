@@ -2,6 +2,7 @@
 # Скрипт: tools/cloud/update-vacancies.mjs. Логіни вписує власник сам у Settings → Secrets and variables → Actions:
 #   EWL_LOGIN, EWL_PASSWORD         — вхід у платформу EWL (platform-prod.ewl.com.pl)
 #   PLANFIX_LOGIN, PLANFIX_PASSWORD — вхід у gremi.planfix.com
+#   CRM_PAY_TOKEN                   — токен rpc sync_vacancy_pay: оплата за кандидата по датах приїзду (лише з EWL) → CRM
 # Якщо секретів джерела немає або платформа просить код/капчу — вакансії цього джерела лишаються вчорашні,
 # а власникам (адміни CRM) приходить повідомлення від @vdalo_robota_bot. Репозиторій публічний: скрипт не пише в лог логінів і сум.
 name: Вакансії (хмара)
@@ -53,6 +54,7 @@ jobs:
           EWL_PASSWORD: ${{ secrets.EWL_PASSWORD }}
           PLANFIX_LOGIN: ${{ secrets.PLANFIX_LOGIN }}
           PLANFIX_PASSWORD: ${{ secrets.PLANFIX_PASSWORD }}
+          CRM_PAY_TOKEN: ${{ secrets.CRM_PAY_TOKEN }}
         run: node tools/cloud/update-vacancies.mjs
       - name: Сторінки сайту
         if: steps.fetch.outcome == 'success'
