@@ -1,4 +1,4 @@
-# Щогодинне (7:30–19:30 за Києвом) оновлення вакансій у хмарі (без комп'ютера): EWL WeLink + Planfix Gremi → vacancies.json → сторінки сайту.
+# Щогодинне (≈7:00–20:00 за Києвом) оновлення вакансій у хмарі (без комп'ютера): EWL WeLink + Planfix Gremi → vacancies.json → сторінки сайту.
 # Скрипт: tools/cloud/update-vacancies.mjs. Логіни вписує власник сам у Settings → Secrets and variables → Actions:
 #   EWL_LOGIN, EWL_PASSWORD         — вхід у платформу EWL (platform-prod.ewl.com.pl)
 #   PLANFIX_LOGIN, PLANFIX_PASSWORD — вхід у gremi.planfix.com
@@ -8,7 +8,7 @@ name: Вакансії (хмара)
 
 on:
   schedule:
-    - cron: "30 4-17 * * *"  # щогодини; зайві години (поза 7:30–19:30 за Києвом) відсікає крок gate — так розклад не зсувається при переході на літній час
+    - cron: "7,22,37,52 4-17 * * *"  # кожні 15 хв, бо GitHub частину запусків за розкладом пропускає; години поза 7:00–19:59 за Києвом і повтори частіше ніж раз на ~50 хв відсікає крок gate
   push:
     branches: [main]
     paths: [tools/cloud/**, .github/workflows/vacancies.yml]
@@ -22,13 +22,26 @@ concurrency: vacancies
 jobs:
   gate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       run: ${{ steps.g.outputs.run }}
     steps:
       - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo run=1 >> "$GITHUB_OUTPUT"; exit 0; fi
           h=$(TZ=Europe/Kyiv date +%-H)
-          if [ "${{ github.event_name }}" != "schedule" ] || { [ "$h" -ge 7 ] && [ "$h" -le 19 ]; }; then echo run=1 >> "$GITHUB_OUTPUT"; else echo "Поза 7:30–19:30 за Києвом ($h год) — пропускаю."; echo run=0 >> "$GITHUB_OUTPUT"; fi
+          if [ "$h" -lt 7 ] || [ "$h" -gt 19 ]; then echo "Поза 7:00–19:59 за Києвом ($h год) — пропускаю."; echo run=0 >> "$GITHUB_OUTPUT"; exit 0; fi
+          # розклад — кожні 15 хв (GitHub частину пропускає), а саме оновлення — не частіше ніж раз на ~50 хв (за tools/cloud/last-run.json)
+          at=$(gh api "repos/$GH_REPO/contents/tools/cloud/last-run.json?ref=main" --jq .content 2>/dev/null | base64 -d 2>/dev/null | jq -r '.at // empty' 2>/dev/null || true)
+          if [ -n "$at" ]; then
+            ago=$(( ( $(date +%s) - $(date -d "$at" +%s) ) / 60 ))
+            if [ "$ago" -lt 50 ]; then echo "Останнє оновлення $ago хв тому — пропускаю."; echo run=0 >> "$GITHUB_OUTPUT"; exit 0; fi
+          fi
+          echo run=1 >> "$GITHUB_OUTPUT"
   update:
     needs: gate
     if: needs.gate.outputs.run == '1'
