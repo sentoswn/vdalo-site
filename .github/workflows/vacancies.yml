@@ -4,7 +4,7 @@
 #   PLANFIX_LOGIN, PLANFIX_PASSWORD — вхід у gremi.planfix.com
 #   CRM_PAY_TOKEN                   — токен rpc sync_vacancy_pay: оплата за кандидата по датах приїзду (лише з EWL) → CRM
 # Якщо секретів джерела немає або платформа просить код/капчу — вакансії цього джерела лишаються вчорашні,
-# а власникам (адміни CRM) приходить повідомлення від @vdalo_robota_bot. Репозиторій публічний: скрипт не пише в лог логінів і сум.
+# а власникам (адміни CRM) приходить повідомлення від @vdalo_robota_bot. Коли вакансії на сайті по суті змінились (нові / знято / змінено) — бот теж пише. Репозиторій публічний: скрипт не пише в лог логінів і сум.
 name: Вакансії (хмара)
 
 on:
@@ -102,13 +102,19 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           FETCH: ${{ steps.fetch.outcome }}
+          COMMIT: ${{ steps.commit.outcome }}
         run: |
           msg=""
           [ -f out/notify.txt ] && msg=$(cat out/notify.txt)
+          # оновлення вакансій (нові / знято / змінено) — лише якщо воно справді потрапило на сайт
+          if [ "$FETCH" = "success" ] && [ "$COMMIT" = "success" ] && [ -f out/update.txt ]; then
+            upd=$(cat out/update.txt)
+            if [ -n "$msg" ]; then msg=$(printf '%s\n\n⚠️ %s' "$upd" "$msg"); else msg="$upd"; fi
+          fi
           # падіння повідомляємо один раз, а не щогодини: якщо попередній запуск теж упав — мовчимо
           prevcrash=$(git show HEAD~1:tools/cloud/last-run.json 2>/dev/null | grep -c '"crash"' || true)
           [ "$FETCH" = "failure" ] && [ -z "$msg" ] && [ "$prevcrash" = "0" ] && msg="Вакансії Вдало: хмарне оновлення впало з помилкою, вакансії на сайті вчорашні. Деталі — у GitHub → Actions → «Вакансії (хмара)»."
-          [ -z "$msg" ] && { echo "Проблем немає."; exit 0; }
+          [ -z "$msg" ] && { echo "Ні оновлень, ні проблем — не надсилаю."; exit 0; }
           echo "$msg"
           if [ -z "$DB_URL" ] || [ -z "$BOT" ]; then echo "Секрети бота не задано — не надсилаю."; exit 0; fi
           command -v psql >/dev/null || sudo apt-get install -y -qq postgresql-client >/dev/null
