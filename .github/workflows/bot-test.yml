@@ -1,0 +1,42 @@
+# Тест повідомлення @vdalo_robota_bot про оновлення вакансій: порівнює вакансії на сайті з тими, що були ~добу тому,
+# і надсилає результат з позначкою «ТЕСТ» власникам (адміни CRM з tg_id). Нічого на сайті не змінює.
+# Запуск вручну: GitHub → Actions → «Тест бота (вакансії)» → Run workflow.
+name: Тест бота (вакансії)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [cloud-update-notify]
+    paths: [.github/workflows/bot-test.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 300}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - name: Текст
+        env: {TZ: Europe/Kyiv}
+        run: |
+          ref=$(git rev-list -1 --before="24 hours ago" HEAD -- vacancies.json)
+          [ -n "$ref" ] || ref=$(git rev-list HEAD -- vacancies.json | tail -1)
+          node tools/cloud/bot-test.mjs "$ref"
+      - name: Надіслати
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -z "$DB_URL" ] || [ -z "$BOT" ]; then echo "Секрети бота не задано — не надсилаю."; exit 1; fi
+          command -v psql >/dev/null || sudo apt-get install -y -qq postgresql-client >/dev/null
+          msg=$(cat out/update.txt); n=0
+          for c in $(psql "$DB_URL" -X -q -A -t -c "select tg_id from public.profiles where role='admin' and tg_id is not null"); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "https://api.telegram.org/bot${BOT}/sendMessage" \
+              --data-urlencode chat_id="$c" --data-urlencode text="$msg" -d disable_web_page_preview=true)
+            echo "tg $code"; [ "$code" = 200 ] && n=$((n+1))
+          done
+          echo "Надіслано: $n"; [ "$n" -gt 0 ]

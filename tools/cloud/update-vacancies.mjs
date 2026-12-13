@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { updateMessage } from './update-message.mjs';
 
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'out');
@@ -322,37 +323,14 @@ if (!sameItems) {
 fs.writeFileSync(path.join(OUT, 'summary.json'), JSON.stringify(summary, null, 1));
 
 // ---------- повідомлення власникам про оновлення вакансій на сайті ----------
-// Порівнюємо кожну вакансію по суті (ключі сортуємо — порядок полів після build.py інший), службові hot/hr не рахуємо.
-// Текст пишемо в out/update.txt; workflow надсилає його через @vdalo_robota_bot, лише якщо коміт пройшов. Сум за кандидата тут немає.
+// Нові та зняті — усі; зі змінених — лише якщо місць стало менше або змінився вік (tools/cloud/update-message.mjs).
+// Текст — в out/update.txt; workflow надсилає його через @vdalo_robota_bot, лише якщо коміт пройшов. Сум за кандидата тут немає.
 {
-  const SKIP = new Set(['hot', 'hr']);
-  const FIELD = { title: 'назва', company: 'компанія', country: 'країна', city: 'місто', salary: 'зарплата', net: 'на руки', hours: 'години',
-    schedule: 'графік', night: 'нічні', contract: 'договір', housing: 'житло', food: 'харчування', transport: 'доїзд', trips: 'приїзди',
-    who: 'для кого', age: 'вік', req: 'вимоги', desc: 'опис', about: 'про роботу', left: 'місця', own: 'своє житло', stud: 'студенти' };
-  const canon = v => JSON.stringify(Object.keys(v).filter(k => !SKIP.has(k)).sort().map(k => [k, v[k]]));
-  const oldMap = new Map(old.items.map(v => [String(v.id), v]));
-  const newMap = new Map(items.map(v => [String(v.id), v]));
-  const label = v => `№${v.id} ${(v.title || '').trim()}${v.city ? ' — ' + v.city : ''}`;
-  const plus = items.filter(v => !oldMap.has(String(v.id)));
-  const minus = old.items.filter(v => !newMap.has(String(v.id)));
-  const edited = items.filter(v => oldMap.has(String(v.id)) && canon(v) !== canon(oldMap.get(String(v.id)))).map(v => {
-    const o = oldMap.get(String(v.id));
-    const keys = [...new Set([...Object.keys(v), ...Object.keys(o)])].filter(k => !SKIP.has(k) && JSON.stringify(v[k]) !== JSON.stringify(o[k]));
-    return label(v) + ' (' + keys.map(k => FIELD[k] || k).join(', ') + ')';
-  });
-  if (plus.length || minus.length || edited.length) {
-    const time = new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit' }).format(new Date());
-    const list = (arr, n = 10) => arr.slice(0, n).map(s => ' • ' + s).join('\n') + (arr.length > n ? `\n … і ще ${arr.length - n}` : '');
-    const parts = [`🔄 Вакансії Вдало оновлено на сайті (${time})`,
-      `Усього: ${items.length} (EWL ${ewlOut.length}, Gremi ${pfOut.length})`];
-    if (plus.length) parts.push(`➕ Нові: ${plus.length}\n` + list(plus.map(label)));
-    if (minus.length) parts.push(`➖ Знято: ${minus.length}\n` + list(minus.map(label)));
-    if (edited.length) parts.push(`✏️ Змінено: ${edited.length}\n` + list(edited));
-    parts.push('https://vdalo-robota.com.ua/vakansii/');
-    fs.writeFileSync(path.join(OUT, 'update.txt'), parts.join('\n\n').slice(0, 3900));
-    log(`Оновлення для власників: +${plus.length} −${minus.length} змінено ${edited.length}`);
-  } else log('По суті вакансії не змінились — повідомлення про оновлення не надсилаю');
+  const msg = updateMessage(old.items, items, ewlOut.length, pfOut.length);
+  if (msg) { fs.writeFileSync(path.join(OUT, 'update.txt'), msg.text); log(`Оновлення для власників: +${msg.plus} −${msg.minus} місця/вік ${msg.edited}`); }
+  else log('Нових, знятих, змін місць чи віку немає — повідомлення про оновлення не надсилаю');
 }
+
 log(JSON.stringify({ ewl: summary.ewl, planfix: summary.planfix, ewlFresh: summary.ewlFresh, planfixFresh: summary.planfixFresh,
   added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed }));
 // короткий підсумок запуску в репозиторії (без логінів і сум) — щоб бачити результат без доступу до логів Actions
