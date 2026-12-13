@@ -229,8 +229,16 @@ function mergeEwl(fresh) {
   out.filter(v => (v._seats || 0) > 0 && !/Лікар/i.test(v.title || ''))
     .sort((a, b) => (b._e || 0) - (a._e || 0) || (b._seats || 0) - (a._seats || 0))
     .slice(0, 20).forEach((v, i) => { v.hot = true; v.hr = i + 1; });
+  // оплата за кандидата для CRM — лише з платформи EWL (_e, _pd), до видалення службових полів; Trello не використовуємо
+  const payRows = [];
+  out.forEach(v => {
+    const pd = (Array.isArray(v._pd) ? v._pd : []).filter(x => Array.isArray(x) && /^\d{4}-\d{2}-\d{2}$/.test(x[0]))
+      .map(x => [x[0], Math.round(+x[1] || 0), Math.round(+x[2] || 0), Math.round(+x[3] || 0), Math.round(+x[4] || 0)]);
+    const max = pd.length ? Math.max(...pd.map(x => Math.max(x[1], x[2]))) : Math.round(+v._e || 0);
+    if (max > 0) payRows.push([String(v.id), max, 'trello', null, null, null, null, pd]);
+  });
   out.forEach(v => { delete v.corr; delete v.jp; Object.keys(v).forEach(k => { if (k[0] === '_') delete v[k]; }); });
-  return { out, ewlIds, added, manualCity };
+  return { out, ewlIds, added, manualCity, payRows };
 }
 
 function mergePf(ewl, pitems) {
@@ -259,10 +267,36 @@ else try { pfFresh = await fetchPlanfix(browser); pfLoginFails = 0; } catch (e) 
 }
 await browser.close();
 
-let ewlOut = oldEwl, ewlIds = old.ewlIds || {}, added = [], manualCity = [];
+let ewlOut = oldEwl, ewlIds = old.ewlIds || {}, added = [], manualCity = [], payRows = null;
 if (ewlFresh) {
   if (oldEwl.length && ewlFresh.length < oldEwl.length * 0.5) problems.push(`EWL: прийшло лише ${ewlFresh.length} вакансій (було ${oldEwl.length}) — залишив старі`);
-  else ({ out: ewlOut, ewlIds, added, manualCity } = mergeEwl(ewlFresh));
+  else ({ out: ewlOut, ewlIds, added, manualCity, payRows } = mergeEwl(ewlFresh));
+}
+
+// ---------- оплата за кандидата → CRM (rpc sync_vacancy_pay) ----------
+// Лише якщо EWL зібрано в цей запуск і прийнято (payRows !== null). Токен — у секреті CRM_PAY_TOKEN, не в коді.
+// У лог пишемо лише кількість рядків, без сум.
+let pay = 'skip';
+if (payRows === null) log('Оплата: EWL у цей запуск не зібрано — у CRM не надсилаю');
+else if (!process.env.CRM_PAY_TOKEN) { pay = 'no-token'; log('Оплата: секрет CRM_PAY_TOKEN не задано — у CRM не надсилаю'); }
+else if (!payRows.length) { pay = 'empty'; log('Оплата: з EWL не прийшло жодної суми — у CRM не надсилаю'); }
+else {
+  try {
+    const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config.json'), 'utf8'));
+    const res = await fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/sync_vacancy_pay', {
+      method: 'POST',
+      headers: { apikey: cfg.supabaseKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_token: process.env.CRM_PAY_TOKEN, p_rows: payRows }),
+      signal: AbortSignal.timeout(60000),
+    });
+    if (!res.ok) throw new Error(res.status === 400 && /forbidden/.test(await res.text().catch(() => '')) ? 'токен не прийнято' : 'HTTP ' + res.status);
+    pay = 'ok';
+    log(`Оплата: надіслано в CRM ${payRows.length} вакансій (з датами приїзду — ${payRows.filter(r => r[7].length).length})`);
+  } catch (e) {
+    pay = 'error';
+    const m = String(e && e.message || e).slice(0, 120);
+    problems.push('CRM: оплату за кандидата не надіслано (' + m + ')'); log('ПОМИЛКА оплати', m);
+  }
 }
 const pfOut = mergePf(ewlOut, pfFresh || oldPf);
 const items = ewlOut.concat(pfOut);
@@ -291,7 +325,7 @@ log(JSON.stringify({ ewl: summary.ewl, planfix: summary.planfix, ewlFresh: summa
 // короткий підсумок запуску в репозиторії (без логінів і сум) — щоб бачити результат без доступу до логів Actions
 fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({
   at: new Date().toISOString(), ewlFresh: !!ewlFresh, planfixFresh: !!pfFresh, ewl: ewlOut.length, planfix: pfOut.length,
-  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, problems, pfLoginFails, diag }, null, 1) + '\n');
+  added: summary.added.length, removed: summary.removed, noCity: noCity.length, changed: summary.changed, pay, payRows: payRows ? payRows.length : null, problems, pfLoginFails, diag }, null, 1) + '\n');
 // поки власник не вписав жодного логіна — нікого не турбуємо
 const noSecrets = problems.length && problems.every(p => /не задано/.test(p));
 const sameProblems = JSON.stringify(problems) === JSON.stringify(prevRun.problems || []);
