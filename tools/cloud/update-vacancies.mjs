@@ -329,5 +329,12 @@ fs.writeFileSync(path.join(ROOT, 'tools/cloud/last-run.json'), JSON.stringify({
 // поки власник не вписав жодного логіна — нікого не турбуємо
 const noSecrets = problems.length && problems.every(p => /не задано/.test(p));
 const sameProblems = JSON.stringify(problems) === JSON.stringify(prevRun.problems || []);
-if (problems.length && !noSecrets && !sameProblems) fs.writeFileSync(path.join(OUT, 'notify.txt'),
-  'Вакансії Вдало (хмарне оновлення): ' + problems.join('; ') + '. Решту оновлено, вакансії цього джерела лишились учорашні.');
+// звіт власникам після КОЖНОГО оновлення (просив власник 14.12.2026): скільки всього, що нового, що закрилось, і проблеми, якщо є
+{
+  const kyiv = new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', hour: '2-digit', minute: '2-digit' }).format(new Date());
+  const lines = [`Вакансії Вдало оновлено (${kyiv}): всього ${items.length} — EWL ${ewlOut.length}${ewlFresh ? '' : ' (учорашні)'}, Planfix ${pfOut.length}${pfFresh ? '' : ' (учорашні)'}.`];
+  lines.push(summary.added.length || summary.removed ? `Нових: ${summary.added.length}, закрилось: ${summary.removed}.` : 'Змін немає.');
+  if (summary.added.length) lines.push(...summary.added.slice(0, 10).map(a => '+ ' + a), ...(summary.added.length > 10 ? [`…і ще ${summary.added.length - 10}`] : []));
+  if (problems.length && !noSecrets) lines.push('Проблеми: ' + problems.join('; ') + (sameProblems ? ' (як і минулого разу)' : '') + '. Вакансії цього джерела лишились учорашні.');
+  fs.writeFileSync(path.join(OUT, 'notify.txt'), lines.join('\n'));
+}
