@@ -7,6 +7,12 @@
 Колонки: дата перевірки (поле updated), днів відтоді, slug, кількість «ризикових» дат.
 Під кожною статтею — речення з датами, які вже минули (МИНУЛО) або минають
 протягом вікна (СКОРО). Такі речення — перше, що треба перевірити при освіженні.
+
+Окремо позначає ЗМІНЕНО — речення з фактами, які вже змінилися після написання статей
+(список CHANGED нижче: шаблон + що змінилося + джерело). Коли факт змінюється, додайте
+рядок у CHANGED — звіт покаже всі статті, де лишилося старе формулювання.
+
+    python3 tools/stale_articles.py --changed  # лише статті зі зміненими фактами
 """
 import datetime as dt
 import os
@@ -25,6 +31,16 @@ RX_WORD = re.compile(r"\b(\d{1,2}) (" + "|".join(MONTHS) + r") (20\d\d)")
 RX_NUM = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(20\d\d)\b")
 # дата після цих слів — кінцевий строк, а не подія в минулому
 DEADLINE = re.compile(r"(до|діє|чинн|продовж|строк|термін|подати|подавати|зареєстр|не пізніше)\s*$", re.I)
+
+
+# (регулярний вираз, що змінилося, джерело) — факти, які застаріли після написання статей
+CHANGED = [
+    (r"4 березня 2027|4\.03\.2027",
+     "ЄС продовжив тимчасовий захист до 4.03.2028 (рішення Ради (ЄС) 2026/1912, чинне з 5.08.2026); "
+     "перевірити, що це означає для статусу UKR, PESEL і строку подання на CUKR у Польщі",
+     "https://www.gov.pl/web/udsc/przedluzenie-ochrony-czasowej-do-4-marca-2028-r"),
+]
+CHANGED_RX = [(re.compile(rx), note, src) for rx, note, src in CHANGED]
 
 
 def plain(html):
@@ -53,6 +69,9 @@ def main():
         text = plain(a["body"] + " " + a.get("lead", ""))
         flags = []
         for sent in re.split(r"(?<=[.!?])\s+", text):
+            for rx, note, _src in CHANGED_RX:
+                if rx.search(sent):
+                    flags.append(("ЗМІНЕНО", note, sent.strip()))
             for m, d in dates_in(sent):
                 before = sent[: m.start()][-25:]
                 # діапазон «з … до …» / «від початку … до …», що вже закінчився, — період у минулому, не строк
@@ -65,6 +84,8 @@ def main():
                 elif d <= today + dt.timedelta(days=days):
                     flags.append(("СКОРО", d, sent.strip()))
         rows.append((upd, a["slug"], flags))
+    if "--changed" in sys.argv:
+        rows = [r for r in rows if any(f[0] == "ЗМІНЕНО" for f in r[2])]
     rows.sort(key=lambda r: (r[0], -len(r[2])))
     for upd, slug, flags in rows:
         print(f"{upd:%d.%m.%Y}  {(today - upd).days:>3} дн.  {slug}  ризикових дат: {len(flags)}")
@@ -73,7 +94,13 @@ def main():
             if sent in seen:
                 continue
             seen.add(sent)
-            print(f"      {kind} {d:%d.%m.%Y}: {sent[:180]}")
+            if isinstance(d, str):
+                print(f"      {kind}: {sent[:180]}")
+                if d not in seen:
+                    seen.add(d)
+                    print(f"        → {d}")
+            else:
+                print(f"      {kind} {d:%d.%m.%Y}: {sent[:180]}")
 
 
 if __name__ == "__main__":
