@@ -13,6 +13,7 @@
 рядок у CHANGED — звіт покаже всі статті, де лишилося старе формулювання.
 
     python3 tools/stale_articles.py --changed  # лише статті зі зміненими фактами
+    python3 tools/stale_articles.py --changed --all  # разом зі звіреними (REVIEWED)
 """
 import datetime as dt
 import os
@@ -40,6 +41,15 @@ CHANGED = [
      "перевірити, що це означає для статусу UKR, PESEL і строку подання на CUKR у Польщі",
      "https://www.gov.pl/web/udsc/przedluzenie-ochrony-czasowej-do-4-marca-2028-r"),
 ]
+# статті, де стару дату звірено після зміни й залишено свідомо (пояснення, інший документ): slug → дата звірки
+REVIEWED = {
+    "dokumenty-dlia-roboty-v-polshchi": "15.12.2026",        # паперові посвідчення UdSC — справді до 4.03.2027
+    "pesel-ta-status-ukr": "15.12.2026",                     # пояснює, чому на сайтах стара дата
+    "dokumenty-dlia-roboty-v-lytvi": "15.12.2026",           # стара посвідка, яку треба замінити
+    "karta-pobytu-cukr": "15.12.2026",                       # строк подання на CUKR за воєводствами
+    "status-ukr-pislia-4-bereznia-2027": "15.12.2026",       # тема статті
+    "dokumenty-dlia-roboty-v-slovachchyni": "15.12.2026",    # словацьку дату 2028 офіційно не оголошено — перевіряти щомісяця
+}
 CHANGED_RX = [(re.compile(rx), note, src) for rx, note, src in CHANGED]
 
 
@@ -69,7 +79,7 @@ def main():
         text = plain(a["body"] + " " + a.get("lead", ""))
         flags = []
         for sent in re.split(r"(?<=[.!?])\s+", text):
-            for rx, note, _src in CHANGED_RX:
+            for rx, note, _src in ([] if a["slug"] in REVIEWED and "--all" not in sys.argv else CHANGED_RX):
                 if rx.search(sent):
                     flags.append(("ЗМІНЕНО", note, sent.strip()))
             for m, d in dates_in(sent):
