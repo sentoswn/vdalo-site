@@ -5,7 +5,10 @@ name: Сторіс на день
 
 on:
   schedule:
-    - cron: "41 6 * * *"   # ~08:41 за Києвом (взимку), ~09:41 влітку
+    # ЗАПАСНИЙ розклад. Основний запуск — із бази о 08:41 за Києвом (таблиця gh_cron у supabase/schema.sql,
+    # функція supabase/functions/gh-cron), бо розклад GitHub пропускав дні й надсилав сторіс серед ночі.
+    # Перший крок питає базу, чи сторіс сьогодні вже запущено; якщо так або ще не час — нічого не надсилаємо.
+    - cron: "41 6 * * *"
   push:
     branches: [main]
     paths: [tools/stories/**, .github/workflows/stories.yml]
@@ -26,16 +29,30 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      - name: Запасний розклад — чи не запустила вже база
+        id: gate
+        if: github.event_name == 'schedule'
+        env:
+          DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$DB_URL" ]; then exit 0; fi
+          command -v psql >/dev/null || sudo apt-get install -y -qq postgresql-client >/dev/null
+          need=$(psql "$DB_URL" -X -q -A -t -c "select public.gh_cron_fallback('stories.yml')" 2>/dev/null || echo err)
+          if [ "$need" = "f" ]; then echo "База вже запустила сторіс (або зараз не час) — пропускаю."; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.skip != '1'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.skip != '1'
         with: {python-version: "3.12"}
       - name: Render
+        if: steps.gate.outputs.skip != '1'
         env: {TZ: Europe/Kyiv}
         run: |
           pip install -q playwright
           python -m playwright install --with-deps chromium >/dev/null
           python3 tools/stories/stories.py --out out --days ${{ github.event.inputs.days || '1' }} ${{ github.event.inputs.day && format('--day {0}', github.event.inputs.day) || '' }}
       - name: Send to Telegram
+        if: steps.gate.outputs.skip != '1'
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -57,4 +74,5 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.skip != '1'
         with: {name: stories, path: out, retention-days: 7}
