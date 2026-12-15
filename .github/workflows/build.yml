@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: [vacancies.json, city-fix.json, vacancy-fix.json, build.py, index.html, ai.py, i18n.py, sections.py, articles.py, "app/**", "i18n/src/**", i18n/desc.txt]
+  # Розклад нижче — ЗАПАСНИЙ: о 07:23 і 15:47 за Києвом збірку запускає база (таблиця gh_cron у supabase/schema.sql,
+  # функція supabase/functions/gh-cron), бо розклад GitHub пропускає запуски. Зайва збірка нічого не псує.
   schedule:
     - cron: "23 5 * * *"   # щодня ~07:23 за Києвом — свіжий курс НБУ
     - cron: "47 13 * * *"  # і після денного оновлення вакансій

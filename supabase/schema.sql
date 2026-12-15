@@ -680,6 +680,133 @@ exception when others then
   raise notice 'pg_cron/pg_net недоступні: %', sqlerrm;
 end $$;
 
+-- ============ Запуски GitHub Actions за розкладом — із бази ============
+-- Розклад самого GitHub ненадійний: вакансії замість «щогодини» оновлювались 1–4 рази на день, сторіс 14.12.2026
+-- не прийшли зовсім, а 15.12 прийшли о 04:40. Тому час запуску визначає база: pg_cron щохвилини викликає gh_cron_tick();
+-- коли настав час із таблиці gh_cron, вона кличе функцію supabase/functions/gh-cron, а та запускає workflow
+-- через GitHub API (workflow_dispatch). Невдалу спробу повторює кожні ~5 хв, поки не мине grace_min.
+-- Розклад у файлах .github/workflows лишається запасним: перед роботою він питає базу (gh_cron_fallback),
+-- чи цей запуск уже зроблено, тож подвійних запусків і запусків серед ночі немає.
+-- Потрібен секрет репозиторію GH_DISPATCH_TOKEN (токен GitHub: лише цей репозиторій, Actions — Read and write);
+-- у Supabase його переносить .github/workflows/supabase.yml. Стан видно в ручному запуску workflow «Watchdog».
+create table if not exists public.gh_cron (
+  wf        text primary key,              -- файл у .github/workflows
+  title     text not null,
+  times     text not null,                 -- час запуску за Києвом: 'HH:MI,HH:MI,…'
+  grace_min int  not null default 45,      -- скільки хвилин після цього часу ще пробуємо запустити
+  active    boolean not null default true
+);
+insert into public.gh_cron(wf, title, times, grace_min) values
+  ('vacancies.yml', 'Оновлення вакансій', '07:30,08:30,09:30,10:30,11:30,12:30,13:30,14:30,15:30,16:30,17:30,18:30,19:30', 55),
+  ('build.yml',     'SEO-сторінки',       '07:23,15:47', 240),
+  ('stories.yml',   'Сторіс на день',     '08:41', 360)
+on conflict (wf) do update set title = excluded.title, times = excluded.times, grace_min = excluded.grace_min;
+
+-- Журнал: один рядок на запуск за розкладом. try — спроба триває, ok — запущено, skip — такий запуск уже йшов, fail — не вдалося.
+create table if not exists public.gh_cron_log (
+  wf     text not null,
+  slot   timestamptz not null,             -- час за розкладом
+  status text not null default 'try',
+  tries  int  not null default 0,
+  at     timestamptz not null default now(),
+  note   text,
+  primary key (wf, slot)
+);
+alter table public.gh_cron enable row level security;
+alter table public.gh_cron_log enable row level security;
+drop policy if exists ghc_admin on public.gh_cron;
+create policy ghc_admin on public.gh_cron for select using (public.is_admin());
+drop policy if exists ghl_admin on public.gh_cron_log;
+create policy ghl_admin on public.gh_cron_log for select using (public.is_admin());
+revoke all on public.gh_cron, public.gh_cron_log from anon;
+grant select on public.gh_cron, public.gh_cron_log to authenticated;
+
+-- Що зараз треба запустити: час настав, grace_min не минув, запуск ще не зроблено.
+-- Для бази (p_fallback = false): невдалу чи завислу спробу повторюємо через 4 хв.
+-- Для запасного розкладу GitHub (p_fallback = true): усе, що база не запустила, крім спроби, яка триває просто зараз.
+create or replace function public.gh_cron_slots(p_fallback boolean default false) returns table(wf text, title text, slot timestamptz)
+language sql stable security definer set search_path = public as $$
+  select c.wf, c.title, s.slot
+  from gh_cron c
+  cross join lateral (
+    select ((now() at time zone 'Europe/Kyiv')::date + x::time) at time zone 'Europe/Kyiv' as slot
+    from unnest(string_to_array(replace(c.times, ' ', ''), ',')) x
+  ) s
+  left join gh_cron_log l on l.wf = c.wf and l.slot = s.slot
+  where c.active and now() >= s.slot and now() < s.slot + make_interval(mins => c.grace_min)
+    and (l.wf is null
+      or (l.status in ('try', 'fail') and case when p_fallback then l.status = 'fail' or l.at < now() - interval '2 minutes'
+                                               else l.at < now() - interval '4 minutes' end))
+$$;
+
+-- Функція gh-cron забирає запуски й позначає їх як «спроба триває».
+create or replace function public.gh_cron_due() returns table(wf text, title text, slot timestamptz)
+language plpgsql security definer set search_path = public as $$
+declare r record;
+begin
+  perform pg_advisory_xact_lock(hashtext('vdalo.gh_cron'));
+  delete from gh_cron_log l where l.slot < now() - interval '14 days';
+  for r in select * from gh_cron_slots() loop
+    insert into gh_cron_log as l (wf, slot, status, tries, at) values (r.wf, r.slot, 'try', 1, now())
+      on conflict on constraint gh_cron_log_pkey do update set status = 'try', tries = l.tries + 1, at = now();
+    wf := r.wf; title := r.title; slot := r.slot; return next;
+  end loop;
+end $$;
+
+-- Результат спроби. Повертає true, коли власникам треба написати в Telegram: GitHub відмовив утретє поспіль,
+-- а сьогодні ще не писали (раз на день). Якщо токена просто ще немає — мовчимо.
+create or replace function public.gh_cron_done(p_wf text, p_slot timestamptz, p_status text, p_note text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare n int; d text := (now() at time zone 'Europe/Kyiv')::date::text;
+begin
+  update gh_cron_log set status = p_status, note = left(p_note, 200), at = now() where wf = p_wf and slot = p_slot returning tries into n;
+  if p_status = 'fail' and coalesce(n, 0) >= 3 and coalesce(p_note, '') like 'GitHub %'
+     and (select value from settings where key = 'gh_cron_alert_day') is distinct from d then
+    insert into settings(key, value) values ('gh_cron_alert_day', d) on conflict (key) do update set value = excluded.value;
+    return true;
+  end if;
+  return false;
+end $$;
+
+-- Запасний розклад GitHub питає перед роботою: true — запуск із бази не вдався, роби ти (і позначаємо, що зроблено);
+-- false — уже запущено або зараз не час.
+create or replace function public.gh_cron_fallback(p_wf text) returns boolean
+language plpgsql security definer set search_path = public as $$
+declare r record; hit boolean := false;
+begin
+  perform pg_advisory_xact_lock(hashtext('vdalo.gh_cron'));
+  for r in select * from gh_cron_slots(true) s where s.wf = p_wf loop
+    insert into gh_cron_log as l (wf, slot, status, tries, at, note) values (r.wf, r.slot, 'ok', 1, now(), 'запасний розклад GitHub')
+      on conflict on constraint gh_cron_log_pkey do update set status = 'ok', at = now(), note = 'запасний розклад GitHub';
+    hit := true;
+  end loop;
+  return hit;
+end $$;
+
+-- Щохвилинна перевірка: функцію кличемо лише тоді, коли є що запускати.
+create or replace function public.gh_cron_tick() returns void
+language plpgsql security definer set search_path = public as $$
+begin
+  if exists (select 1 from gh_cron_slots()) then
+    perform net.http_post(url := 'https://paifsxbbdnnctspowizy.supabase.co/functions/v1/gh-cron',
+      headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb, timeout_milliseconds := 30000);
+  end if;
+end $$;
+
+revoke all on function public.gh_cron_slots(boolean), public.gh_cron_due(), public.gh_cron_done(text, timestamptz, text, text),
+  public.gh_cron_fallback(text), public.gh_cron_tick() from public, anon, authenticated;
+grant execute on function public.gh_cron_due(), public.gh_cron_done(text, timestamptz, text, text) to service_role;
+
+do $$
+begin
+  create extension if not exists pg_cron;
+  create extension if not exists pg_net;
+  perform cron.unschedule(jobid) from cron.job where jobname = 'gh-cron';
+  perform cron.schedule('gh-cron', '* * * * *', $j$ select public.gh_cron_tick() $j$);
+exception when others then
+  raise notice 'pg_cron/pg_net недоступні: %', sqlerrm;
+end $$;
+
 -- ============ Оплата за кандидата по вакансіях (бачать і змінюють лише власники) ============
 -- pay_auto — щоденно з Trello (множник × ставка), pay_manual — вписано вручну в CRM (має пріоритет).
 create table if not exists public.vacancy_pay (

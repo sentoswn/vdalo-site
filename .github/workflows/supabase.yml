@@ -5,6 +5,9 @@
 #   SUPABASE_DB_URL        — Project Settings → Database → Connection string (URI, «Session pooler»)
 #   TELEGRAM_BOT_TOKEN     — токен бота від @BotFather
 #   ADMIN_TG               — ваш Telegram-нік без @ (кілька — через кому)
+#   GH_DISPATCH_TOKEN      — токен GitHub (fine-grained, лише цей репозиторій, Actions: Read and write):
+#                            ним база сама запускає «Вакансії (хмара)», «SEO-сторінки» і «Сторіс на день» у потрібний час
+#                            (supabase/functions/gh-cron), бо розклад GitHub пропускає запуски. Після додавання — Run workflow тут.
 name: Supabase
 
 on:
@@ -56,8 +59,14 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           ADMIN_TG: ${{ secrets.ADMIN_TG }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
         run: |
           supabase secrets set --yes --project-ref "$REF" TELEGRAM_BOT_TOKEN="$TELEGRAM_BOT_TOKEN" ADMIN_TG="$ADMIN_TG"
+          if [ -n "$GH_DISPATCH_TOKEN" ]; then
+            supabase secrets set --yes --project-ref "$REF" GH_DISPATCH_TOKEN="$GH_DISPATCH_TOKEN" >/dev/null && echo "GH_DISPATCH_TOKEN записано в Supabase."
+          else
+            echo "GH_DISPATCH_TOKEN ще не додано в секрети репозиторію — запуски з бази чекають на нього, працює запасний розклад GitHub."
+          fi
       - name: Deploy tg-auth
         if: steps.chk.outputs.skip != '1'
         run: supabase functions deploy tg-auth --yes --project-ref "$REF" --no-verify-jwt --use-api
@@ -76,3 +85,6 @@ jobs:
       - name: Deploy watchdog
         if: steps.chk.outputs.skip != '1'
         run: supabase functions deploy watchdog --yes --project-ref "$REF" --no-verify-jwt --use-api
+      - name: Deploy gh-cron
+        if: steps.chk.outputs.skip != '1'
+        run: supabase functions deploy gh-cron --yes --project-ref "$REF" --no-verify-jwt --use-api

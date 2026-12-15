@@ -4,7 +4,8 @@
 # Перевіряє, чи працюють менеджери, і надсилає власникам сповіщення від бота (@vdalo_robota_bot):
 # хто не з’явився, хто довго неактивний, підсумок дня. Повторів немає: надіслане позначає база.
 # Робочі години, дні й поріг простою — у CRM → Налаштування. Нових секретів не потрібно.
-# Ручний запуск (Run workflow) ще й показує стан основного запуску: розклад у базі та журнал перевірок.
+# Ручний запуск (Run workflow) ще й показує стан основного запуску: розклад у базі та журнал перевірок,
+# а також стан запусків інших workflow із бази (gh-cron: вакансії, SEO-сторінки, сторіс).
 name: Watchdog
 
 on:
@@ -50,5 +51,15 @@ jobs:
           q "select to_char(at at time zone 'Europe/Kyiv', 'DD.MM HH24:MI') as kyiv, sent, failed, coalesce(note, '') as note from public.watchdog_log order by at desc limit 12"
           echo "== Перевірок за добу / з повідомленнями =="
           q "select count(*) as checks, count(*) filter (where sent > 0) as with_messages, coalesce(sum(sent), 0) as sent, coalesce(sum(failed), 0) as failed from public.watchdog_log where at > now() - interval '24 hours'"
+          echo "== Запуски GitHub із бази (gh-cron): розклад pg_cron =="
+          q "select jobname, schedule, active from cron.job where jobname = 'gh-cron'"
+          echo "== gh-cron: останні хвилинні перевірки (UTC) =="
+          q "select to_char(d.start_time at time zone 'UTC', 'DD.MM HH24:MI') as start_utc, d.status, left(coalesce(d.return_message, ''), 80) as msg from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'gh-cron' order by d.start_time desc limit 5"
+          echo "== gh-cron: що запускаємо (час за Києвом) =="
+          q "select wf, times, grace_min, active from public.gh_cron order by wf"
+          echo "== gh-cron: журнал (Київ): workflow | час за розкладом | стан | спроб | оновлено | примітка =="
+          q "select wf, to_char(slot at time zone 'Europe/Kyiv', 'DD.MM HH24:MI') as slot, status, tries, to_char(at at time zone 'Europe/Kyiv', 'DD.MM HH24:MI') as upd, coalesce(note, '') as note from public.gh_cron_log order by slot desc, wf limit 40"
+          echo "== gh-cron: останні відповіді функції (UTC) =="
+          q "select to_char(created at time zone 'UTC', 'DD.MM HH24:MI') as utc, status_code, left(coalesce(content, error_msg, ''), 160) as body from net._http_response where content like '%\"runs\"%' or error_msg is not null order by created desc limit 6"
           echo "== Підсумок дня востаннє надіслано за дату | менеджерів | власників з Telegram =="
           q "select (select value from public.settings where key = 'work_summary_day'), (select count(*) from public.profiles where role = 'manager'), (select count(*) from public.profiles where role = 'admin' and tg_id is not null)"

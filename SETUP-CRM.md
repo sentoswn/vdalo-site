@@ -23,6 +23,7 @@
 | `TELEGRAM_BOT_TOKEN` | токен бота з кроку 1.2 |
 | `ADMIN_TG` | ваш нік у Telegram без @ (кілька — через кому) |
 | `SUPABASE_DB_URL` | (необов’язково) Project Settings → Database → Connection string, URI — тоді схема оновлюватиметься сама |
+| `GH_DISPATCH_TOKEN` | токен GitHub: Settings (ваш профіль) → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token; Repository access — Only select repositories → `vdalo-site`; Permissions → Repository permissions → Actions: Read and write. Ним база сама запускає оновлення вакансій (щогодини 7:30–19:30), SEO-сторінки (07:23 і 15:47) і сторіс (08:41) — розклад GitHub пропускає запуски. Коли строк дії токена мине, бот напише власникам |
 
 Потім Actions → **Supabase** → Run workflow. Він розгорне функцію входу `tg-auth`.
 
