@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "*/10 6-17 * * *"   # UTC; точний робочий час (Київ) перевіряє сама база
   workflow_dispatch:
+    inputs:
+      status_only:
+        description: "Лише показати стан (нічого не надсилати в Telegram)"
+        type: boolean
+        default: false
 
 concurrency: watchdog
 
@@ -21,6 +26,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check & notify
+        if: ${{ !inputs.status_only }}
         env:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
           BOT: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -42,6 +48,7 @@ jobs:
           DB_URL: ${{ secrets.SUPABASE_DB_URL }}
         run: |
           if [ -z "$DB_URL" ]; then exit 0; fi
+          command -v psql >/dev/null || sudo apt-get install -y -qq postgresql-client >/dev/null
           q() { psql "$DB_URL" -X -q -A -F ' | ' -c "$1" || true; }
           echo "== Розклад у базі (pg_cron) =="
           q "select jobname, schedule, active from cron.job where jobname = 'watchdog'"
