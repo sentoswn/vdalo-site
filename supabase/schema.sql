@@ -721,6 +721,11 @@ create policy ghl_admin on public.gh_cron_log for select using (public.is_admin(
 revoke all on public.gh_cron, public.gh_cron_log from anon;
 grant select on public.gh_cron, public.gh_cron_log to authenticated;
 
+-- Разово (можна прибрати після 15.12.2026): того дня сторіс уже надіслав розклад GitHub о 04:40, ще до переходу на запуск із бази,
+-- тож сьогоднішній запуск вважаємо зробленим — інакше власники отримали б сторіс удруге.
+insert into public.gh_cron_log(wf, slot, status, tries, note) values ('stories.yml', '2026-12-15 08:41:00+02', 'ok', 0, 'надіслано о 04:40 розкладом GitHub, до переходу')
+  on conflict (wf, slot) do update set status = 'ok', note = excluded.note;
+
 -- Що зараз треба запустити: час настав, grace_min не минув, запуск ще не зроблено.
 -- Для бази (p_fallback = false): невдалу чи завислу спробу повторюємо через 4 хв.
 -- Для запасного розкладу GitHub (p_fallback = true): усе, що база не запустила, крім спроби, яка триває просто зараз.
