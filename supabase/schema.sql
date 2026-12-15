@@ -581,7 +581,9 @@ begin
   update public.profiles set last_seen_at = now() where id = u and (last_seen_at is null or last_seen_at < now() - interval '50 seconds');
 end $$;
 
--- Перевірка для сповіщень (викликає лише сервер — GitHub Actions через SUPABASE_DB_URL)
+-- Перевірка для сповіщень (викликає лише сервер). Основний запуск — із самої бази: pg_cron кожні 10 хв
+-- викликає функцію watchdog (нижче). GitHub Actions (watchdog.yml) лишається запасним: розклад GitHub
+-- ненадійний (14.12.2026 не було жодного запуску, і підсумок дня не прийшов).
 create or replace function public.work_alerts() returns table(chat bigint, msg text)
 language plpgsql security definer set search_path = public as $$
 declare
@@ -589,6 +591,8 @@ declare
   ws time; we time; idle int; late int; days text; txt text := ''; r record; sent text;
   tz text := 'Europe/Kyiv';
 begin
+  -- одночасні виклики (база + GitHub) чекають одне одного, тож сповіщення не дублюються
+  perform pg_advisory_xact_lock(hashtext('vdalo.work_alerts'));
   select coalesce((select value from settings where key = 'work_start'), '10:00')::time into ws;
   select coalesce((select value from settings where key = 'work_end'), '17:00')::time into we;
   select coalesce((select nullif(value, '')::int from settings where key = 'idle_min'), 45) into idle;
@@ -615,7 +619,7 @@ begin
              || to_char(r.last_seen at time zone tz, 'HH24:MI') || ')' || chr(10);
     end loop;
     if txt <> '' then txt := 'Увага, команда «Вдало»:' || chr(10) || txt; end if;
-  elsif t::time >= we and t::time < we + interval '3 hours' then
+  elsif t::time >= we then   -- підсумок: перша перевірка після кінця робочого дня, до півночі (раніше — лише 3 години)
     select value into sent from settings where key = 'work_summary_day';
     if sent is distinct from d::text then
       insert into settings(key, value) values ('work_summary_day', d::text) on conflict (key) do update set value = excluded.value;
@@ -646,6 +650,35 @@ grant select on public.work_log to authenticated;
 revoke all on function public.crm_ping() from public, anon;
 grant execute on function public.crm_ping() to authenticated;
 revoke all on function public.work_alerts() from public, anon, authenticated;
+grant execute on function public.work_alerts() to service_role;
+
+-- Журнал перевірок (пише функція watchdog): коли запускалась і скільки повідомлень надіслано. Без імен і текстів.
+create table if not exists public.watchdog_log (
+  id     bigint generated always as identity primary key,
+  at     timestamptz not null default now(),
+  sent   int not null default 0,      -- повідомлень доставлено в Telegram
+  failed int not null default 0,      -- не доставлено
+  note   text                         -- помилка (якщо була)
+);
+create index if not exists watchdog_log_at on public.watchdog_log(at);
+alter table public.watchdog_log enable row level security;
+drop policy if exists wdl_admin on public.watchdog_log;
+create policy wdl_admin on public.watchdog_log for select using (public.is_admin());
+revoke all on public.watchdog_log from anon;
+grant select on public.watchdog_log to authenticated;
+
+-- кожні 10 хв база сама викликає функцію watchdog (pg_cron + pg_net); робочий час і дні перевіряє work_alerts()
+do $$
+begin
+  create extension if not exists pg_cron;
+  create extension if not exists pg_net;
+  perform cron.unschedule(jobid) from cron.job where jobname = 'watchdog';
+  perform cron.schedule('watchdog', '*/10 * * * *',
+    $j$ select net.http_post(url := 'https://paifsxbbdnnctspowizy.supabase.co/functions/v1/watchdog',
+         headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb) $j$);
+exception when others then
+  raise notice 'pg_cron/pg_net недоступні: %', sqlerrm;
+end $$;
 
 -- ============ Оплата за кандидата по вакансіях (бачать і змінюють лише власники) ============
 -- pay_auto — щоденно з Trello (множник × ставка), pay_manual — вписано вручну в CRM (має пріоритет).
