@@ -56,6 +56,8 @@ jobs:
           q "select to_char(d.start_time at time zone 'UTC', 'DD.MM HH24:MI') as start_utc, d.status from cron.job_run_details d join cron.job j on j.jobid = d.jobid where j.jobname = 'watchdog' order by d.start_time desc limit 8"
           echo "== Журнал перевірок (Київ): час | доставлено | не доставлено | помилка =="
           q "select to_char(at at time zone 'Europe/Kyiv', 'DD.MM HH24:MI') as kyiv, sent, failed, coalesce(note, '') as note from public.watchdog_log order by at desc limit 12"
+          echo "== Сьогодні перевірки з повідомленнями або помилками (Київ) =="
+          q "select to_char(at at time zone 'Europe/Kyiv', 'DD.MM HH24:MI') as kyiv, sent, failed, coalesce(note, '') as note from public.watchdog_log where (at at time zone 'Europe/Kyiv')::date = (now() at time zone 'Europe/Kyiv')::date and (sent > 0 or failed > 0 or note is not null) order by at"
           echo "== Перевірок за добу / з повідомленнями =="
           q "select count(*) as checks, count(*) filter (where sent > 0) as with_messages, coalesce(sum(sent), 0) as sent, coalesce(sum(failed), 0) as failed from public.watchdog_log where at > now() - interval '24 hours'"
           echo "== Запуски GitHub із бази (gh-cron): розклад pg_cron =="
