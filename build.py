@@ -1060,6 +1060,10 @@ def write(path, text):
         text = region(region(text, "nav", nav), "mnav", mn)
     full = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") and path != "/" else os.path.join(ROOT, path.strip("/") or "index.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    # посадкова існує, лише поки в ній ≥ MIN_PAGE вакансій: посилання на відсутню ведемо на головну зі списком вакансій, а не на 404
+    if NAV_LIVE:
+        dead = {p["slug"] for p in PAGES} - {p["slug"] for p, _ in NAV_LIVE}
+        text = re.sub(r'href="/([a-z0-9-]+)/"', lambda m: 'href="/"' if m.group(1) in dead else m.group(0), text)
     with open(full, "w", encoding="utf-8") as f:
         f.write(text)
 
