@@ -10,6 +10,7 @@
   • блок «Часті запитання» (h2 + щонайменше 4 пари h3/p — з нього будується FAQPage);
   • 3–5+ внутрішніх посилань і непорожній список sources (лише http/https);
   • заборонені згадки (назви партнерів, телефони) і <script> у тексті;
+  • неперевірені номери й факти зі списку UNVERIFIED;
   • дублі slug і однакові h1/title (канібалізація).
 Помилки — рядки «ПОМИЛКА», попередження — «увага». Код виходу 1, якщо є помилки.
 build.py викликає перевірку наприкінці й лише друкує звіт (збірку не зупиняє).
@@ -24,6 +25,9 @@ from articles import ARTICLES  # noqa: E402
 
 SUFFIX = " | Вдало"
 FORBIDDEN = re.compile(r"\bEWL\b|\bGremi\b|KRAZ\s*(?:nr|№|номер)\s*\d|\+48\s?\d{3}|\+420\s?\d{3}|\+370\s?\d{3}", re.I)
+# номери й факти, які не вдалося підтвердити офіційно: не повертати в статті без перевірки
+UNVERIFIED = {"459 599 000": "мобільний номер PIP не підтверджено (у презентації PIP — інший)",
+              "459 590 000": "мобільний номер PIP не підтверджено на pip.gov.pl"}
 SERVICE = {"", "statti", "vakansii", "zayavka", "kontakty", "pro-nas", "pytannia", "yak-tse-pratsiuie",
            "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v"}
 
@@ -71,6 +75,9 @@ def check(a, arts, lands):
     m = FORBIDDEN.search(" ".join((body, a.get("lead", ""), a.get("desc", ""))))
     if m:
         errs.append(f"заборонена згадка: «{m.group(0)}»")
+    for num, why in UNVERIFIED.items():
+        if num in body:
+            errs.append(f"неперевірений факт «{num}»: {why}")
     links = re.findall(r'href="(/[^"]*)"', body)
     bad = sorted({h for h in links if not page_exists(h, arts, lands)})
     for h in bad:
