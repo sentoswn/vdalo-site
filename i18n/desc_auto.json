@@ -874,6 +874,11 @@
 "pl": "06:00 - 14:30, 07:00 - 19:00, 14:30 - 23:00, 19:00 - 07:00. Kandydat ma możliwość samodzielnego wyboru harmonogramu pracy. Możliwa jest praca od 8 do 12 godzin.",
 "ru": "06:00 – 14:30, 07:00 – 19:00, 14:30 – 23:00, 19:00 – 07:00. Кандидат имеет возможность самостоятельно выбрать график работы. Есть возможность работать по 8 или по 12 часов."
 },
+"06:00 - 14:30, 07:00 - 19:00, 14:30 - 23:00, 19:00 - 07:00. Кандидат може обрати один із двох варіантів графіку: Варіант 1. Ранкова та денна зміни (вихідні — субота та неділя): Ранкова зміна: 06:00–14:30. Денна зміна: 14:30–23:00. Варіант 2. Змінний графік (12-годинні зміни): 2 денні зміни: 07:00–19:00. 2 нічні зміни: 19:00–07:00. 4 вихідних дні.": {
+"en": "06:00 - 14:30, 07:00 - 19:00, 14:30 - 23:00, 19:00 - 07:00. The candidate can choose one of two schedule options: Option 1. Morning and day shifts (weekends — Saturday and Sunday): Morning shift: 06:00–14:30. Day shift: 14:30-23:00. Option 2. Shift schedule (12-hour shifts): 2 day shifts: 07:00-19:00. 2 night shifts: 19:00-07:00. 4 days off.",
+"pl": "06:00 - 14:30, 07:00 - 19:00, 14:30 - 23:00, 19:00 - 07:00. Kandydat może wybrać jedną z dwóch opcji grafikowych: Opcja 1. Zmiany poranne i dzienne (weekendy — sobota i niedziela): Zmiana poranna: 06:00–14:30. Zmiana dzienna: 14:30-23:00. Opcja 2. Układ zmianowy (zmiany 12-godzinne): 2 zmiany dzienne: 07:00-19:00. 2 zmiany nocne: 19:00-07:00. 4 dni wolnego.",
+"ru": "06:00 – 14:30, 07:00 – 19:00, 14:30 – 23:00, 19:00 – 07:00. Кандидат может выбрать один из двух вариантов графика: Вариант 1. Утренняя и дневная смена (выходные — суббота и воскресенье): Утренняя смена: 06:00–14:30. Дневное изменение: 14:30–23:00. Вариант 2. Сменный график (12-часовые изменения): 2 дневные изменения: 07:00–19:00. 2 ночные смены: 19:00–07:00. 4 выходных дня."
+},
 "06:00 - 16:00, 06:00 - 18:00, 06:00 - 14:00, 14:00 - 22:00, 18:00 - 06:00, 20:00 - 06:00. Робочий графік – з понеділка по п'ятницю, по 8, 10 або 12 годин на день, плюс дві 8-годинних суботи на місяць. Графік роботи визначається клієнтом і може змінюватися залежно від поточних потреб виробництва. Для великих замовлень робочий графік становить 12 годин на день, плюс вихідні.": {
 "en": "06:00 - 16:00, 06:00 - 18:00, 06:00 - 14:00, 14:00 - 22:00, 18:00 - 06:00, 20:00 - 06:00. The working schedule is from Monday to Friday, 8, 10 or 12 hours per day, plus two 8-hour Saturdays per month. The work schedule is determined by the client and may change depending on the current production needs. For large orders, the working schedule is 12 hours a day, plus weekends.",
 "pl": "06:00 - 16:00, 06:00 - 18:00, 06:00 - 14:00, 14:00 - 22:00, 18:00 - 06:00, 20:00 - 06:00. Praca od poniedziałku do piątku po 8, 10 lub 12 godzin dziennie plus dwie 8-godzinne soboty w miesiącu. Harmonogram prac ustalany jest przez Klienta i może ulegać zmianom w zależności od aktualnych potrzeb produkcyjnych. Przy dużych zamówieniach grafik pracy wynosi 12 godzin dziennie plus weekendy.",
@@ -2619,6 +2624,11 @@
 "pl": "Bezpłatne zakwaterowanie w trzypokojowym mieszkaniu. 2-3 osoby w pokoju. W apartamencie jest wszystko co potrzebne do komfortowego pobytu (pralka, suszarka, lodówka, kuchenka mikrofalowa, sztućce). Zaleca się zabranie ze sobą pościeli, ręcznika, zastawy stołowej lub przyborów kuchennych. Osiedle znajduje się 700 metrów od zakładu, czyli około 10 minut spacerkiem.",
 "ru": "Бесплатное проживание в трехкомнатной квартире. 2–3 человека в комнате. В помещении есть все необходимое для комфортного проживания (стиральная машина, бельевая сушилка, холодильник, микроволновая печь, столовые приборы). Рекомендуется брать с собой постельное белье, полотенце, столовые или кухонные приборы. Жилье расположено в 700 метрах от завода, это примерно 10 минут пешком."
 },
+"Безкоштовне проживання. Відстань від житла до підприємства — близько 3 км (2 автобусні зупинки). До роботи можна добиратися громадським транспортом. Проїзний квиток надається безкоштовно.": {
+"en": "Free accommodation. The distance from the house to the enterprise is about 3 km (2 bus stops). You can get to work by public transport. The travel ticket is provided free of charge.",
+"pl": "Darmowe zakwaterowanie. Odległość od domu do przedsiębiorstwa wynosi około 3 km (2 przystanki autobusowe). Do pracy można dojechać komunikacją miejską. Bilet podróżny wydawany jest bezpłatnie.",
+"ru": "Бесплатное проживание. Расстояние от жилья до предприятия – около 3 км (2 автобусные остановки). До работы можно добираться публичным транспортом. Проездной билет предоставляется бесплатно."
+},
 "Безкоштовне проживання. Кімнати 2-3 місні. У квартирі є все необхідне для комфортного проживання (пральна машина, телевізор, холодильник, сушарка для білизни, посуд, мікрохвильовка). Ми рекомендуємо із собою взяти постільну білизну і свою чашку, ложку, каструлю.": {
 "en": "Free accommodation. Rooms for 2-3 people. The apartment has everything you need for a comfortable stay (washing machine, TV, refrigerator, tumble dryer, dishes, microwave). We recommend that you bring bed linen and your own cup, spoon, and pan.",
 "pl": "Darmowe zakwaterowanie. Pokoje dla 2-3 osób. W apartamencie jest wszystko co potrzebne do komfortowego pobytu (pralka, telewizor, lodówka, suszarka, naczynia, kuchenka mikrofalowa). Zalecamy zabranie ze sobą pościeli oraz własnego kubka, łyżki i patelni.",
@@ -2858,6 +2868,11 @@
 "en": "Free, provided by our company bus. Conditions in the warehouse: there is a dining room with refrigerators...",
 "pl": "Bezpłatny, zapewniany przez nasz firmowy bus. Warunki w magazynie: znajduje się jadalnia z lodówkami...",
 "ru": "Бесплатный предоставляется наш фирменный автобус. Условия на складе: есть столовая с холодильниками."
+},
+"Безкоштовно (комунальні послуги також безкоштовні). Усі квартири знаходяться в пішій доступності від заводу (близько 10 хвилин) Проживання у квартирах, 2–3 особи в кімнаті. Квартира обладнана всім необхідним для комфортного проживання. З собою необхідно взяти особисту постільну білизну та рушник. Кухонне приладдя можна взяти за бажанням.": {
+"en": "Free (utilities are also free). All apartments are within walking distance from the plant (about 10 minutes). Accommodation in apartments, 2-3 people in a room. The apartment is equipped with everything necessary for a comfortable stay. You must bring your own bed linen and towel. Kitchen utensils can be taken on request.",
+"pl": "Bezpłatnie (narzędzia również są bezpłatne). Wszystkie apartamenty znajdują się w niewielkiej odległości od zakładu (około 10 minut). Zakwaterowanie w apartamentach, 2-3 osoby w pokoju. Mieszkanie wyposażone jest we wszystko co niezbędne do komfortowego pobytu. Należy zabrać ze sobą własną pościel i ręcznik. Na życzenie można zabrać ze sobą przybory kuchenne.",
+"ru": "Бесплатно (коммунальные услуги бесплатные). Все квартиры находятся в пешей доступности от завода (около 10 минут). Проживание в квартирах, 2–3 человека в комнате. Квартира оборудована всем необходимым для комфортного проживания. С собой необходимо взять личное постельное белье и полотенце. Кухонные принадлежности можно взять по желанию."
 },
 "Безкоштовно (перша та друга страва).": {
 "en": "Free (first and second course).",
@@ -3919,6 +3934,11 @@
 "pl": "Dobra kondycja fizyczna; Gotowość do pracy zmianowej; Umiejętność pracy w zespole; Dokładność i gotowość do nauki. Warunki pracy Palenie dozwolone jest wyłącznie w specjalnych miejscach na zewnątrz budynku; Utrzymuje się temperaturę 20–25°C; Zabrania się wnoszenia telefonów, jedzenia, napojów, biżuterii; Całkowity zakaz biżuterii; Obowiązkowe przestrzeganie zasad ochrony pracy; Obiekt objęty jest monitoringiem wizyjnym.",
 "ru": "Хорошая физическая форма; готовность к сменной работе; Умение работать в команде; Аккуратность и готовность к обучению. Условия труда Курение разрешено только в специальных зонах вне здания; Температура поддерживается на уровне 20–25°C; Запрещается приносить телефоны, еду, напитки, украшения; Полный запрет на ювелирные изделия; Обязательно соблюдение правил охраны труда; Объект под видеонаблюдением."
 },
+"Гарний зір (допускається робота в окулярах для корекції зору). Хороша дрібна моторика рук і мануальні навички. Уважність та витривалість. Обов’язкове володіння комп’ютером. Необхідно вміти працювати з комп’ютером, роздруковувати документи та етикетки. Навички роботи на комп’ютері перевіряються перед початком роботи. Знання литовської або інших іноземних мов не вимагається. Важливо! Робота пов’язана з дрібними дротами, на яких необхідно читати маркування та написи. Тому хороший зір та уважність є обов’язковими умовами. Умови роботи: - Робота переважно стояча, деякі виробничі процеси виконуються сидячи. Робочий одяг надається безкоштовно: 2 футболки та халат. Робочі штани та взуття необхідно…": {
+"en": "Good eyesight (working in glasses for vision correction is allowed). Good fine motor skills and manual skills. Attention and endurance. Mandatory computer skills. Must be able to work with a computer, print documents and labels. Computer skills are tested before starting work. Knowledge of Lithuanian or other foreign languages ​​is not required. Importantly! The work involves small wires on which markings and inscriptions must be read. Therefore, good vision and attentiveness are mandatory conditions. Working conditions: - Work is mostly standing, some production processes are performed while sitting. Work clothes are provided free of charge: 2 T-shirts and a robe. Work pants and shoes are a must…",
+"pl": "Dobry wzrok (dopuszczalna jest praca w okularach do korekcji wzroku). Dobra motoryka mała i zdolności manualne. Uwaga i wytrzymałość. Obowiązkowa umiejętność obsługi komputera. Wymagana umiejętność pracy z komputerem, drukowania dokumentów i etykiet. Przed rozpoczęciem pracy sprawdzane są umiejętności obsługi komputera. Znajomość języka litewskiego lub innego języka obcego nie jest wymagana. Co ważne! Praca polega na drobnych drutach, na których należy odczytać oznaczenia i napisy. Dlatego dobry wzrok i uważność są warunkami obowiązkowymi. Warunki pracy: - Praca głównie na stojąco, niektóre procesy produkcyjne wykonywane są w pozycji siedzącej. Odzież robocza zapewniana jest bezpłatnie: 2 koszulki i szlafrok. Spodnie i buty robocze są koniecznością…",
+"ru": "Хорошее зрение (допускается работа в очках для коррекции зрения). Хорошая мелкая моторика рук и мануальные навыки. Внимательность и выносливость. Обязательно владение компьютером. Необходимо уметь работать с компьютером, распечатывать документы и этикетки. Навыки работы на компьютере проверяются перед началом работы. Знание литовского или других иностранных языков не требуется. Важно! Работа связана с мелкой проволокой, на которой необходимо читать маркировку и надписи. Поэтому хорошее зрение и внимательность есть обязательными условиями. Условия работы: - работа преимущественно стоячая, некоторые производственные процессы выполняются сидя. Рабочая одежда предоставляется бесплатно: 2 футболки и халат. Рабочие брюки и обувь…"
+},
 "Гарний зір та мануальні навички, Можна без досвіду але з розумінням російської та української мови": {
 "en": "Good eyesight and manual skills. It is possible without experience, but with an understanding of the Russian and Ukrainian languages",
 "pl": "Dobry wzrok i zdolności manualne. Jest to możliwe bez doświadczenia, ale ze znajomością języka rosyjskiego i ukraińskiego",
@@ -4533,6 +4553,11 @@
 "en": "He goes to work by bus from the agency. Price per month - PLN 150 (deducted from salary). (takes approximately 15-20 minutes). For employees who live in their home in Warsaw, there is a shuttle service from the Metro Młociny and CH Arkadia stops",
 "pl": "Do pracy jeździ autobusem spod agencji. Cena za miesiąc - 150 zł (potrącane z wynagrodzenia). (trwa około 15-20 minut). Dla pracowników zamieszkałych w domu w Warszawie dostępny jest transport wahadłowy z przystanków Metro Młociny i CH Arkadia",
 "ru": "К работе производится автобусом от агентства. Цена за месяц – 150 зл (снимается с зарплаты). (занимает ориентировочно 15-20 минут). Для работников проживающих на своем жилье в Варшаве есть довоз с остановок Metro Młociny и CH Arkadia"
+},
+"До підприємства можна дістатися міськими автобусами № 6, 6А, 12 та N2. Також компанія надає безкоштовний корпоративний автобус, який курсує наступними районами та вулицями: Мікрорайон Рожина (вулиці Рожю та А. Баранаускаса). Вулиця Варпо. Алея Ліпу. Вулиця Невежис. Вулиця Театро. Вулиця Гражини. Вулиця Космонавтів. Вулиця Вакаріне. Для співробітників, які проживають на відстані понад 25 км від підприємства в один бік, передбачена часткова компенсація витрат на паливо. Також організовано…": {
+"en": "The enterprise can be reached by city buses No. 6, 6А, 12 and N2. The company also provides a free corporate bus that runs through the following districts and streets: Rozhyn microdistrict (Rozhyn and A. Baranauskas streets). Varpo Street. Linden Alley. Nevezhis Street. Teatro Street. Grazyna Street. Cosmonaut Street. Vakarine street. For employees who live at a distance of more than 25 km from the enterprise in one direction, partial compensation of fuel costs is provided. Also organized…",
+"pl": "Do przedsiębiorstwa można dojechać autobusami miejskimi nr 6, 6A, 12 i N2. Spółka zapewnia także bezpłatny autobus firmowy kursujący przez dzielnice i ulice: Dzielnica Rozyn (ulice Rozhyna i A. Baranauskasa). ulica Warpo. Aleja Lipowa. Ulica Niewieża. ulicy Teatralnej. Grażyna ul. Ulica Kosmonautów. ulica Wakarina. Pracownikom mieszkającym w odległości większej niż 25 km od przedsiębiorstwa w jednym kierunku zapewniana jest częściowa rekompensata kosztów paliwa. Zorganizowano także…",
+"ru": "До предприятия можно добраться городскими автобусами №6, 6А, 12 и N2. Также компания предоставляет бесплатный корпоративный автобус, курсирующий по следующим районам и улицам: Микрорайон Рожина (улицы Рожю и А. Баранаускаса). Улица Варпо. Аллея Липа. Улица Невежис. Улица театра. Улица Гражины. Улица Космонавтов. Улица Вакарине. Для сотрудников, проживающих на расстоянии более 25 км от предприятия в одну сторону, предусмотрена частичная компенсация расхода топлива. Также организовано…"
 },
 "До роботи міським транспортом 15-30 хвилин. Прохання брати свою постільну білизну. Умови. Робота в приміщенні з комфортною температурою. Спецодяг і взуття видаються безкоштовно. Медогляд: 100 zł вираховується з першої зарплати. Присутній легкий запах плівки та фарби": {
 "en": "15-30 minutes to work by public transport. Please bring your own bed linen. Conditions Work indoors with a comfortable temperature. Overalls and shoes are provided free of charge. Medical examination: PLN 100 is deducted from the first salary. There is a light smell of film and paint",
@@ -5588,6 +5613,16 @@
 "en": "Knowledge of the Polish language. Physical fitness. Manual dexterity. Work experience in a similar position",
 "pl": "Znajomość języka polskiego. Sprawność fizyczna. Zręczność manualna. Doświadczenie w pracy na podobnym stanowisku",
 "ru": "Знание польского языка Физическая подготовка Ручная ловкость Опыт работы на подобной должности"
+},
+"Знання польської мови Фізична підготовка Ручна спритність Досвід роботи на подібній посаді Вимагає хорошої гостроти зору. Умови роботи: -Робота в приміщенні Робота в положенні сидячи-стоячи Вимагає спритності обох рук і ніг, ритму змін, самостійності": {
+"en": "Knowledge of Polish Physical fitness Manual dexterity Experience in a similar position Requires good visual acuity. Working conditions: - Indoor work Work in a sitting-standing position Requires dexterity of both hands and feet, rhythm of changes, independence",
+"pl": "Znajomość języka polskiego Sprawność fizyczna Sprawność manualna Doświadczenie na podobnym stanowisku Wymagana dobra ostrość wzroku. Warunki pracy: - Praca w pomieszczeniu Praca w pozycji siedząco-stojącej Wymaga zręczności rąk i stóp, rytmu zmian, samodzielności",
+"ru": "Знание польского языка Физическая подготовка Ручная ловкость Опыт работы на подобной должности Требует хорошей остроты зрения. Условия работы: -Работа в помещении Работа в положении сидя-стоя требует ловкости обеих рук и ног, ритма перемен, самостоятельности"
+},
+"Знання польської мови Фізична підготовка Ручна спритність Досвід роботи на подібній посаді Умови роботи: -температура в межах норми чисте робоче місце": {
+"en": "Knowledge of the Polish language. Physical fitness. Manual dexterity. Experience in a similar position. Working conditions: - temperature within normal limits, clean workplace",
+"pl": "Znajomość języka polskiego. Sprawność fizyczna. Zręczność manualna. Doświadczenie na podobnym stanowisku. Warunki pracy: - temperatura w granicach normy, czyste miejsce pracy",
+"ru": "Знание польского языка Физическая подготовка Ручная ловкость Опыт работы на подобной должности Условия работы: -температура в пределах нормы чистое рабочее место"
 },
 "Знання польської мови Хороший фізичний стан Мануальні навички Досвід роботи на аналогічній посаді": {
 "en": "Knowledge of the Polish language Good physical condition Manual skills Work experience in a similar position",
@@ -9164,6 +9199,11 @@
 "pl": "Dostawca usług logistycznych; hurtownia kosmetyków i perfum z możliwością realizacji zamówień online.",
 "ru": "Поставщик логистических услуг; состав косметики и парфюмерии с комплектацией онлайн заказов."
 },
+"Потрібен хороший зір для візуального контролю якості продукції. Допускається , якщо кандидат носить контактні лінзи або окуляри для корекції зору. Дозволено працювати у звичайних окулярах під спеціальними захисними окулярами заводу. Потрібна хороша дрібна моторика та спритність рук. Допускається робота лише з короткими натуральними нігтями, без гель-лаку та штучних покриттів; вії, пірсинг на обличчі, виходити на зміну з біжутерією на тілі суворо заборонено згідно з усіма європейськими гігієнічними нормами. Обов’язкова флюорограма з України (підходить цифрова версія, флюорограма дійсна протягом року з моменту її отримання) Правила легалізації Працевлаштування місцевих кандидатів, які вже…": {
+"en": "Good eyesight is required for visual quality control of products. It is allowed if the candidate wears contact lenses or glasses for vision correction. It is allowed to work in ordinary glasses under the special protective glasses of the factory. Good fine motor skills and manual dexterity are required. Work is allowed only with short natural nails, without gel polish and artificial coatings; eyelashes, piercings on the face, wearing costume jewelry on the body is strictly prohibited according to all European hygiene standards. Obligatory fluorogram from Ukraine (digital version is suitable, the fluorogram is valid for one year from the moment of its receipt) Rules of legalization Employment of local candidates who have already...",
+"pl": "Do wizualnej kontroli jakości produktów wymagany jest dobry wzrok. Dopuszczalne jest noszenie przez kandydata soczewek kontaktowych lub okularów do korekcji wzroku. Dozwolona jest praca w zwykłych okularach pod specjalnymi fabrycznymi okularami ochronnymi. Wymagane są dobre zdolności motoryczne i sprawność manualna. Praca jest dozwolona tylko z krótkimi naturalnymi paznokciami, bez lakieru hybrydowego i sztucznych powłok; rzęsy, kolczyki na twarzy, noszenie biżuterii na ciele jest surowo zabronione zgodnie ze wszystkimi europejskimi standardami higieny. Obowiązkowy fluorogram z Ukrainy (odpowiednia jest wersja cyfrowa, fluorogram ważny jest rok od momentu jego otrzymania) Zasady legalizacji Zatrudnianie lokalnych kandydatów, którzy już...",
+"ru": "Нужно хорошее зрение для визуального контроля качества продукции. Допускается если кандидат носит контактные линзы или очки для коррекции зрения. Разрешено работать в обычных очках под специальными очками завода. Нужна хорошая мелкая моторика и ловкость рук. Допускается работа только с короткими натуральными ногтями, без гель-лака и искусственных покрытий; ресницы, пирсинг на лице, выходить на смену с бижутерией на теле строго запрещено согласно всем европейским гигиеническим нормам. Обязательная флюорограмма из Украины (подходит цифровая версия, флюорограмма действительна в течение года с момента ее получения) Правила легализации Трудоустройство местных кандидатов, уже…"
+},
 "Потрібна комунікативна польська мова — на всіх посадах. Знання комп’ютера Для окремих відділів — польська мова Для транспорту — UDT 1 або 2 + польська": {
 "en": "Communicative Polish is required for all positions. Computer knowledge For certain departments - Polish For transport - UDT 1 or 2 + Polish",
 "pl": "Na wszystkich stanowiskach wymagana jest komunikatywna znajomość języka polskiego. Znajomość obsługi komputera Dla niektórych działów - język polski Dla transportu - UDT 1 lub 2 + język polski",
@@ -10128,6 +10168,11 @@
 "pl": "Przyjazd: kobiety — 8.01 (10 miejsc)",
 "ru": "Приезд: женщины - 8.01 (10 мест)"
 },
+"Приїзд: жінки — 8.01 (9 місць)": {
+"en": "Arrival: women — 8.01 (9 seats)",
+"pl": "Przyjazd: kobiety — 8.01 (9 miejsc)",
+"ru": "Приезд: женщины - 8.01 (9 мест)"
+},
 "Приїзд: жінки — 9.12 (1 місце)": {
 "en": "Arrival: women — 9.12 (1st place)",
 "pl": "Przyjazd: kobiety — 9,12 (1 miejsce)",
@@ -10292,6 +10337,16 @@
 "en": "Arrival: men — 10.12 (9 places), 14.12 (30 places), 17.12 (64 places); women — 10.12 (9 places), 14.12 (30 places), 17.12 (64 places)",
 "pl": "Przyjazd: mężczyźni — 10,12 (9 miejsc), 14,12 (30 miejsc), 17,12 (64 miejsca); kobiety — 10,12 (9 miejsc), 14,12 (30 miejsc), 17,12 (64 miejsca)",
 "ru": "Приезд: мужчины - 10.12 (9 мест), 14.12 (30 мест), 17.12 (64 места); женщины - 10.12 (9 мест), 14.12 (30 мест), 17.12 (64 места)"
+},
+"Приїзд: чоловіки — 11.01 (15 місць), 18.01 (15 місць); жінки — 11.01 (21 місце), 18.01 (21 місце)": {
+"en": "Arrival: men — 11.01 (15 places), 18.01 (15 places); women — 11.01 (21st place), 18.01 (21st place)",
+"pl": "Przyjazd: mężczyźni — 11.01 (15 miejsc), 18.01 (15 miejsc); kobiety — 11.01 (21. miejsce), 18.01 (21. miejsce)",
+"ru": "Приезд: мужчины - 11.01 (15 мест), 18.01 (15 мест); женщины - 11.01 (21 место), 18.01 (21 место)"
+},
+"Приїзд: чоловіки — 11.01 (39 місць); жінки — 11.01 (39 місць)": {
+"en": "Arrival: men — 11.01 (39 seats); women — 11.01 (39 places)",
+"pl": "Przyjazd: mężczyźni — 11.01 (39 miejsc); kobiety — 11.01 (39 miejsc)",
+"ru": "Приезд: мужчины - 11.01 (39 мест); женщины - 11.01 (39 мест)"
 },
 "Приїзд: чоловіки — 11.01 (40 місць)": {
 "en": "Arrival: men — 11.01 (40 places)",
@@ -10733,6 +10788,11 @@
 "pl": "Przyjazd: mężczyźni — 17.12 (14 miejsc); kobiety — 17,12 (14 miejsc)",
 "ru": "Приезд: мужчины - 17.12 (14 мест); женщины - 17.12 (14 мест)"
 },
+"Приїзд: чоловіки — 17.12 (15 місць), 21.12 (3 місця), 23.12 (12 місць); жінки — 17.12 (15 місць), 21.12 (3 місця), 23.12 (12 місць)": {
+"en": "Arrival: men — 17.12 (15 places), 21.12 (3 places), 23.12 (12 places); women — 17.12 (15 places), 21.12 (3 places), 23.12 (12 places)",
+"pl": "Przyjazd: mężczyźni — 17.12 (15 miejsc), 21.12 (3 miejsca), 23.12 (12 miejsc); kobiety — 17,12 (15 miejsc), 21,12 (3 miejsca), 23,12 (12 miejsc)",
+"ru": "Приезд: мужчины - 17.12 (15 мест), 21.12 (3 места), 23.12 (12 мест); женщины - 17.12 (15 мест), 21.12 (3 места), 23.12 (12 мест)"
+},
 "Приїзд: чоловіки — 17.12 (2 місця)": {
 "en": "Arrival: men — 17.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 17.12 (2 miejsca)",
@@ -10742,6 +10802,11 @@
 "en": "Arrival: men — 17.12 (2 places); women — 17.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 17.12 (2 miejsca); kobiety — 17,12 (2 miejsca)",
 "ru": "Приезд: мужчины - 17.12 (2 места); женщины - 17.12 (2 места)"
+},
+"Приїзд: чоловіки — 17.12 (20 місць), 21.12 (1 місце), 23.12 (6 місць); жінки — 17.12 (20 місць), 21.12 (1 місце), 23.12 (15 місць)": {
+"en": "Arrival: men — 17.12 (20 places), 21.12 (1 place), 23.12 (6 places); women — 17.12 (20 places), 21.12 (1 place), 23.12 (15 places)",
+"pl": "Przyjazd: mężczyźni — 17.12 (20 miejsc), 21.12 (1 miejsce), 23.12 (6 miejsc); kobiety — 17,12 (20 miejsc), 21,12 (1 miejsce), 23,12 (15 miejsc)",
+"ru": "Приезд: мужчины - 17.12 (20 мест), 21.12 (1 место), 23.12 (6 мест); женщины - 17.12 (20 мест), 21.12 (1 место), 23.12 (15 мест)"
 },
 "Приїзд: чоловіки — 17.12 (3 місця)": {
 "en": "Arrival: men — 17.12 (3 places)",
@@ -10757,6 +10822,11 @@
 "en": "Arrival: men — 17.12 (4 places), 18.12 (2 places); women — 17.12 (4 places), 18.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 17.12 (4 miejsca), 18.12 (2 miejsca); kobiety — 17,12 (4 miejsca), 18,12 (2 miejsca)",
 "ru": "Приезд: мужчины - 17.12 (4 места), 18.12 (2 места); женщины - 17.12 (4 места), 18.12 (2 места)"
+},
+"Приїзд: чоловіки — 17.12 (4 місця); жінки — 17.12 (4 місця)": {
+"en": "Arrival: men — 17.12 (4 places); women — 17.12 (4 places)",
+"pl": "Przyjazd: mężczyźni — 17.12 (4 miejsca); kobiety — 17,12 (4 miejsca)",
+"ru": "Приезд: мужчины - 17.12 (4 места); женщины - 17.12 (4 места)"
 },
 "Приїзд: чоловіки — 18.12 (1 місце)": {
 "en": "Arrival: men — 18.12 (1st place)",
@@ -10998,6 +11068,11 @@
 "pl": "Przyjazd: mężczyźni — 21.12 (1. miejsce); kobiety — 21.12 (1. miejsce)",
 "ru": "Приезд: мужчины - 21.12 (1 место); женщины - 21.12 (1 место)"
 },
+"Приїзд: чоловіки — 21.12 (15 місць)": {
+"en": "Arrival: men — 21.12 (15 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (15 miejsc)",
+"ru": "Приезд: мужчины - 21.12 (15 мест)"
+},
 "Приїзд: чоловіки — 21.12 (19 місць), 22.12 (20 місць), 23.12 (20 місць), 28.12 (20 місць)": {
 "en": "Arrival: men — 21.12 (19 places), 22.12 (20 places), 23.12 (20 places), 28.12 (20 places)",
 "pl": "Przyjazd: mężczyźni — 21.12 (19 miejsc), 22.12 (20 miejsc), 23.12 (20 miejsc), 28.12 (20 miejsc)",
@@ -11007,6 +11082,11 @@
 "en": "Arrival: men — 21.12 (2 places); women — 21.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 21.12 (2 miejsca); kobiety — 21.12 (2 miejsca)",
 "ru": "Приезд: мужчины - 21.12 (2 места); женщины - 21.12 (2 места)"
+},
+"Приїзд: чоловіки — 21.12 (30 місць); жінки — 21.12 (30 місць)": {
+"en": "Arrival: men — 21.12 (30 places); women — 21.12 (30 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (30 miejsc); kobiety — 21.12 (30 miejsc)",
+"ru": "Приезд: мужчины - 21.12 (30 мест); женщины - 21.12 (30 мест)"
 },
 "Приїзд: чоловіки — 21.12 (6 місць)": {
 "en": "Arrival: men — 21.12 (6 places)",
@@ -11018,10 +11098,20 @@
 "pl": "Przyjazd: mężczyźni — 21.12 (6 miejsc); kobiety — 21.12 (6 miejsc)",
 "ru": "Приезд: мужчины - 21.12 (6 мест); женщины - 21.12 (6 мест)"
 },
+"Приїзд: чоловіки — 21.12 (9 місць); жінки — 21.12 (9 місць)": {
+"en": "Arrival: men — 21.12 (9 places); women — 21.12 (9 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (9 miejsc); kobiety — 21.12 (9 miejsc)",
+"ru": "Приезд: мужчины - 21.12 (9 мест); женщины - 21.12 (9 мест)"
+},
 "Приїзд: чоловіки — 22.12 (3 місця), 14.01 (10 місць), 21.01 (10 місць), 22.01 (3 місця)": {
 "en": "Arrival: men — 22.12 (3 places), 14.01 (10 places), 21.01 (10 places), 22.01 (3 places)",
 "pl": "Przyjazd: mężczyźni — 22.12 (3 miejsca), 14.01 (10 miejsc), 21.01 (10 miejsc), 22.01 (3 miejsca)",
 "ru": "Приезд: мужчины - 22.12 (3 места), 14.01 (10 мест), 21.01 (10 мест), 22.01 (3 места)"
+},
+"Приїзд: чоловіки — 22.12 (4 місця)": {
+"en": "Arrival: men — 22.12 (4 places)",
+"pl": "Przyjazd: mężczyźni — 22.12 (4 miejsca)",
+"ru": "Приезд: мужчины - 22.12 (4 места)"
 },
 "Приїзд: чоловіки — 22.12 (5 місць)": {
 "en": "Arrival: men — 22.12 (5 places)",
@@ -11032,6 +11122,11 @@
 "en": "Arrival: men — 22.12 (5 places), 28.12 (7 places)",
 "pl": "Przyjazd: mężczyźni — 22.12 (5 miejsc), 28.12 (7 miejsc)",
 "ru": "Приезд: мужчины - 22.12 (5 мест), 28.12 (7 мест)"
+},
+"Приїзд: чоловіки — 22.12 (7 місць); жінки — 22.12 (7 місць)": {
+"en": "Arrival: men — 22.12 (7 seats); women — 22.12 (7 places)",
+"pl": "Przyjazd: mężczyźni — 22.12 (7 miejsc); kobiety — 22.12 (7 miejsc)",
+"ru": "Приезд: мужчины - 22.12 (7 мест); женщины - 22.12 (7 мест)"
 },
 "Приїзд: чоловіки — 23.12 (2 місця)": {
 "en": "Arrival: men — 23.12 (2 places)",
@@ -11052,6 +11147,11 @@
 "en": "Arrival: men — 23.12 (5 places)",
 "pl": "Przyjazd: mężczyźni — 23.12 (5 miejsc)",
 "ru": "Приезд: мужчины - 23.12 (5 мест)"
+},
+"Приїзд: чоловіки — 23.12 (9 місць), 29.01 (79 місць); жінки — 23.12 (9 місць), 29.01 (79 місць)": {
+"en": "Arrival: men — 23.12 (9 places), 29.01 (79 places); women — 23.12 (9 places), 29.01 (79 places)",
+"pl": "Przyjazd: mężczyźni — 23.12 (9 miejsc), 29.01 (79 miejsc); kobiety — 23,12 (9 miejsc), 29,01 (79 miejsc)",
+"ru": "Приезд: мужчины - 23.12 (9 мест), 29.01 (79 мест); женщины - 23.12 (9 мест), 29.01 (79 мест)"
 },
 "Приїзд: чоловіки — 25.01 (13 місць); жінки — 25.01 (13 місць)": {
 "en": "Arrival: men — 25.01 (13 seats); women — 25.01 (13 places)",
@@ -11077,6 +11177,11 @@
 "en": "Arrival: men — 28.12 (20 seats); women — 28.12 (20 seats)",
 "pl": "Przyjazd: mężczyźni — 28.12 (20 miejsc); kobiety — 28,12 (20 miejsc)",
 "ru": "Приезд: мужчины - 28.12 (20 мест); женщины - 28.12 (20 мест)"
+},
+"Приїзд: чоловіки — 28.12 (5 місць)": {
+"en": "Arrival: men — 28.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 28.12 (5 miejsc)",
+"ru": "Приезд: мужчины - 28.12 (5 мест)"
 },
 "Приїзд: чоловіки — 28.12 (9 місць); жінки — 28.12 (9 місць)": {
 "en": "Arrival: men — 28.12 (9 seats); women — 28.12 (9 places)",
@@ -11272,6 +11377,11 @@
 "en": "Arrival: men — 31.12 (24 places); women — 31.12 (24 places)",
 "pl": "Przyjazd: mężczyźni — 31.12 (24 miejsca); kobiety — 31,12 (24 miejsca)",
 "ru": "Приезд: мужчины - 31.12 (24 места); женщины - 31.12 (24 места)"
+},
+"Приїзд: чоловіки — 4.01 (10 місць), 11.01 (20 місць); жінки — 4.01 (10 місць), 11.01 (20 місць)": {
+"en": "Arrival: men — 4.01 (10 places), 11.01 (20 places); women — 4.01 (10 places), 11.01 (20 places)",
+"pl": "Przyjazd: mężczyźni — 4,01 (10 miejsc), 11,01 (20 miejsc); kobiety — 4,01 (10 miejsc), 11,01 (20 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (10 мест), 11.01 (20 мест); женщины - 4.01 (10 мест), 11.01 (20 мест)"
 },
 "Приїзд: чоловіки — 4.01 (15 місць)": {
 "en": "Arrival: men — 4.01 (15 places)",
@@ -11483,6 +11593,11 @@
 "pl": "Przyjazd: mężczyźni — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест); женщины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест)"
 },
+"Приїзд: чоловіки — 5.01 (15 місць)": {
+"en": "Arrival: men — 5.01 (15 places)",
+"pl": "Przyjazd: mężczyźni — 5.01 (15 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (15 мест)"
+},
 "Приїзд: чоловіки — 5.01 (18 місць), 8.01 (15 місць), 12.01 (15 місць); жінки — 5.01 (18 місць), 8.01 (15 місць), 12.01 (15 місць)": {
 "en": "Arrival: men — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places)",
 "pl": "Przyjazd: mężczyźni — 5,01 (18 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (18 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
@@ -11677,6 +11792,11 @@
 "en": "Arrival: men — 8.01 (10 places)",
 "pl": "Przyjazd: mężczyźni — 8.01 (10 miejsc)",
 "ru": "Приезд: мужчины - 8.01 (10 мест)"
+},
+"Приїзд: чоловіки — 8.01 (15 місць)": {
+"en": "Arrival: men — 8.01 (15 places)",
+"pl": "Przyjazd: mężczyźni — 8.01 (15 miejsc)",
+"ru": "Приезд: мужчины - 8.01 (15 мест)"
 },
 "Приїзд: чоловіки — 8.01 (2 місця)": {
 "en": "Arrival: men — 8.01 (2 places)",
@@ -12203,6 +12323,11 @@
 "pl": "Podróż komunikacją miejską (bezpłatna)",
 "ru": "Проезд общественным транспортом (бесплатно)"
 },
+"Під час перерви можна купити обід у їдальні за 2 євро.": {
+"en": "During the break, you can buy lunch in the cafeteria for 2 euros.",
+"pl": "W przerwie można kupić obiad w stołówce za 2 euro.",
+"ru": "Во время перерыва можно купить обед в столовой за 2 евро."
+},
 "Підвищення ставки можливе після пробного періоду. Пробний період триває 1–3 місяці і залежить від навичок та продуктивності кандидата.": {
 "en": "A rate increase is possible after the trial period. The probationary period lasts 1-3 months and depends on the candidate's skills and performance.",
 "pl": "Po okresie próbnym możliwa jest podwyżka stawki. Okres próbny trwa 1-3 miesiące i zależy od umiejętności i wyników kandydata.",
@@ -12668,6 +12793,16 @@
 "pl": "Praca na maszynach w fabryce do produkcji wiązek elektrycznych. - Montaż kabli elektrycznych, wiązek przewodów i modułów CNC Montaż obudów Montaż blokad Testowanie wiązek Praca z testerem wysokoprądowym do 5 kV Pakowanie i montaż materiałów Praca na obrabiarkach - cięcie, odlewanie Montaż podzespołów, praca na modelach stacjonarnych (nawijanie kabli według schematu układu) Zasilanie i rozładunek kabli z maszyny, wymiana szpuli kabla na nową Wprowadzenie prostych danych do komputera Test produkcyjny Produkcja opakowań",
 "ru": "Работа на станках на заводе по производству электрических жгутов. - сбор и сборка электрических кабелей, жгутов проводов и модулей ЧПУ Сборка корпусов Установка блокировок Испытание жгутов Работа с тестером высокого тока до 5 кВ Упаковка и сборка материалов Работа с станками - резка, заливка Сборка компонентов, работа на стационарных макетах (наматывание кабелей согласно) станка, замена кабельной катушки на новую Ввод простых данных в компьютер Производственное испытание Производство упаковки"
 },
+"Робота на верстатах на заводі з виробництва електричних джгутів. -Збір та складання електричних кабелів, джгутів проводів та модулів ЧПК Складання корпусів Встановлення блокувань Випробування джгутів Робота з тестером високого струму до 5 кВ Пакування та складання матеріалів Робота з верстатами - різання, заливка Складання компонентів, робота на стаціонарних макетах (намотування кабелів згідно зі схемою макета) Подача та розвантаження кабелів з верстата, заміна кабельної котушки на нову Введення простих даних у комп'ютер Виробниче випробування Виробництво упаковки": {
+"en": "Work on machines at a factory for the production of electrical harnesses. -Assembly and assembly of electrical cables, wire harnesses and CNC modules Assembly of housings Installation of interlocks Testing of harnesses Work with a high current tester up to 5 kV Packaging and assembly of materials Work with machines - cutting, casting Assembly of components, work on stationary models (winding cables according to the layout scheme) Feeding and unloading cables from the machine, replacing the cable reel with a new one Introduction of simple data into a computer Production test Production of packaging",
+"pl": "Praca na maszynach w fabryce do produkcji wiązek elektrycznych. -Montaż i montaż kabli elektrycznych, wiązek przewodów i modułów CNC Montaż obudów Montaż blokad Testowanie wiązek Praca z testerem wysokoprądowym do 5 kV Pakowanie i montaż materiałów Praca na maszynach - cięcie, odlewanie Montaż podzespołów, praca na modelach stacjonarnych (nawijanie kabli według schematu układu) Zasilanie i rozładunek kabli z maszyny, wymiana szpuli kabla na nową Wprowadzenie prostych danych do komputera Test produkcyjny Produkcja opakowań",
+"ru": "Работа на станках на заводе по производству электрических жгутов. -Сбор и сборка электрических кабелей, жгутов проводов и модулей ЧПУ Сборка корпусов Установка блокировок Испытание жгутов Работа с тестером высокого тока до 5 кВ Упаковка и сборка материалов Работа с станками - резка, заливка Сборка компонентов, работа на стационарных макетах (наматывание кабелей согласно) станка, замена кабельной катушки на новую Ввод простых данных в компьютер Производственное испытание Производство упаковки"
+},
+"Робота на верстатах на заводі з виробництва електричних джгутів. -Обслуговування виробничих машин (різання, скручування проводів, обтискання, зварювання, друк) Під час роботи працівник контактує з летючими органічними сполуками Робота в контакті з хімічними речовинами Робота за монітором Робота, під час якої використовуються ручні інструменти: великі або малі ножиці, бокові плоскогубці, плоскогубці, рулетка, штангенциркуль, лупа, мікрометричний гвинт, ампульні ключі, кільцеві ключі, плоскі ключі, викрутка / шило Працівник виконує ручні транспортні роботи": {
+"en": "Work on machines at a factory for the production of electrical harnesses. -Maintenance of production machines (cutting, wire twisting, crimping, welding, printing) During work, the worker comes into contact with volatile organic compounds Work in contact with chemical substances Work at the monitor Work during which hand tools are used: large or small scissors, side pliers, pliers, tape measure, calipers, magnifying glass, micrometer screw, ampoule keys, ring keys, flat keys, screwdriver / awl The employee performs manual transport work",
+"pl": "Praca na maszynach w fabryce do produkcji wiązek elektrycznych. -Konserwacja maszyn produkcyjnych (cięcie, skręcanie drutu, zaciskanie, spawanie, drukowanie) Podczas pracy pracownik ma kontakt z lotnymi związkami organicznymi. Praca w kontakcie z substancjami chemicznymi. Praca przy monitorze. Praca podczas której wykorzystywane są narzędzia ręczne: duże lub małe nożyczki, szczypce boczne, szczypce, taśma miernicza, suwmiarka, szkło powiększające, śruba mikrometryczna, klucze ampułkowe, klucze oczkowe, klucze płaskie, śrubokręt/szydło. Pracownik wykonuje ręczne prace transportowe.",
+"ru": "Работа на станках на заводе по производству электрических жгутов. -Обслуживание производственных машин (резка, скручивание проводов, обжим, сварка, печать). Во время работы работник контактирует с летучими органическими соединениями. Работа в контакте с химическими веществами. Работа за монитором. винт, ампульные ключи, кольцевые ключи, плоские ключи, отвертка/шило Работник выполняет ручные транспортные работы"
+},
 "Робота на верстатах на заводі з виробництва електричних джгутів. -Робота в приміщенні Робота в положенні сидячи-стоячи Вимагає спритності обох рук і ніг, ритму змін, самостійності Вимагає хорошої гостроти зору. Обслуговування виробничих машин (різання, скручування проводів, обтискання, зварювання, друк) Під час роботи працівник контактує з летючими органічними сполуками Робота в контакті з хімічними речовинами Робота за монітором Робота, під час якої використовуються ручні інструменти: великі або малі ножиці, бокові плоскогубці, плоскогубці, рулетка, штангенциркуль, лупа, мікрометричний гвинт, ампульні ключі, кільцеві ключі, плоскі ключі, викрутка / шило Працівник виконує ручні транспортні роботи": {
 "en": "Work on machines at a factory for the production of electrical harnesses. -Work indoors Work in a sitting-standing position Requires dexterity of both hands and feet, rhythm of changes, independence Requires good visual acuity. Maintenance of production machines (cutting, wire twisting, crimping, welding, printing) During work, the worker comes into contact with volatile organic compounds Work in contact with chemical substances Work under a monitor Work during which hand tools are used: large or small scissors, side pliers, pliers, tape measure, calipers, magnifying glass, micrometer screw, ampoule keys, ring keys, flat keys, screwdriver / awl The employee performs manual transport work",
 "pl": "Praca na maszynach w fabryce do produkcji wiązek elektrycznych. -Praca w pomieszczeniu Praca w pozycji siedząco-stojącej Wymaga zręczności obu rąk i stóp, rytmu zmian, samodzielności. Wymaga dobrej ostrości wzroku. Konserwacja maszyn produkcyjnych (cięcie, skręcanie drutu, zaciskanie, spawanie, drukowanie) Podczas pracy pracownik ma kontakt z lotnymi związkami organicznymi Praca w kontakcie z substancjami chemicznymi Praca pod monitorem Praca, podczas której wykorzystywane są narzędzia ręczne: duże lub małe nożyczki, szczypce boczne, szczypce, taśma miernicza, suwmiarka, szkło powiększające, śruba mikrometryczna, klucze ampułkowe, klucze oczkowe, klucze płaskie, śrubokręt/szydło Pracownik wykonuje ręczne prace transportowe",
@@ -13132,6 +13267,11 @@
 "en": "Work on the cheese sticks packaging line. Re-selection of products. Packing products into boxes. - Manual packing of cheese sticks into packages Visual quality control of cheese sticks Manual sorting of cheese sticks Removal of low-quality part of the product Assembly and preparation of containers Washing and disinfection of the workplace and work equipment",
 "pl": "Praca na linii pakowania paluszków serowych. Ponowny wybór produktów. Pakowanie produktów do pudełek. - Ręczne pakowanie paluszków w opakowania Wizualna kontrola jakości paluszków Ręczne sortowanie paluszków Usunięcie części produktu niskiej jakości Montaż i przygotowanie pojemników Mycie i dezynfekcja stanowiska pracy i sprzętu roboczego",
 "ru": "Работа на линии упаковки сырных палочек. Повторный выбор продукции. Укладка продукции в коробки. - Ручная фасовка сырных палочек в упаковки Визуальный контроль качества сырных палочек Ручная сортировка сырных палочек Удаление некачественной части продукта Сборка и подготовка тары Мытье и дезинфекция рабочего места и рабочего оборудования"
+},
+"Робота на лінії пакування сирних паличок. Повторний відбір продукції. Укладання продукції в коробки. - Ручне фасування сирних паличок у упаковки. Візуальний контроль якості продукції. Ручне сортування виробів та видалення неякісних або пошкоджених частин продукту. Підготовка та складання пакувальної тари. Миття та дезінфекція робочого місця та виробничого обладнання.": {
+"en": "Work on the cheese sticks packaging line. Re-selection of products. Packing products into boxes. - Manual packing of cheese sticks in packages. Visual control of product quality. Manual sorting of products and removal of low-quality or damaged product parts. Preparation and assembly of packaging containers. Washing and disinfection of the workplace and production equipment.",
+"pl": "Praca na linii pakowania paluszków serowych. Ponowny wybór produktów. Pakowanie produktów do pudełek. - Ręczne pakowanie paluszków serowych w opakowania. Wizualna kontrola jakości produktu. Ręczne sortowanie produktów i usuwanie części produktów niskiej jakości lub uszkodzonych. Przygotowanie i montaż pojemników opakowaniowych. Mycie i dezynfekcja stanowisk pracy i urządzeń produkcyjnych.",
+"ru": "Работа на линии упаковки сырных палочек. Повторный выбор продукции. Укладка продукции в коробки. - ручная фасовка сырных палочек в упаковки. Визуальный контроль качества продукции. Ручная сортировка изделий и удаление некачественных или поврежденных частей продукта. Подготовка и сборка упаковочной тары. Мытье и дезинфекция рабочего места и производственного оборудования."
 },
 "Робота на машинах для набивання та пакування, а також у коптильних камерах. Робота на машинах для зняття оболонки з ковбас. Соління та нарізання. Порціонування готової продукції. Контроль виробництва та якості.": {
 "en": "Work on stuffing and packaging machines, as well as in smoking chambers. Work on machines for removing casings from sausages. Salting and slicing. Portioning of finished products. Production and quality control.",
@@ -13793,6 +13933,11 @@
 "pl": "Centrum dystrybucji produktów spożywczych.",
 "ru": "Распределительный центр пищевой продукции."
 },
+"Розташовано за 2 км від місця роботи; кімнати на 2–4 осіб.": {
+"en": "Located 2 km from the place of work; rooms for 2–4 people.",
+"pl": "Znajduje się 2 km od miejsca pracy; pokoje dla 2–4 ​​osób.",
+"ru": "Расположен в 2 км от места работы; комнаты на 2-4 человека."
+},
 "Розуміння польської мови, Досвід не потрібен, Бажання працювати та розвивати підприємство (можливе підвищення на посаді)": {
 "en": "Understanding of the Polish language, No experience required, Willingness to work and develop the company (possible promotion)",
 "pl": "Znajomość języka polskiego, Nie wymagamy doświadczenia, Chęć pracy i rozwoju firmy (możliwy awans)",
@@ -14308,6 +14453,11 @@
 "pl": "Nowoczesne przedsiębiorstwo działające w wielu krajach świata i zajmujące się produkcją przewodów/kabli dla przemysłu motoryzacyjnego. - Montaż wiązek samochodowych zgodnie z dokumentacją technologiczną na linii montażowej. Zapewnienie jakości produktu. Przygotowanie przewodów i układów przewodów zgodnie z instrukcją i schematami, kontrola jakości. Kolekcja różnych typów kabli do samochodów.",
 "ru": "Современное предприятие, работающее во многих странах мира и производящее провода/кабели для автомобильной промышленности. - сборка автомобильных жгутов в соответствии с технологической документацией на сборочной линии. Обеспечение качества продукции. Подготовка проводов и систем проводов в соответствии с инструкциями и схемами, проверка качества. Сбор разных видов кабелей для автомобилей."
 },
+"Сучасне підприємство, яке працює в багатьох країнах світу та виробляє дроти/кабелі для автомобільної промисловості. - Збірка автомобільних кабельних джгутів відповідно до технологічної документації на виробничій лінії. Підготовка проводів та кабельних систем згідно з інструкціями та схемами. Збірка різних видів кабелів. Перевірка якості готової продукції та дотримання встановлених стандартів.": {
+"en": "A modern enterprise that operates in many countries around the world and produces wires/cables for the automotive industry. - Assembly of automotive cable harnesses in accordance with technological documentation on the production line. Preparation of wires and cable systems according to instructions and diagrams. Assembly of various types of cables. Checking the quality of finished products and compliance with established standards.",
+"pl": "Nowoczesne przedsiębiorstwo działające w wielu krajach na całym świecie i produkujące przewody/kable dla przemysłu motoryzacyjnego. - Montaż wiązek kablowych samochodowych zgodnie z dokumentacją technologiczną na linii produkcyjnej. Przygotowanie przewodów i układów kablowych zgodnie z instrukcją i schematami. Montaż różnego rodzaju kabli. Sprawdzanie jakości wyrobów gotowych i zgodności z ustalonymi normami.",
+"ru": "Современное предприятие, работающее во многих странах мира и производящее провода/кабели для автомобильной промышленности. - сборка автомобильных кабельных жгутов в соответствии с технологической документацией на производственной линии. Подготовка проводов и кабельных систем согласно инструкциям и схемам. Сборка разных видов кабелей. Проверка качества готовой продукции и соблюдение установленных стандартов."
+},
 "Сучасний логістичний склад поблизу Варшави: зберігання, приймання та відправлення товарів.": {
 "en": "A modern logistics warehouse near Warsaw: storage, reception and dispatch of goods.",
 "pl": "Nowoczesny magazyn logistyczny pod Warszawą: magazynowanie, przyjęcie i wysyłka towaru.",
@@ -14352,6 +14502,11 @@
 "en": "Modernly equipped premises (rest area, spacious dining room, machines for food and coffee, ergonomic mats at the workplace).…",
 "pl": "Nowocześnie wyposażony lokal (strefa odpoczynku, przestronna jadalnia, automaty do jedzenia i kawy, ergonomiczne maty w miejscu pracy).…",
 "ru": "Современно оборудованные помещения (зона отдыха, просторная столовая, аппараты для еды и кофе, эргономические коврики на рабочем месте)."
+},
+"Сучасні виробничі приміщення. Комфортна зона відпочинку та простора їдальня. Торгові автомати з їжею та кавою. Ергономічні килимки на робочих місцях. Можливість придбати гаряче харчування в їдальні. На території компанії працює мобільний фудтрак «Bisas ant ratų», який пропонує свіжу гарячу їжу. Безкоштовний робочий одяг, його прання та всі необхідні засоби для роботи. Дні фруктів та різноманітні частування для співробітників. Програми лояльності та додаткові переваги відповідно до колективного договору. Стабільна та довгострокова робота в міжнародній компанії. Можливості професійного та особистісного розвитку, навчання та підвищення кваліфікації. Впроваджена на виробництві система LEAN. Турбота про фізичне та емоційне здоров’я співробітників: профілактичні аналізи крові, вакцинація та консультації психолога. Медичний пункт безпосередньо на території підприємства, де доступні послуги…": {
+"en": "Modern production premises. A comfortable seating area and a spacious dining room. Vending machines with food and coffee. Ergonomic mats at workplaces. Possibility to buy hot food in the dining room. A mobile food truck \"Bisas ant ratų\" operates on the company's territory, offering fresh hot food. Free work clothes, their washing and all necessary tools for work. Fruit days and various treats for employees. Loyalty programs and additional benefits in accordance with the collective agreement. Stable and long-term work in an international company. Opportunities for professional and personal development, training and professional development. The LEAN system is implemented in production. Caring for the physical and emotional health of employees: preventive blood tests, vaccinations and psychological consultations. A medical center directly on the territory of the enterprise, where services are available...",
+"pl": "Nowoczesne pomieszczenia produkcyjne. Wygodna część wypoczynkowa i przestronna jadalnia. Automaty z jedzeniem i kawą. Ergonomiczne maty na stanowiskach pracy. Możliwość zakupu gorącego posiłku w jadalni. Na terenie firmy działa mobilny food truck „Bisas ant ratų”, oferujący świeżą, gorącą żywność. Bezpłatna odzież robocza, jej pranie oraz wszystkie narzędzia niezbędne do pracy. Dni owocowe i różnorodne poczęstunki dla pracowników. Programy lojalnościowe i dodatkowe świadczenia zgodnie z umową zbiorową. Stabilną i długoterminową pracę w międzynarodowej firmie. Możliwość rozwoju zawodowego i osobistego, szkoleń i rozwoju zawodowego. W produkcji wdrażany jest system LEAN. Dbałość o zdrowie fizyczne i emocjonalne pracowników: profilaktyczne badania krwi, szczepienia i konsultacje psychologiczne. Centrum medyczne bezpośrednio na terenie przedsiębiorstwa, w którym dostępne są usługi...",
+"ru": "Современные производственные помещения. Комфортная зона отдыха и просторная столовая. Торговые автоматы с едой и кофе. Эргономичные коврики на рабочих местах. Возможность приобрести горячее питание в столовой. На территории компании работает мобильный фудтрак Bisas ant ratų, который предлагает свежую горячую еду. Бесплатная рабочая одежда, ее стирка и все необходимые средства для работы. Дни фруктов и разнообразные угощения для сотрудников. Программы лояльности и дополнительные преимущества в соответствии с коллективным договором. Стабильная и долгосрочная работа в компании. Возможности профессионального и личностного развития, обучения и повышения квалификации. Внедрена на производстве система LEAN. Забота о физическом и эмоциональном здоровье сотрудников: профилактические анализы крови, вакцинация и консультации психолога. Медицинский пункт непосредственно на территории предприятия, где доступны…"
 },
 "Та житла": {
 "en": "And housing",
