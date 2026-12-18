@@ -104,6 +104,8 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 - [Робота в Словаччині без тимчасового захисту: єдиний дозвіл покроково](https://vdalo-robota.com.ua/statti/robota-v-slovachchyni-bez-tymchasovoho-zakhystu/): Робота в Словаччині без тимчасового захисту: єдиний дозвіл на проживання й роботу — документи, строки, збір 250 €, коли можна почати й що при звільненні.
 - [Оренда житла в Польщі для українців: договір, застава й meldunek](https://vdalo-robota.com.ua/statti/umova-naimu-zhytla-v-polshchi/): Оренда житла в Польщі для українців: звичайний договір чи okazjonalny, яка застава законна, як її повернути й зареєструватися за адресою.
 - [Карта побиту на роботу в Польщі для українців: документи, ціна, строки](https://vdalo-robota.com.ua/statti/karta-pobytu-na-robotu-dlia-ukraintsiv/): Карта побиту на роботу в Польщі для українців: кому потрібна, як подати через MOS, 440 zł збору, строки й чи можна працювати, поки чекаєте.
+- [Друга робота в Польщі: чи можна мати два договори і як платити ZUS та податок](https://vdalo-robota.com.ua/statti/dodatkova-robota-u-polshchi/): Друга робота в Польщі: чи можна мати два договори, коли внески ZUS з другого обов’язкові, як ділити PIT-2 і чому в декларації буває доплата.
+- [Податкове резидентство в Польщі й certyfikat rezydencji: що це дає українцям](https://vdalo-robota.com.ua/statti/certyfikat-rezydentsii-v-polshchi/): Податкове резидентство в Польщі для українців: 183 дні й центр інтересів, як отримати certyfikat rezydencji, чи треба декларувати доходи в Україні.
 
 ## Інші мови
 - [Русская версия](https://vdalo-robota.com.ua/ru/)
