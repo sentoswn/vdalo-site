@@ -11,7 +11,9 @@
   • 3–5+ внутрішніх посилань і непорожній список sources (лише http/https);
   • заборонені згадки (назви партнерів, телефони) і <script> у тексті;
   • неперевірені номери й факти зі списку UNVERIFIED;
-  • дублі slug і однакові h1/title (канібалізація).
+  • дублі slug і однакові h1/title (канібалізація);
+  • вхідні посилання: на кожну статтю мають вести ≥ MIN_INBOUND посилань із тексту
+    інших статей (сайдбар «Інші статті» не рахується) — інакше стаття «сирота».
 Помилки — рядки «ПОМИЛКА», попередження — «увага». Код виходу 1, якщо є помилки.
 build.py викликає перевірку наприкінці й лише друкує звіт (збірку не зупиняє).
 """
@@ -28,6 +30,7 @@ FORBIDDEN = re.compile(r"\bEWL\b|\bGremi\b|KRAZ\s*(?:nr|№|номер)\s*\d|\+4
 # номери й факти, які не вдалося підтвердити офіційно: не повертати в статті без перевірки
 UNVERIFIED = {"459 599 000": "мобільний номер PIP не підтверджено (у презентації PIP — інший)",
               "459 590 000": "мобільний номер PIP не підтверджено на pip.gov.pl"}
+MIN_INBOUND = 2  # скільки статей мають посилатися на статтю в тексті
 SERVICE = {"", "statti", "vakansii", "zayavka", "kontakty", "pro-nas", "pytannia", "yak-tse-pratsiuie",
            "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v"}
 
@@ -99,8 +102,19 @@ def check(a, arts, lands):
     return errs, warns
 
 
+def inbound_links():
+    """Скільки інших статей посилаються на кожну статтю в тексті (body)."""
+    cnt = {a["slug"]: set() for a in ARTICLES}
+    for a in ARTICLES:
+        for s in set(re.findall(r'href="(?:/(?:ru|en|pl))?/statti/([a-z0-9-]+)/?', a.get("body", ""))):
+            if s in cnt and s != a["slug"]:
+                cnt[s].add(a["slug"])
+    return cnt
+
+
 def main(argv):
     arts = {a["slug"] for a in ARTICLES}
+    inbound = inbound_links()
     lands = landing_slugs()
     total = 0
     seen = {}
@@ -118,6 +132,9 @@ def main(argv):
         total += len(errs)
         for e in errs:
             print(f"ПОМИЛКА  {a['slug']}: {e}")
+        n = len(inbound.get(a["slug"], ()))
+        if n < MIN_INBOUND:
+            warns.append(f"лише {n} вхідних посилань з інших статей (треба ≥ {MIN_INBOUND}) — додайте посилання в тексті схожих статей")
         for w in warns:
             print(f"увага    {a['slug']}: {w}")
     print(f"Перевірено статей: {len(argv) if argv else len(ARTICLES)}; помилок: {total}")
