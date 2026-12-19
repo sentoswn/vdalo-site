@@ -50,6 +50,7 @@ main{padding:20px;max-width:1840px;margin:0 auto}
 .tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl tr.row{cursor:pointer}
 .tbl tr.row:hover td{background:#fafbfc}
+.cbk{display:inline-block;margin:2px 0;padding:1px 8px;border-radius:999px;background:#e8f1ff;color:#1d4ed8;font-weight:700;font-size:12px}.cbk.late{background:#fdecec;color:var(--red)}
 .tbl tr.row.stale td{background:#fdecec}
 #d-cst::placeholder{color:#c4cad4;font-style:italic;font-weight:400}
 .tbl small.cst{display:block;margin-top:4px;color:#344054;font-weight:700}
@@ -454,6 +455,10 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
     if (/^(любов|любовь|нінель|рахіль|рахиль|ассоль|адель|ізабель|изабель|юдіф|эстер|естер|кармен|ірен|ирэн|катрін|мішель)$/.test(f)) return "f";
     return /[бвгґджзйклмнпрстфхцчшщьъeoiuyrnsdtlmkvbhgzw]$/.test(f) ? "m" : "";
   }
+  // «Передзвоніть мені» зі спливаючого вікна сайту: коли просили передзвонити (київський час)
+  function cbTxt(l){ if (!l.callback_at) return ""; var d = new Date(l.callback_at), late = d < new Date() && l.status === "new";
+    var t = new Intl.DateTimeFormat("uk-UA", {timeZone: "Europe/Kyiv", weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}).format(d);
+    return '<small class="cbk' + (late ? ' late' : '') + '">📞 Передзвонити: ' + E(t) + '</small>'; }
   function whoTxt(l){ var w = String(l.who || ""); if (!/^\s*сам\s*\/\s*сама\s*$/i.test(w)) return w; var g = sexOf(l.name); return g === "m" ? "сам" : g === "f" ? "сама" : w.toLowerCase(); }
   function ageTxt(a){ a = String(a || "").trim(); var n = +a; if (!/^\d{1,3}$/.test(a)) return a; var d = n % 10, h = n % 100; return n + " " + (h >= 11 && h <= 14 ? "років" : d === 1 ? "рік" : d >= 2 && d <= 4 ? "роки" : "років"); }
   function chBadge(l){ var c = CH[chOf(l)]; return '<span class="st" style="background:' + c[1] + ';color:' + c[2] + '">' + E(c[0]) + '</span>'; }
@@ -841,7 +846,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         '<div class="card"><table class="tbl lt"><thead><tr><th class="ck"><input type="checkbox" class="ck" id="ck-all" title="Вибрати всіх"></th><th>Дата</th><th>Кандидат</th><th><button type="button" class="thf' + (S.vacF ? ' on' : '') + '" id="vac-f" title="Показати кандидатів на конкретну вакансію">' + (S.vacF ? E(S.vacF.length > 28 ? S.vacF.slice(0, 27) + "…" : S.vacF) : "Вакансія") + ' ▾</button>' + (S.vacF ? '<button type="button" class="thx" id="vac-x" title="Скинути">✕</button>' : '') + '</th><th>Канал</th>' + (S.own ? '<th>Менеджер</th>' : '') + '<th>Статус</th><th class="nt-h">Примітки</th><th class="tk-h">Задачі</th></tr></thead><tbody>' +
         (rows.length ? rows.map(function(l){
           return '<tr class="row' + rowHi(l) + '" data-id="' + l.id + '"><td class="ck"><input type="checkbox" class="ck" data-ck="' + l.id + '"' + (S.sel[l.id] ? " checked" : "") + '></td><td class="hide-m">' + E(dt(l.created_at, true)) + '</td>' +
-            '<td class="c-who"><div class="who">' + avatar(l.name) + '<div><b>' + E(l.name) + (l.age ? '<span class="age">, ' + E(ageTxt(l.age)) + '</span>' : '') + ' <span class="lno">№' + l.id + '</span></b><small>' + ((l.phone || "").replace(/\D/g, "").length >= 9 ? '<a class="tel" href="tel:' + E((l.phone || "").replace(/[^\d+]/g, "")) + '" title="Подзвонити">' + E(l.phone) + '</a>' : E(l.phone)) + (l.who ? " · " + E(whoTxt(l)) : "") + '</small></div></div></td>' +
+            '<td class="c-who"><div class="who">' + avatar(l.name) + '<div><b>' + E(l.name) + (l.age ? '<span class="age">, ' + E(ageTxt(l.age)) + '</span>' : '') + ' <span class="lno">№' + l.id + '</span></b>' + cbTxt(l) + '<small>' + ((l.phone || "").replace(/\D/g, "").length >= 9 ? '<a class="tel" href="tel:' + E((l.phone || "").replace(/[^\d+]/g, "")) + '" title="Подзвонити">' + E(l.phone) + '</a>' : E(l.phone)) + (l.who ? " · " + E(whoTxt(l)) : "") + '</small></div></div></td>' +
             '<td class="hide-m c-vac">' + E((l.vacancy_title || "Будь-яка").replace(/ · Оператор: .*$/, "")) + opBadge(l) + (l.employer ? '<small>' + E(l.employer) + '</small>' : "") + '</td>' +
             '<td class="hide-m c-ch">' + chBadge(l) + (l.referrer ? '<small>від ' + E(pname(l.referrer)) + '</small>' : "") + '</td>' +
             (S.own ? '<td class="hide-m c-mg">' + (mgrsOf(l).length ? mgrsOf(l).map(function(id){ return E(staffName(id)); }).join(", ") : '<span class="st st-new">Не призначено</span>') + '</td>' : '') +
@@ -960,7 +965,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       ((l.phone || "").replace(/\D/g, "").length >= 9 ? ' <a class="btn sm vbr" target="_blank" rel="noopener" href="/v/?n=' + encodeURIComponent((l.phone || "").replace(/\D/g, "")) + '&nm=' + encodeURIComponent(l.name || "") + (l.vacancy_id && !/^top-/.test(l.vacancy_id) ? '&v=' + encodeURIComponent(l.vacancy_id) : "") + '">💬 Написати у Viber</a>' : "") + '</dd>' +
       '<dt>Вакансія</dt><dd>' + (l.vacancy_id ? '<a href="/vakansii/' + E(l.vacancy_id) + '/" target="_blank">' + E(l.vacancy_title || l.vacancy_id) + '</a>' : "Будь-яка") + '</dd>' +
       (l.vacancy_id ? '<dt>Оператор</dt><dd>' + opBadge(l, true).replace(/^<small class="op">Оператор: |<\/small>$/g, "") + '</dd>' : "") +
-      '<dt>Хто їде</dt><dd>' + E(l.who ? whoTxt(l) : "—") + '</dd><dt>Коли</dt><dd>' + E(l.when_go || "—") + '</dd>' +
+      '<dt>Хто їде</dt><dd>' + E(l.who ? whoTxt(l) : "—") + '</dd><dt>Коли</dt><dd>' + E(l.when_go || "—") + '</dd>' + (l.callback_at ? '<dt>Передзвонити</dt><dd>' + cbTxt(l) + '</dd>' : '') +
       '<dt>Зв’язок</dt><dd>' + E([l.contact_mode, l.channel].filter(Boolean).join(" · ") || "—") + '</dd>' +
       '<dt>Коментар</dt><dd>' + E(l.note || "—") + '</dd><dt>Канал</dt><dd>' + chBadge(l) + '</dd><dt>Джерело</dt><dd>' + E(l.source || "—") + (l.lang && l.lang !== "uk" ? " · мова " + E(l.lang) : "") + '</dd></dl>';
     openDrawer('<div class="dh"><h2>' + (isNew ? "Нова заявка" : E(l.name) + ' <span class="lno">№' + l.id + '</span>') + '</h2><button class="btn ghost sm" data-x>✕</button></div><div class="db">' + info +

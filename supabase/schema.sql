@@ -1165,6 +1165,28 @@ begin
   end if;
 end $$;
 
+-- «Передзвоніть мені» (спливаюче вікно на сайті, з 19.12.2026): коли кандидат просить передзвонити
+alter table public.leads add column if not exists callback_at timestamptz;
+create or replace function public.leads_callback_guard() returns trigger language plpgsql set search_path = public as $$
+begin
+  if new.callback_at is not null and not public.is_staff()
+     and (new.callback_at < now() - interval '1 hour' or new.callback_at > now() + interval '14 days') then new.callback_at := null; end if;
+  return new;
+end $$;
+drop trigger if exists leads_callback_guard on public.leads;
+create trigger leads_callback_guard before insert on public.leads for each row execute function public.leads_callback_guard();
+-- задача «Передзвонити» на обраний час (менеджери бачать час і в рядку заявки)
+create or replace function public.leads_callback_task() returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.callback_at is not null then
+    insert into public.tasks(title, lead_id, assignee_id, due_at, note)
+    values ('Передзвонити (просив на сайті)', new.id, new.manager_id, new.callback_at, 'Спливаюче вікно «Передзвоніть мені»');
+  end if;
+  return new;
+end $$;
+drop trigger if exists leads_callback_task on public.leads;
+create trigger leads_callback_task after insert on public.leads for each row execute function public.leads_callback_task();
+
 -- ============ Якість заявок → Meta (Conversions API для CRM) ============
 -- Функція meta-capi раз на 15 хв надсилає етапи (Lead / Contacted / Qualified / Departed / Working / Disqualified)
 -- для заявок з рекламних форм. Ключ — app_secrets.meta_capi_token.
