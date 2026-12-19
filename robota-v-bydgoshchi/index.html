@@ -1422,7 +1422,7 @@ window.VdaloTrack = window.VdaloTrack || (function(){
 })();
 </script><script>/* Спливаюче вікно «Передзвоніть мені»: номер + будній день + час (9:00–20:00 за Києвом, кожні 15 хв).
    Заявка йде в CRM (Supabase, leads.callback_at → задача «Передзвонити») і в Google-таблицю / Telegram-групу (Apps Script).
-   Показується один раз: через 35 с на сайті або коли людина збирається піти (курсор до верху вікна); після закриття — не частіше ніж раз на 3 дні. */
+   Показується один раз: через 4 с на сайті або коли людина збирається піти (курсор до верху вікна); після закриття — не частіше ніж раз на 3 дні. */
 (function(){
   if (window.__vdCb) return; window.__vdCb = 1;
   if (/^\/(crm|kabinet|v|employer|robotodavtsiam)\b/.test(location.pathname)) return;
@@ -1433,10 +1433,10 @@ window.VdaloTrack = window.VdaloTrack || (function(){
   var s = st(); if (s.done || (s.closed && Date.now() - s.closed < 3 * DAY)) return;
   var lang = (document.documentElement.lang || "uk").slice(0, 2);
   var T = {
-    uk: {t: "Передзвонимо вам безкоштовно", p: "Залиште номер — підберемо роботу під вас і розповімо про умови. Оберіть зручний день і час.", ph: "Ваш телефон", nm: "Ім’я (необов’язково)", d: "День", h: "Час (за Києвом)", b: "Чекаю дзвінка", ok: "Дякуємо! Передзвонимо ", err: "Вкажіть номер телефону повністю", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам.", today: "Сьогодні", tom: "Завтра", wd: ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"], at: " о ", close: "Закрити"},
-    ru: {t: "Перезвоним вам бесплатно", p: "Оставьте номер — подберём работу под вас и расскажем об условиях. Выберите удобный день и время.", ph: "Ваш телефон", nm: "Имя (необязательно)", d: "День", h: "Время (по Киеву)", b: "Жду звонка", ok: "Спасибо! Перезвоним ", err: "Укажите номер телефона полностью", fail: "Не удалось отправить. Попробуйте ещё раз или напишите нам.", today: "Сегодня", tom: "Завтра", wd: ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"], at: " в ", close: "Закрыть"},
-    pl: {t: "Oddzwonimy bezpłatnie", p: "Zostaw numer — dobierzemy pracę dla Ciebie i opowiemy o warunkach. Wybierz dogodny dzień i godzinę.", ph: "Twój telefon", nm: "Imię (opcjonalnie)", d: "Dzień", h: "Godzina (czas kijowski)", b: "Czekam na telefon", ok: "Dziękujemy! Oddzwonimy ", err: "Podaj pełny numer telefonu", fail: "Nie udało się wysłać. Spróbuj ponownie lub napisz do nas.", today: "Dziś", tom: "Jutro", wd: ["Nd","Pn","Wt","Śr","Cz","Pt","Sb"], at: " o ", close: "Zamknij"},
-    en: {t: "We'll call you back for free", p: "Leave your number — we'll find a job that suits you and explain the conditions. Pick a convenient day and time.", ph: "Your phone", nm: "Name (optional)", d: "Day", h: "Time (Kyiv)", b: "Call me back", ok: "Thank you! We'll call you ", err: "Please enter your full phone number", fail: "Couldn't send. Please try again or message us.", today: "Today", tom: "Tomorrow", wd: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], at: " at ", close: "Close"}
+    uk: {t: "Передзвонимо вам", p: "Залиште номер — підберемо роботу під вас і розповімо про умови. Оберіть зручний день і час.", ph: "Ваш телефон", nm: "Ім’я (необов’язково)", d: "День", h: "Час (за Києвом)", b: "Чекаю дзвінка", ok: "Дякуємо! Передзвонимо ", err: "Вкажіть номер телефону повністю", fail: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам.", today: "Сьогодні", tom: "Завтра", wd: ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"], at: " о ", close: "Закрити"},
+    ru: {t: "Перезвоним вам", p: "Оставьте номер — подберём работу под вас и расскажем об условиях. Выберите удобный день и время.", ph: "Ваш телефон", nm: "Имя (необязательно)", d: "День", h: "Время (по Киеву)", b: "Жду звонка", ok: "Спасибо! Перезвоним ", err: "Укажите номер телефона полностью", fail: "Не удалось отправить. Попробуйте ещё раз или напишите нам.", today: "Сегодня", tom: "Завтра", wd: ["Вс","Пн","Вт","Ср","Чт","Пт","Сб"], at: " в ", close: "Закрыть"},
+    pl: {t: "Oddzwonimy do Ciebie", p: "Zostaw numer — dobierzemy pracę dla Ciebie i opowiemy o warunkach. Wybierz dogodny dzień i godzinę.", ph: "Twój telefon", nm: "Imię (opcjonalnie)", d: "Dzień", h: "Godzina (czas kijowski)", b: "Czekam na telefon", ok: "Dziękujemy! Oddzwonimy ", err: "Podaj pełny numer telefonu", fail: "Nie udało się wysłać. Spróbuj ponownie lub napisz do nas.", today: "Dziś", tom: "Jutro", wd: ["Nd","Pn","Wt","Śr","Cz","Pt","Sb"], at: " o ", close: "Zamknij"},
+    en: {t: "We'll call you back", p: "Leave your number — we'll find a job that suits you and explain the conditions. Pick a convenient day and time.", ph: "Your phone", nm: "Name (optional)", d: "Day", h: "Time (Kyiv)", b: "Call me back", ok: "Thank you! We'll call you ", err: "Please enter your full phone number", fail: "Couldn't send. Please try again or message us.", today: "Today", tom: "Tomorrow", wd: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], at: " at ", close: "Close"}
   }[lang] || null;
   if (!T) return;
 
@@ -1530,7 +1530,7 @@ window.VdaloTrack = window.VdaloTrack || (function(){
   }
   /* людина вже залишила заявку через основну форму — вікно не показуємо */
   document.addEventListener("submit", function(e){ if (e.target && e.target.id === "lead-form") { var o = st(); o.done = Date.now(); save(o); } }, true);
-  setTimeout(show, 35000);
+  setTimeout(show, 4000);
   setTimeout(function(){ document.addEventListener("mouseout", function(e){ if (!e.relatedTarget && e.clientY <= 0) show(); }); }, 8000);
 })();
 </script><!--/seo:appjs-->
