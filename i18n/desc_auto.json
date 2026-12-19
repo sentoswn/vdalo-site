@@ -11304,6 +11304,8 @@
 "ru": "Приезд: мужчины - 21.12 (2 места); женщины - 21.12 (2 места)"
 },
 "Приїзд: чоловіки — 21.12 (28 місць), 28.12 (30 місць); жінки — 21.12 (28 місць), 28.12 (30 місць)": {
+"en": "Arrival: men — 21.12 (28 places), 28.12 (30 places); women — 21.12 (28 places), 28.12 (30 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (28 miejsc), 28.12 (30 miejsc); kobiety — 21,12 (28 miejsc), 28,12 (30 miejsc)",
 "ru": "Приезд: мужчины - 21.12 (28 мест), 28.12 (30 мест); женщины - 21.12 (28 мест), 28.12 (30 мест)"
 },
 "Приїзд: чоловіки — 21.12 (3 місця)": {
@@ -11311,10 +11313,20 @@
 "pl": "Przyjazd: mężczyźni — 21.12 (3 miejsca)",
 "ru": "Приезд: мужчины - 21.12 (3 места)"
 },
+"Приїзд: чоловіки — 21.12 (3 місця), 23.12 (12 місць), 28.12 (3 місця); жінки — 21.12 (3 місця), 23.12 (12 місць), 28.12 (3 місця)": {
+"en": "Arrival: men — 21.12 (3 places), 23.12 (12 places), 28.12 (3 places); women — 21.12 (3 places), 23.12 (12 places), 28.12 (3 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (3 miejsca), 23.12 (12 miejsc), 28.12 (3 miejsca); kobiety — 21,12 (3 miejsca), 23,12 (12 miejsc), 28,12 (3 miejsca)",
+"ru": "Приезд: мужчины - 21.12 (3 места), 23.12 (12 мест), 28.12 (3 места); женщины - 21.12 (3 места), 23.12 (12 мест), 28.12 (3 места)"
+},
 "Приїзд: чоловіки — 21.12 (30 місць); жінки — 21.12 (30 місць)": {
 "en": "Arrival: men — 21.12 (30 places); women — 21.12 (30 places)",
 "pl": "Przyjazd: mężczyźni — 21.12 (30 miejsc); kobiety — 21.12 (30 miejsc)",
 "ru": "Приезд: мужчины - 21.12 (30 мест); женщины - 21.12 (30 мест)"
+},
+"Приїзд: чоловіки — 21.12 (5 місць), 22.12 (1 місце)": {
+"en": "Arrival: men — 21.12 (5 places), 22.12 (1 place)",
+"pl": "Przyjazd: mężczyźni — 21.12 (5 miejsc), 22.12 (1 miejsce)",
+"ru": "Приезд: мужчины - 21.12 (5 мест), 22.12 (1 место)"
 },
 "Приїзд: чоловіки — 21.12 (6 місць)": {
 "en": "Arrival: men — 21.12 (6 places)",
@@ -11351,6 +11363,11 @@
 "pl": "Przyjazd: mężczyźni — 22.12 (5 miejsc)",
 "ru": "Приезд: мужчины - 22.12 (5 мест)"
 },
+"Приїзд: чоловіки — 22.12 (5 місць), 23.12 (4 місця)": {
+"en": "Arrival: men — 22.12 (5 places), 23.12 (4 places)",
+"pl": "Przyjazd: mężczyźni — 22.12 (5 miejsc), 23.12 (4 miejsca)",
+"ru": "Приезд: мужчины - 22.12 (5 мест), 23.12 (4 места)"
+},
 "Приїзд: чоловіки — 22.12 (5 місць), 28.12 (7 місць)": {
 "en": "Arrival: men — 22.12 (5 places), 28.12 (7 places)",
 "pl": "Przyjazd: mężczyźni — 22.12 (5 miejsc), 28.12 (7 miejsc)",
@@ -11361,10 +11378,30 @@
 "pl": "Przyjazd: mężczyźni — 22.12 (7 miejsc); kobiety — 22.12 (7 miejsc)",
 "ru": "Приезд: мужчины - 22.12 (7 мест); женщины - 22.12 (7 мест)"
 },
+"Приїзд: чоловіки — 22.12 (8 місць)": {
+"en": "Arrival: men — 22.12 (8 seats)",
+"pl": "Przyjazd: mężczyźni — 22.12 (8 miejsc)",
+"ru": "Приезд: мужчины - 22.12 (8 мест)"
+},
+"Приїзд: чоловіки — 23.12 (1 місце)": {
+"en": "Arrival: men — 23.12 (1st place)",
+"pl": "Przyjazd: mężczyźni — 23.12 (1. miejsce)",
+"ru": "Приезд: мужчины - 23.12 (1 место)"
+},
 "Приїзд: чоловіки — 23.12 (1 місце); жінки — 23.12 (1 місце)": {
 "en": "Arrival: men — 23.12 (1st place); women — 23.12 (1st place)",
 "pl": "Przyjazd: mężczyźni — 23.12 (1. miejsce); kobiety — 23,12 (1 miejsce)",
 "ru": "Приезд: мужчины - 23.12 (1 место); женщины - 23.12 (1 место)"
+},
+"Приїзд: чоловіки — 23.12 (10 місць)": {
+"en": "Arrival: men — 23.12 (10 places)",
+"pl": "Przyjazd: mężczyźni — 23.12 (10 miejsc)",
+"ru": "Приезд: мужчины - 23.12 (10 мест)"
+},
+"Приїзд: чоловіки — 23.12 (10 місць), 29.01 (78 місць); жінки — 23.12 (10 місць), 29.01 (78 місць)": {
+"en": "Arrival: men — 23.12 (10 places), 29.01 (78 places); women — 23.12 (10 places), 29.01 (78 places)",
+"pl": "Przyjazd: mężczyźni — 23.12 (10 miejsc), 29.01 (78 miejsc); kobiety — 23,12 (10 miejsc), 29,01 (78 miejsc)",
+"ru": "Приезд: мужчины - 23.12 (10 мест), 29.01 (78 мест); женщины - 23.12 (10 мест), 29.01 (78 мест)"
 },
 "Приїзд: чоловіки — 23.12 (11 місць), 29.01 (78 місць); жінки — 23.12 (11 місць), 29.01 (78 місць)": {
 "en": "Arrival: men — 23.12 (11 places), 29.01 (78 places); women — 23.12 (11 places), 29.01 (78 places)",
@@ -11396,6 +11433,11 @@
 "pl": "Przyjazd: mężczyźni — 23.12 (9 miejsc), 29.01 (79 miejsc); kobiety — 23,12 (9 miejsc), 29,01 (79 miejsc)",
 "ru": "Приезд: мужчины - 23.12 (9 мест), 29.01 (79 мест); женщины - 23.12 (9 мест), 29.01 (79 мест)"
 },
+"Приїзд: чоловіки — 23.12 (99 місць), 28.12 (90 місць); жінки — 23.12 (99 місць), 28.12 (90 місць)": {
+"en": "Arrival: men — 23.12 (99 places), 28.12 (90 places); women — 23.12 (99 places), 28.12 (90 places)",
+"pl": "Przyjazd: mężczyźni — 23,12 (99 miejsc), 28,12 (90 miejsc); kobiety — 23,12 (99 miejsc), 28,12 (90 miejsc)",
+"ru": "Приезд: мужчины - 23.12 (99 мест), 28.12 (90 мест); женщины - 23.12 (99 мест), 28.12 (90 мест)"
+},
 "Приїзд: чоловіки — 25.01 (13 місць); жінки — 25.01 (13 місць)": {
 "en": "Arrival: men — 25.01 (13 seats); women — 25.01 (13 places)",
 "pl": "Przyjazd: mężczyźni — 25.01 (13 miejsc); kobiety — 25.01 (13 miejsc)",
@@ -11416,6 +11458,11 @@
 "pl": "Przyjazd: mężczyźni — 28.12 (10 miejsc); kobiety — 28,12 (10 miejsc)",
 "ru": "Приезд: мужчины - 28.12 (10 мест); женщины - 28.12 (10 мест)"
 },
+"Приїзд: чоловіки — 28.12 (19 місць); жінки — 28.12 (19 місць)": {
+"en": "Arrival: men — 28.12 (19 places); women — 28.12 (19 places)",
+"pl": "Przyjazd: mężczyźni — 28.12 (19 miejsc); kobiety — 28,12 (19 miejsc)",
+"ru": "Приезд: мужчины - 28.12 (19 мест); женщины - 28.12 (19 мест)"
+},
 "Приїзд: чоловіки — 28.12 (20 місць); жінки — 28.12 (20 місць)": {
 "en": "Arrival: men — 28.12 (20 seats); women — 28.12 (20 seats)",
 "pl": "Przyjazd: mężczyźni — 28.12 (20 miejsc); kobiety — 28,12 (20 miejsc)",
@@ -11426,10 +11473,20 @@
 "pl": "Przyjazd: mężczyźni — 28.12 (5 miejsc)",
 "ru": "Приезд: мужчины - 28.12 (5 мест)"
 },
+"Приїзд: чоловіки — 28.12 (8 місць)": {
+"en": "Arrival: men — 28.12 (8 places)",
+"pl": "Przyjazd: mężczyźni — 28.12 (8 miejsc)",
+"ru": "Приезд: мужчины - 28.12 (8 мест)"
+},
 "Приїзд: чоловіки — 28.12 (9 місць); жінки — 28.12 (9 місць)": {
 "en": "Arrival: men — 28.12 (9 seats); women — 28.12 (9 places)",
 "pl": "Przyjazd: mężczyźni — 28.12 (9 miejsc); kobiety — 28,12 (9 miejsc)",
 "ru": "Приезд: мужчины - 28.12 (9 мест); женщины - 28.12 (9 мест)"
+},
+"Приїзд: чоловіки — 29.12 (24 місця); жінки — 29.12 (4 місця)": {
+"en": "Arrival: men — 29.12 (24 places); women — 29.12 (4 places)",
+"pl": "Przyjazd: mężczyźni — 29,12 (24 miejsca); kobiety — 29,12 (4 miejsca)",
+"ru": "Приезд: мужчины - 29.12 (24 места); женщины — 29.12 (4 места)"
 },
 "Приїзд: чоловіки — 29.12 (5 місць)": {
 "en": "Arrival: men — 29.12 (5 seats)",
@@ -11611,6 +11668,11 @@
 "pl": "Przyjazd: mężczyźni — 3,12 (9 miejsc), 4,12 (9 miejsc), 8,12 (42 miejsca), 11,12 (97 miejsc), 15,12 (33 miejsca), 18,12 (96 miejsc); kobiety — 3,12 (9 miejsc), 4,12 (9 miejsc), 8,12 (42 miejsca), 11,12 (97 miejsc), 15,12 (33 miejsca), 18,12 (96 miejsc)",
 "ru": "Приезд: мужчины - 3.12 (9 мест), 4.12 (9 мест), 8.12 (42 места), 11.12 (97 мест), 15.12 (33 места), 18.12 (96 мест); женщины - 3.12 (9 мест), 4.12 (9 мест), 8.12 (42 места), 11.12 (97 мест), 15.12 (33 места), 18.12 (96 мест)"
 },
+"Приїзд: чоловіки — 30.12 (5 місць)": {
+"en": "Arrival: men — 30.12 (5 places)",
+"pl": "Przyjazd: mężczyźni — 30.12 (5 miejsc)",
+"ru": "Приезд: мужчины - 30.12 (5 мест)"
+},
 "Приїзд: чоловіки — 31.12 (1 місце); жінки — 31.12 (1 місце)": {
 "en": "Arrival: men — 31.12 (1st place); women — 31.12 (1st place)",
 "pl": "Przyjazd: mężczyźni — 31.12 (1. miejsce); kobiety — 31,12 (1 miejsce)",
@@ -11620,6 +11682,11 @@
 "en": "Arrival: men — 31.12 (24 places); women — 31.12 (24 places)",
 "pl": "Przyjazd: mężczyźni — 31.12 (24 miejsca); kobiety — 31,12 (24 miejsca)",
 "ru": "Приезд: мужчины - 31.12 (24 места); женщины - 31.12 (24 места)"
+},
+"Приїзд: чоловіки — 4.01 (10 місць)": {
+"en": "Arrival: men — 4.01 (10 seats)",
+"pl": "Przyjazd: mężczyźni — 4,01 (10 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (10 мест)"
 },
 "Приїзд: чоловіки — 4.01 (10 місць), 11.01 (20 місць); жінки — 4.01 (10 місць), 11.01 (20 місць)": {
 "en": "Arrival: men — 4.01 (10 places), 11.01 (20 places); women — 4.01 (10 places), 11.01 (20 places)",
@@ -11636,6 +11703,11 @@
 "pl": "Przyjazd: mężczyźni — 4,01 (2 miejsca); kobiety — 4,01 (2 miejsca)",
 "ru": "Приезд: мужчины - 4.01 (2 места); женщины - 4.01 (2 места)"
 },
+"Приїзд: чоловіки — 4.01 (24 місця), 11.01 (30 місць), 18.01 (30 місць); жінки — 4.01 (4 місця), 11.01 (9 місць), 18.01 (9 місць)": {
+"en": "Arrival: men — 4.01 (24 places), 11.01 (30 places), 18.01 (30 places); women — 4.01 (4 places), 11.01 (9 places), 18.01 (9 places)",
+"pl": "Przyjazd: mężczyźni — 4,01 (24 miejsca), 11,01 (30 miejsc), 18,01 (30 miejsc); kobiety — 4,01 (4 miejsca), 11,01 (9 miejsc), 18,01 (9 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (24 места), 11.01 (30 мест), 18.01 (30 мест); женщины - 4.01 (4 места), 11.01 (9 мест), 18.01 (9 мест)"
+},
 "Приїзд: чоловіки — 4.01 (30 місць), 11.01 (30 місць), 18.01 (30 місць); жінки — 4.01 (9 місць), 11.01 (9 місць), 18.01 (10 місць)": {
 "en": "Arrival: men — 4.01 (30 places), 11.01 (30 places), 18.01 (30 places); women — 4.01 (9 places), 11.01 (9 places), 18.01 (10 places)",
 "pl": "Przyjazd: mężczyźni — 4,01 (30 miejsc), 11,01 (30 miejsc), 18,01 (30 miejsc); kobiety — 4,01 (9 miejsc), 11,01 (9 miejsc), 18,01 (10 miejsc)",
@@ -11645,6 +11717,16 @@
 "en": "Arrival: men — 4.01 (4 places)",
 "pl": "Przyjazd: mężczyźni — 4,01 (4 miejsca)",
 "ru": "Приезд: мужчины - 4.01 (4 места)"
+},
+"Приїзд: чоловіки — 4.01 (4 місця); жінки — 4.01 (4 місця)": {
+"en": "Arrival: men — 4.01 (4 places); women — 4.01 (4 places)",
+"pl": "Przyjazd: mężczyźni — 4,01 (4 miejsca); kobiety — 4,01 (4 miejsca)",
+"ru": "Приезд: мужчины - 4.01 (4 места); женщины - 4.01 (4 места)"
+},
+"Приїзд: чоловіки — 4.01 (5 місць), 5.01 (5 місць), 7.01 (18 місць), 11.01 (14 місць), 14.01 (13 місць), 18.01 (10 місць), 21.01 (12 місць); жінки — 28.12 (10 місць), 4.01 (5 місць), 5.01 (10 місць), 7.01 (22 місця), 11.01 (14 місць), 14.01 (13 місць), 18.01 (10 місць), 21.01 (12 місць)": {
+"en": "Arrival: men — 4.01 (5 seats), 5.01 (5 seats), 7.01 (18 seats), 11.01 (14 seats), 14.01 (13 seats), 18.01 (10 seats), 21.01 (12 seats); women — 28.12 (10 seats), 4.01 (5 seats), 5.01 (10 seats), 7.01 (22 seats), 11.01 (14 seats), 14.01 (13 seats), 18.01 (10 seats), 21.01 (12 seats)",
+"pl": "Przyjazd: mężczyźni — 4,01 (5 miejsc), 5,01 (5 miejsc), 7,01 (18 miejsc), 11,01 (14 miejsc), 14,01 (13 miejsc), 18,01 (10 miejsc), 21,01 (12 miejsc); kobiety — 28,12 (10 mandatów), 4,01 (5 mandatów), 5,01 (10 mandatów), 7,01 (22 mandaty), 11,01 (14 mandatów), 14,01 (13 mandatów), 18,01 (10 mandatów), 21,01 (12 mandatów)",
+"ru": "Приезд: мужчины - 4.01 (5 мест), 5.01 (5 мест), 7.01 (18 мест), 11.01 (14 мест), 14.01 (13 мест), 18.01 (10 мест), 21.01 (12 мест); женщины - 28.12 (10 мест), 4.01 (5 мест), 5.01 (10 мест), 7.01 (22 места), 11.01 (14 мест), 14.01 (13 мест), 18.01 (10 мест), 21.01 (12 мест)"
 },
 "Приїзд: чоловіки — 4.01 (5 місць), 5.01 (5 місць), 7.01 (18 місць), 11.01 (14 місць), 14.01 (13 місць), 18.01 (10 місць), 21.01 (12 місць); жінки — 29.12 (10 місць), 4.01 (5 місць), 5.01 (10 місць), 7.01 (22 місця), 11.01 (14 місць), 14.01 (13 місць), 18.01 (10 місць), 21.01 (12 місць)": {
 "en": "Arrival: men — 4.01 (5 seats), 5.01 (5 seats), 7.01 (18 seats), 11.01 (14 seats), 14.01 (13 seats), 18.01 (10 seats), 21.01 (12 seats); women — 29.12 (10 seats), 4.01 (5 seats), 5.01 (10 seats), 7.01 (22 seats), 11.01 (14 seats), 14.01 (13 seats), 18.01 (10 seats), 21.01 (12 seats)",
@@ -11851,10 +11933,20 @@
 "pl": "Przyjazd: mężczyźni — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (10 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест); женщины - 5.01 (10 мест), 8.01 (15 мест), 12.01 (15 мест)"
 },
+"Приїзд: чоловіки — 5.01 (10 місць); жінки — 5.01 (10 місць)": {
+"en": "Arrival: men — 5.01 (10 places); women — 5.01 (10 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (10 miejsc); kobiety — 5,01 (10 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (10 мест); женщины - 5.01 (10 мест)"
+},
 "Приїзд: чоловіки — 5.01 (15 місць)": {
 "en": "Arrival: men — 5.01 (15 places)",
 "pl": "Przyjazd: mężczyźni — 5.01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (15 мест)"
+},
+"Приїзд: чоловіки — 5.01 (16 місць), 8.01 (15 місць), 12.01 (15 місць); жінки — 5.01 (16 місць), 8.01 (15 місць), 12.01 (15 місць)": {
+"en": "Arrival: men — 5.01 (16 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (16 places), 8.01 (15 places), 12.01 (15 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (16 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (16 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (16 мест), 8.01 (15 мест), 12.01 (15 мест); женщины - 5.01 (16 мест), 8.01 (15 мест), 12.01 (15 мест)"
 },
 "Приїзд: чоловіки — 5.01 (18 місць), 8.01 (15 місць), 12.01 (15 місць); жінки — 5.01 (18 місць), 8.01 (15 місць), 12.01 (15 місць)": {
 "en": "Arrival: men — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places)",
@@ -11875,6 +11967,16 @@
 "en": "Arrival: men — 5.01 (3 places)",
 "pl": "Przyjazd: mężczyźni — 5.01 (3 miejsca)",
 "ru": "Приезд: мужчины - 5.01 (3 места)"
+},
+"Приїзд: чоловіки — 5.01 (4 місця)": {
+"en": "Arrival: men — 5.01 (4 places)",
+"pl": "Przyjazd: mężczyźni — 5.01 (4 miejsca)",
+"ru": "Приезд: мужчины - 5.01 (4 места)"
+},
+"Приїзд: чоловіки — 5.01 (4 місця); жінки — 5.01 (6 місць)": {
+"en": "Arrival: men — 5.01 (4 places); women — 5.01 (6 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (4 miejsca); kobiety — 5,01 (6 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (4 места); женщины - 5.01 (6 мест)"
 },
 "Приїзд: чоловіки — 5.01 (5 місць)": {
 "en": "Arrival: men — 5.01 (5 places)",
@@ -11900,6 +12002,11 @@
 "en": "Arrival: men — 7.01 (3 places)",
 "pl": "Przyjazd: mężczyźni — 7.01 (3 miejsca)",
 "ru": "Приезд: мужчины - 7.01 (3 места)"
+},
+"Приїзд: чоловіки — 7.01 (4 місця); жінки — 7.01 (5 місць)": {
+"en": "Arrival: men — 7.01 (4 places); women — 7.01 (5 places)",
+"pl": "Przyjazd: mężczyźni — 7,01 (4 miejsca); kobiety — 7,01 (5 miejsc)",
+"ru": "Приезд: мужчины - 7.01 (4 места); женщины - 7.01 (5 мест)"
 },
 "Приїзд: чоловіки — 7.01 (5 місць)": {
 "en": "Arrival: men — 7.01 (5 places)",
@@ -15391,6 +15498,11 @@
 "pl": "Dobra kondycja fizyczna i chęć pracy na stojąco. Kandydaci przed zatrudnieniem przechodzą test, który przeprowadzany jest bezpośrednio w firmie. Jego celem jest sprawdzenie uwagi, szybkości, dokładności i umiejętności wykonywania poleceń. Zwykle badanie obejmuje: Złożenie części według schematu lub próbki. Szybkie łączenie małych części. Czasami - symulacja pracy na linii produkcyjnej (np. włączanie/wyłączanie urządzeń, kontrola jakości). Przykładowe zadania: Zbierz jak najwięcej elementów według próbki w ciągu 5 minut. Posortuj podkładki, śruby lub kołki do odpowiednich pojemników zgodnie z instrukcją. Warunki pracy: - Czyste miejsce pracy. Praca toczy się w dynamicznym tempie i wymaga...",
 "ru": "Хорошая физическая форма и готовность работать стоя. Перед принятием на работу кандидаты проходят тест, который проводится непосредственно на предприятии. Его цель – проверить внимательность, скорость, точность и умение следовать инструкциям. Обычно тест включает в себя: Сборка деталей по схеме или образцу. Быстрое соединение мелких деталей. Иногда – имитация работы на производственной линии (например, включение/выключение оборудования, контроль качества). Примеры задач: За 5 минут собрать как можно больше элементов по образцу. Рассортировать шайбы, винты или штифты в соответствующие контейнеры согласно инструкции. Условия работы: - чистое рабочее место. Работа проходит в динамическом темпе и требует…"
 },
+"Хороша фізична форма та готовність працювати стоячи. Перед прийняттям на роботу кандидати проходять тест , який проводиться безпосередньо на підприємстві. Його мета — перевірити уважність, швидкість, точність та вміння виконувати інструкції. Зазвичай тест включає: Збірка деталей за схемою або зразком. Швидке з'єднання дрібних деталей. Іноді — імітація роботи на виробничій лінії (наприклад, увімкнення/вимкнення обладнання, контроль якості). Приклади завдань: За 5 хвилин зібрати якомога більше елементів за зразком. Розсортувати шайби, гвинти або штифти у відповідні контейнери згідно з інструкцією. Умови роботи: - Чисте робоче місце. Робота має динамічний характер і вимагає зосередженості,…": {
+"en": "Good physical condition and willingness to work standing. Before being hired, candidates pass a test, which is conducted directly at the company. Its purpose is to test attentiveness, speed, accuracy and ability to follow instructions. Usually the test includes: Assembling parts according to a diagram or sample. Quick connection of small parts. Sometimes — simulating work on a production line (eg turning equipment on/off, quality control). Examples of tasks: Collect as many elements as possible according to the sample in 5 minutes. Sort the washers, screws or pins into the appropriate containers according to the instructions. Working conditions: - Clean workplace. The work is dynamic and requires concentration,...",
+"pl": "Dobra kondycja fizyczna i chęć pracy na stojąco. Kandydaci przed zatrudnieniem przechodzą test, który przeprowadzany jest bezpośrednio w firmie. Jego celem jest sprawdzenie uwagi, szybkości, dokładności i umiejętności wykonywania poleceń. Zwykle test obejmuje: Montaż części według schematu lub próbki. Szybkie łączenie małych części. Czasami — symulowanie pracy na linii produkcyjnej (np. włączanie/wyłączanie urządzeń, kontrola jakości). Przykładowe zadania: Zbierz jak najwięcej elementów według próbki w ciągu 5 minut. Posortuj podkładki, śruby lub kołki do odpowiednich pojemników zgodnie z instrukcją. Warunki pracy: - Czyste miejsce pracy. Praca jest dynamiczna i wymaga koncentracji,...",
+"ru": "Хорошая физическая форма и готовность работать стоя. Перед принятием на работу кандидаты проходят тест, который проводится непосредственно на предприятии. Его цель – проверить внимательность, скорость, точность и умение следовать инструкциям. Обычно тест включает в себя: Сборка деталей по схеме или образцу. Быстрое соединение мелких деталей. Иногда – имитация работы на производственной линии (например, включение/выключение оборудования, контроль качества). Примеры задач: За 5 минут собрать как можно больше элементов по образцу. Рассортировать шайбы, винты или штифты в соответствующие контейнеры согласно инструкции. Условия работы: - чистое рабочее место. Работа носит динамический характер и требует сосредоточенности,…"
+},
 "Хороша фізична форма і зір (відсутність зайвої ваги), Обов'язково здати математичний тест у перший день (приклад тесту у рекрутера), Відсутність страху їзди на електронавантажувачі (обов'язкове навчання в перший день), Через те, що продукція може знаходитись на високій полиці, вітається зріст від 160 см, Можна без досвіду і знання польської мови, ТАКОЖ: підприємство проводить акцію \"ПРИВЕДИ ДРУГА\" для своїх співробітників, якщо людина, яку Ви порекомендували, відпрацює 1 місяць - 1000 zł, якщо вона відпрацює 3 місяці - 2000 zł, якщо вона залишиться працювати на пів року - 2000 zł": {
 "en": "Good physical shape and eyesight (no excess weight), It is mandatory to pass a math test on the first day (an example of a recruiter's test), No fear of driving an electric forklift (mandatory training on the first day), Due to the fact that the products can be on a high shelf, a height of 160 cm or more is welcome, It is possible without experience and knowledge of the Polish language, ALSO: the company conducts a \"BRING A FRIEND\" campaign for its employees, if the person you recommended will work for 1 month - 1000 zł, if he will work for 3 months - 2000 zł, if he will work for half a year - 2000 zł",
 "pl": "Dobra kondycja fizyczna i wzrok (brak nadwagi), Obowiązkowe zdanie egzaminu z matematyki pierwszego dnia (przykładowy test rekrutacyjny), Brak strachu przed prowadzeniem elektrycznego wózka widłowego (obowiązkowe szkolenie pierwszego dnia), Ze względu na to, że produkty mogą znajdować się na wysokiej półce, mile widziany jest wzrost od 160 cm, Jest to możliwe bez doświadczenia i znajomości języka polskiego, RÓWNIEŻ: firma prowadzi akcję dla swoich pracowników „BRING A RIEND”, jeśli osoba polecony przez Ciebie będzie pracował przez 1 miesiąc - 1000 zł, jeśli będzie pracował przez 3 miesiące - 2000 zł, jeśli będzie pracował przez pół roku - 2000 zł",
@@ -15641,6 +15753,11 @@
 "pl": "Mężczyźni w dobrej kondycji fizycznej Warunki pracy: - Temperatura w miejscu pracy w granicach 22-25°C. Temperatura na zewnątrz miejsca pracy jest naturalna dla pory roku. Praca siedząca, czasem stojąca lub ruchoma – praca fizyczna. Palenie dozwolone jest wyłącznie w specjalnie wyznaczonej strefie dla palących na terenie fabryki, poza halami produkcyjnymi. Zabrania się wnoszenia na teren zakładu produkcyjnego urządzeń rejestrujących (np. telefonów) przedmiotów niebezpiecznych, łatwopalnych, szklanych, żywności lub napojów w termosach, filiżankach, kubkach.",
 "ru": "Мужчины в хорошей физической форме Условия работы - Температура на рабочем месте в пределах 22-25°C. Температура за пределами рабочего места – естественна для сезона. Сидящая, иногда стоячая или подвижная работа – физическая работа. Курение разрешено только в специально отведенном помещении для курения на территории завода, за пределами производственных цехов. Запрещается приносить в производственный цех записывающие устройства (например, телефоны) опасные, легковоспламеняющиеся, стеклянные предметы еду или напитки в термосах, чашках, кружках."
 },
+"Чоловіки в хорошій фізичній формі без проблем зі спиною; Досвід роботи на виробництві вітається; Хороший зір; Навички роботи руками; Розуміння польскої мови Умови роботи: -температура на заводі близько 22-25 градусів на території є кімната для куріння": {
+"en": "Men in good physical shape without back problems; Experience in production is welcome; Good eyesight; Manual skills; Understanding of the Polish language. Working conditions: - temperature at the factory is about 22-25 degrees. There is a smoking room on the territory",
+"pl": "Mężczyźni w dobrej kondycji fizycznej, bez problemów z plecami; Mile widziane doświadczenie na produkcji; Dobry wzrok; Umiejętności manualne; Rozumienie języka polskiego. Warunki pracy: - temperatura w fabryce ok. 22-25 stopni. Na terenie znajduje się palarnia",
+"ru": "Мужчины в хорошей физической форме без проблем со спиной; Опыт работы на производстве приветствуется; Хорошее зрение; Навыки работы руками; Понимание польского языка Условия работы: -температура на заводе около 22-25 градусов на территории есть комната для курения"
+},
 "Чоловіки до 50 років, Комунікативна польська мова, Хороша фізична форма": {
 "en": "Men under 50, Communicative Polish, Good physical shape",
 "pl": "Mężczyźni do 50 lat, Komunikatywny język polski, Dobra kondycja fizyczna",
@@ -15870,6 +15987,11 @@
 "en": "basic knowledge of the Polish language; physical training; manual dexterity; willingness to work in shifts; ability to work in a team; compliance with the rules of personal hygiene; accuracy, desire to learn. In order to start work, the candidate must have a bank account and a PESEL number - if the candidate does not have any of the specified documents, he must issue them on the spot by himself, following the coordinator's instructions. Working conditions: - high temperature (the air conditioner will work from July); physical work related to physical exertion — the weight of one form is 4 kg; work mainly while standing or walking; absence of harmful conditions. The work is carried out in accordance with the rules...",
 "pl": "podstawowa znajomość języka polskiego; trening fizyczny; zręczność manualna; gotowość do pracy zmianowej; umiejętność pracy w zespole; przestrzeganie zasad higieny osobistej; dokładność, chęć uczenia się. Aby rozpocząć pracę kandydat musi posiadać rachunek bankowy oraz numer PESEL – jeżeli kandydat nie posiada żadnego z określonych dokumentów, musi je wydać samodzielnie na miejscu, postępując zgodnie z instrukcjami koordynatora. Warunki pracy: - wysoka temperatura (klimatyzacja będzie działać od lipca); praca fizyczna związana z wysiłkiem fizycznym – waga jednej formy wynosi 4 kg; pracować głównie w pozycji stojącej lub chodzącej; brak szkodliwych warunków. Praca wykonywana jest zgodnie z zasadami...",
 "ru": "базовое знание польского языка; физическая подготовка; ручная ловкость; готовность к работе посменно; умение работать в команде; соблюдение правил личной гигиены; аккуратность, желание обучаться. Чтобы приступить к работе, кандидат должен иметь банковский счет и номер PESEL - если у кандидата нет какого-либо из указанных документов, он должен самостоятельно оформить его на месте, следуя инструкциям координатора. - высокая температура (с июля будет работать кондиционер); физическая работа, связанная с физической нагрузкой – вес одной формы составляет 4 кг; работа преимущественно в положении стоя или ходьба; отсутствие вредных условий. Работа выполняется в соответствии с правилами…"
+},
+"базове знання польської мови; фізична підготовка; ручна спритність; готовність до роботи позмінно; вміння працювати в команді; дотримання правил особистої гігієни; ретельність, бажання навчатися. Щоб приступити до роботи, кандидат повинен мати банківський рахунок та номер PESEL - якщо кандидат не має якогось із зазначених документів, він повинен самостійно оформити його на місці, дотримуючись інструкцій координатора. Умови роботи: - температура на підприємстві в межах 22–25 °C робота у стоячому положенні; куріння дозволено лише у спеціально відведеному курильному приміщенні на території підприємства, поза виробничими цехами; відсутність шкідливих умов. Робота виконується відповідно до…": {
+"en": "basic knowledge of the Polish language; physical training; manual dexterity; willingness to work in shifts; ability to work in a team; compliance with the rules of personal hygiene; thoroughness, desire to learn. To start work, the candidate must have a bank account and a PESEL number - if the candidate does not have any of the specified documents, he must issue them on the spot, following the coordinator's instructions. Working conditions: - temperature at the enterprise within 22–25 °C, work in a standing position; smoking is allowed only in a specially designated smoking room on the territory of the enterprise, outside the production workshops; absence of harmful conditions. The work is carried out in accordance with…",
+"pl": "podstawowa znajomość języka polskiego; trening fizyczny; zręczność manualna; gotowość do pracy zmianowej; umiejętność pracy w zespole; przestrzeganie zasad higieny osobistej; sumienność, chęć uczenia się. Aby rozpocząć pracę kandydat musi posiadać rachunek bankowy oraz numer PESEL – jeżeli kandydat nie posiada żadnego z określonych dokumentów, musi je wydać na miejscu, postępując zgodnie z instrukcjami koordynatora. Warunki pracy: - temperatura w zakładzie 22–25°C, praca w pozycji stojącej; palenie dozwolone jest wyłącznie w specjalnie wyznaczonej palarni na terenie przedsiębiorstwa, poza halami produkcyjnymi; brak szkodliwych warunków. Prace wykonywane są zgodnie z…",
+"ru": "базовое знание польского языка; физическая подготовка; ручная ловкость; готовность к работе посменно; умение работать в команде; соблюдение правил личной гигиены; усердие, желание учиться. Чтобы приступить к работе, кандидат должен иметь банковский счет и номер PESEL - если у кандидата нет какого-либо из указанных документов, он должен самостоятельно оформить его на месте, следуя инструкциям координатора. Условия работы: - температура на предприятии в пределах 22-25 ° C работа в стоящем положении; курение разрешено только в специально отведенном курительном помещении на территории предприятия, вне производственных цехов; отсутствие вредных условий. Работа выполняется в соответствии с…"
 },
 "базові знання польської мови (розуміння вказівок, знання назв кольорів) хороша фізична форма готовність до роботи стоячи вміння працювати в команді бажання навчатися": {
 "en": "basic knowledge of the Polish language (understanding of directions, knowledge of color names) good physical shape readiness to work standing up ability to work in a team willingness to learn",
@@ -16386,6 +16508,11 @@
 "pl": "zmiany po 8, 10 lub 12 godzin; 180–220 godzin miesięcznie. Dodatkowe wydatki: kontrola sanitarna – 280 zł;",
 "ru": "смены по 8, 10 или 12 часов; 180-220 часов в месяц. Дополнительные содержания: санитарный осмотр - 280 PLN;"
 },
+"знання польскої мови на комуникативному рівні ; фізична підготовленість; мануальні здібності; готовність до змінної роботи; здатність працювати в команді; особиста гігієна; уважність, бажання вчитися. Щоб приступити до роботи, кандидат повинен мати активний банківський рахунок і номер PESEL - якщо кандидат не має Будь якого з перерахованих документів, він повинен оформити їх самостійно на місці, користуючись інструкціями координатора. Умови роботи: - температура в зоні розміщення коробок (так звана \"Śluza\") становить близько 0°C . Щоб потрапити до цієї зони, працівник проходить через склад, де температура становить близько -23°C . робота стоячи; куріння дозволено тільки в спеціально…": {
+"en": "knowledge of the Polish language at a communicative level; physical fitness; manual abilities; readiness for shift work; ability to work in a team; personal hygiene; attentiveness, desire to learn. To start work, the candidate must have an active bank account and a PESEL number - if the candidate does not have any of the listed documents, he must issue them on the spot using the coordinator's instructions. Working conditions: - the temperature in the area where the boxes are placed (the so-called \"Śluza\") is about 0°C. To get to this zone, the worker passes through the warehouse, where the temperature is about -23°C. standing work; smoking is allowed only in special…",
+"pl": "znajomość języka polskiego na poziomie komunikatywnym; sprawność fizyczna; zdolności manualne; gotowość do pracy zmianowej; umiejętność pracy w zespole; higiena osobista; uważność, chęć uczenia się. Aby rozpocząć pracę kandydat musi posiadać aktywne konto bankowe oraz numer PESEL – jeżeli kandydat nie posiada żadnego z wymienionych dokumentów, musi je wydać na miejscu zgodnie z instrukcją koordynatora. Warunki pracy: - temperatura w miejscu ustawienia skrzynek (tzw. „Śluza”) wynosi około 0°C. Aby dostać się do tej strefy, pracownik przechodzi przez magazyn, w którym panuje temperatura około -23°C. praca na stojąco; palenie dozwolone jest tylko w specjalnych…",
+"ru": "знание польского языка на коммуникативном уровне; физическая подготовленность; мануальные способности; готовность к сменной работе; способность работать в команде; личная гигиена; внимательность, желание учиться. Чтобы приступить к работе, кандидат должен иметь активный банковский счет и номер PESEL – если кандидат не имеет любого из перечисленных документов, он должен оформить их самостоятельно на месте, пользуясь инструкциями координатора. - температура в зоне размещения коробок (так называемая \"Śluza\") составляет около 0°C. Чтобы попасть в эту зону, работник проходит через состав, где температура составляет около -23°C. работа стоя; курение разрешено только…"
+},
 "знання польської мови в обсязі, що дозволяє розуміти інструкції; санепід; власне житло; доступність, фізична підготовленість; готовність до роботи в низьких температурах. Вимагається надання розмірів одягу (S/M/L/XL) та взуття. Умови роботи: - робота в холодильній камері; температура в діапазоні від -18°C до -20°C (видається захисний одяг: комбінезон лижного типу, куртка, чоботи, рукавички, шарф, шапка). ВАЖЛИВО: заборонені прикраси, пірсинг, накладні вії або сильний макіяж - через ризик обмороження та подразнення.": {
 "en": "knowledge of the Polish language to the extent that allows you to understand the instructions; sanepid; own housing; availability, physical fitness; readiness to work at low temperatures. Clothing (S/M/L/XL) and shoe sizes are required. Working conditions: - work in a refrigerating chamber; temperature in the range from -18°C to -20°C (protective clothing is issued: ski overalls, jacket, boots, gloves, scarf, hat). IMPORTANT: jewelry, piercings, false eyelashes or heavy make-up are prohibited due to the risk of frostbite and irritation.",
 "pl": "znajomość języka polskiego w stopniu umożliwiającym zrozumienie instrukcji; sanepid; własne mieszkanie; dyspozycyjność, sprawność fizyczna; gotowość do pracy w niskich temperaturach. Wymagany jest strój (S/M/L/XL) i rozmiary butów. Warunki pracy: - praca w komorze chłodniczej; temperatura w zakresie od -18°C do -20°C (wydawana jest odzież ochronna: kombinezon narciarski, kurtka, buty, rękawiczki, szalik, czapka). WAŻNE: zabrania się noszenia biżuterii, kolczyków, sztucznych rzęs i mocnego makijażu ze względu na ryzyko odmrożeń i podrażnień.",
@@ -16876,6 +17003,11 @@
 "pl": "około 25 minut pieszo lub komunikacją miejską. Opłata wynosi 150 zł.",
 "ru": "пешком примерно 25 минут или общественным транспортом. Стоимость проезда – 150 PLN."
 },
+"раз на день співробітникам видають коробки з продуктами, які вони можуть забрати безкоштовно – різні булочки, круасани, багети": {
+"en": "once a day, employees are given boxes with products that they can pick up for free - various buns, croissants, baguettes",
+"pl": "raz dziennie pracownicy otrzymują pudełka z produktami, które mogą odebrać bezpłatnie – różne bułki, rogaliki, bagietki",
+"ru": "ежедневно сотрудникам выдают коробки с продуктами, которые они могут забрать бесплатно – различные булочки, круассаны, багеты."
+},
 "резюме; хороший зір; фізична підготовленість; результати санітарно-епідеміологічного обстеження; Пріоритет надається кандидатам, які мають сертифікат UDT та/або водійські права категорії B, необхідні для виконання роботи та обслуговування навантажувача. Щоб приступити до роботи, кандидат повинен мати активний банківський рахунок і номер PESEL - якщо кандидат не має Будь якого з перерахованих документів, він повинен оформити їх самостійно на місці, користуючись інструкціями координатора. Умови роботи: - температура на підприємстві: 20–23 °C; робота виконується стоячи та сидячи; під час роботи необхідно піднімати тяжкості (в межах норм ТБ); відсутність шкідливих факторів. Робота виконується…": {
 "en": "resume; good eyesight; physical fitness; the results of a sanitary-epidemiological survey; Preference is given to candidates who hold a UDT certificate and/or category B driver's license required to operate and maintain a forklift. To start work, the candidate must have an active bank account and a PESEL number - if the candidate does not have any of the listed documents, he must issue them on the spot using the coordinator's instructions. Working conditions: - temperature at the enterprise: 20–23 °C; work is performed standing and sitting; during work it is necessary to lift weights (within TB norms); absence of harmful factors. Work in progress...",
 "pl": "wznawiać; dobry wzrok; sprawność fizyczna; wyniki badania sanitarno-epidemiologicznego; Preferowani są kandydaci posiadający certyfikat UDT i/lub prawo jazdy kategorii B wymagane do obsługi i konserwacji wózka widłowego. Aby rozpocząć pracę kandydat musi posiadać aktywne konto bankowe oraz numer PESEL – jeżeli kandydat nie posiada żadnego z wymienionych dokumentów, musi je wydać na miejscu zgodnie z instrukcją koordynatora. Warunki pracy: - temperatura w zakładzie: 20–23°C; praca wykonywana jest w pozycji stojącej i siedzącej; podczas pracy konieczne jest podnoszenie ciężarów (w granicach norm gruźliczych); brak czynników szkodliwych. Prace w toku...",
@@ -17265,6 +17397,11 @@
 "en": "physical training; responsibility; good manners; work experience in a warehouse; forklift license.",
 "pl": "trening fizyczny; odpowiedzialność; dobre maniery; doświadczenie w pracy na magazynie; uprawnienia na wózki widłowe.",
 "ru": "физическая подготовка; ответственность; хорошие манеры; опыт работы на складе; Лицензия на погрузчик."
+},
+"фізична підготовка; готовність до роботи позмінно; вміння працювати в команді; акуратність, бажання вчитися; базовий рівень володіння польською мовою Щоб приступити до роботи, кандидат повинен мати банківський рахунок та номер PESEL - якщо кандидат не має якогось із зазначених документів, він повинен самостійно оформити його на місці, дотримуючись інструкцій координатора. Умови роботи: -Температура на підприємстві становить 22–25 °C. Робота у стоячому положенні. Куріння дозволено лише у спеціально відведеному курильному приміщенні на території підприємства, поза виробничими цехами. Заборонено приносити у виробничий цех: записуючих пристроїв (наприклад, телефонів) небезпечних, легкозаймистих…": {
+"en": "physical training; willingness to work in shifts; ability to work in a team; accuracy, desire to learn; basic level of knowledge of the Polish language In order to start work, the candidate must have a bank account and a PESEL number - if the candidate does not have any of the specified documents, he must issue it himself on the spot, following the coordinator's instructions. Working conditions: -The temperature at the enterprise is 22–25 °C. Work in a standing position. Smoking is allowed only in a specially designated smoking room on the territory of the enterprise, outside the production workshops. It is forbidden to bring into the production workshop: recording devices (for example, telephones) dangerous, flammable...",
+"pl": "trening fizyczny; gotowość do pracy zmianowej; umiejętność pracy w zespole; dokładność, chęć uczenia się; podstawowy poziom znajomości języka polskiego Aby rozpocząć pracę kandydat musi posiadać rachunek bankowy oraz numer PESEL – jeżeli kandydat nie posiada żadnego z określonych dokumentów, musi je wystawić samodzielnie na miejscu, postępując zgodnie z instrukcjami koordynatora. Warunki pracy: -Temperatura w zakładzie wynosi 22–25°C. Pracuj w pozycji stojącej. Palenie dozwolone jest wyłącznie w specjalnie wyznaczonej palarni na terenie przedsiębiorstwa, poza halami produkcyjnymi. Zabrania się wnoszenia na teren zakładu produkcyjnego: urządzeń nagrywających (np. telefonów) substancji niebezpiecznych, łatwopalnych...",
+"ru": "физическая подготовка; готовность к работе посменно; умение работать в команде; аккуратность, желание учиться; базовый уровень владения польским языком Чтобы приступить к работе, кандидат должен иметь банковский счет и номер PESEL - если у кандидата нет какого-либо из указанных документов, он должен самостоятельно оформить его на месте, следуя инструкциям координатора. Условия работы: Температура на предприятии составляет 22–25 °C. Работа в стоящем положении. Курение разрешено только в специально отведенном курительном помещении на территории предприятия, вне производственных цехов. Запрещено приносить в производственный цех: записывающих устройств (например, телефонов) опасных, легковоспламеняющихся…"
 },
 "фізична підготовленість ; мануальні здібності; готовність до змінної роботи; здатність працювати в команді; уважність, бажання вчитися. базове знання польської мови. Щоб приступити до роботи, кандидат повинен мати активний банківський рахунок і номер PESEL - якщо кандидат не має Будь якого з перерахованих документів, він повинен оформити їх самостійно на місці, користуючись інструкціями координатора. Умови роботи: - підвищена температура, влітку спекотно +25 градусів; шум; робота в русі або стоячи; відсутність шкідливих факторів. Робота виконується відповідно до правил техніки безпеки. Одяг: працівники отримують робочий одяг, захисне взуття та засоби індивідуального захисту (захисні…": {
 "en": "physical fitness; manual abilities; readiness for shift work; ability to work in a team; attentiveness, desire to learn. basic knowledge of the Polish language. To start work, the candidate must have an active bank account and a PESEL number - if the candidate does not have any of the listed documents, he must issue them on the spot using the coordinator's instructions. Working conditions: - high temperature, hot +25 degrees in summer; noise; work in motion or standing; absence of harmful factors. Work is performed in accordance with safety regulations. Clothing: employees receive work clothes, protective shoes and personal protective equipment (protective…",
