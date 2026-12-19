@@ -105,6 +105,8 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 - [Карта побиту на роботу в Польщі для українців: документи, ціна, строки](https://vdalo-robota.com.ua/statti/karta-pobytu-na-robotu-dlia-ukraintsiv/): Карта побиту на роботу в Польщі для українців: кому потрібна, як подати через MOS, 440 zł збору, строки й чи можна працювати, поки чекаєте.
 - [Друга робота в Польщі: чи можна мати два договори і як платити ZUS та податок](https://vdalo-robota.com.ua/statti/dodatkova-robota-u-polshchi/): Друга робота в Польщі: чи можна мати два договори, коли внески ZUS з другого обов’язкові, як ділити PIT-2 і чому в декларації буває доплата.
 - [Податкове резидентство в Польщі й certyfikat rezydencji: що це дає українцям](https://vdalo-robota.com.ua/statti/certyfikat-rezydentsii-v-polshchi/): Податкове резидентство в Польщі для українців: 183 дні й центр інтересів, як отримати certyfikat rezydencji, чи треба декларувати доходи в Україні.
+- [Стаж у Польщі для пенсії: як його зараховують в Україні й Польщі](https://vdalo-robota.com.ua/statti/stazh-dlia-pensii-polshcha-ukraina/): Чи зарахують польський стаж для пенсії в Україні: що каже угода 2012 року, формуляр PL-UA 6, куди подавати заяву і хто платить пенсію.
+- [Медичне страхування в Литві для українців: PSD, сімейний лікар і що буде без роботи](https://vdalo-robota.com.ua/statti/medychne-strakhuvannia-v-lytvi/): Медичне страхування в Литві для українців: як працює PSD через роботу, що безкоштовно без страховки, як записатися до сімейного лікаря.
 
 ## Інші мови
 - [Русская версия](https://vdalo-robota.com.ua/ru/)
