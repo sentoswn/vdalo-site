@@ -1,4 +1,4 @@
-/* Спливаюче вікно «Передзвоніть мені»: номер + будній день + час (9:00–20:00 за Києвом).
+/* Спливаюче вікно «Передзвоніть мені»: номер + будній день + час (9:00–20:00 за Києвом, кожні 15 хв).
    Заявка йде в CRM (Supabase, leads.callback_at → задача «Передзвонити») і в Google-таблицю / Telegram-групу (Apps Script).
    Показується один раз: через 35 с на сайті або коли людина збирається піти (курсор до верху вікна); після закриття — не частіше ніж раз на 3 дні. */
 (function(){
@@ -27,7 +27,7 @@
     for (var i = 0; out.length < 5 && i < 10; i++) {
       var dt = new Date(base + i * DAY), wd = dt.getUTCDay(); if (wd === 0 || wd === 6) continue;
       var y = dt.getUTCFullYear(), m = dt.getUTCMonth() + 1, d = dt.getUTCDate(), hours = [];
-      for (var h = 9; h <= 20; h++) if (i > 0 || h > +k.hour + (+k.minute > 30 ? 1 : 0)) hours.push(h);
+      for (var t = 9 * 60; t <= 20 * 60; t += 15) if (i > 0 || t >= +k.hour * 60 + +k.minute + 30) hours.push(t);   // кожні 15 хв, сьогодні — не раніше ніж за 30 хв
       if (!hours.length) continue;
       var lbl = (i === 0 ? T.today : i === 1 ? T.tom : T.wd[wd]) + ", " + ("0" + d).slice(-2) + "." + ("0" + m).slice(-2);
       out.push({y: y, m: m, d: d, wd: wd, hours: hours, lbl: lbl});
@@ -47,6 +47,7 @@
     ".vcb-err{color:#b42318;font-size:13px;margin:-4px 0 8px;min-height:0}.vcb-ok{font-size:17px;font-weight:700;padding:8px 40px 4px 0}" +
     "@keyframes vcbF{from{opacity:0}to{opacity:1}}@media(max-width:480px){.vcb-bg{align-items:flex-end;padding:0}.vcb{border-radius:20px 20px 0 0;max-width:none}}";
 
+  function hm(t){ return ("0" + Math.floor(t / 60)).slice(-2) + ":" + ("0" + t % 60).slice(-2); }
   var shown = false;
   function E(x){ return String(x).replace(/[&<>"]/g, function(c){ return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function show(){
@@ -65,7 +66,7 @@
       '<div class="vcb-err" role="alert"></div><button class="vcb-go" type="submit">' + E(T.b) + '</button></form></div>';
     document.body.appendChild(bg);
     var f = bg.querySelector("form"), sel = f.hour, cur = 0;
-    function fillHours(){ var d = ds[cur], v = sel.value; sel.innerHTML = d.hours.map(function(h){ return '<option value="' + h + '">' + ("0" + h).slice(-2) + ':00</option>'; }).join("");
+    function fillHours(){ var d = ds[cur], v = sel.value; sel.innerHTML = d.hours.map(function(t){ return '<option value="' + t + '">' + hm(t) + '</option>'; }).join("");
       if (v && d.hours.indexOf(+v) >= 0) sel.value = v; }
     fillHours();
     bg.querySelector(".vcb-days").addEventListener("click", function(e){ var b = e.target.closest("button[data-i]"); if (!b) return; cur = +b.getAttribute("data-i");
@@ -83,9 +84,9 @@
       dg = dg.replace(/^00/, "");
       if (dg.length < 10 || dg.length > 15) { err.textContent = T.err; f.phone.focus(); return; }
       var phone = dg.indexOf("380") === 0 && dg.length === 12 ? "+380 " + dg.slice(3, 5) + " " + dg.slice(5, 8) + " " + dg.slice(8, 10) + " " + dg.slice(10) : "+" + dg;
-      var d = ds[cur], h = +sel.value, off = kyivOffset(d.y, d.m, d.d), pad = function(n){ return ("0" + n).slice(-2); };
-      var iso = d.y + "-" + pad(d.m) + "-" + pad(d.d) + "T" + pad(h) + ":00:00" + (off >= 0 ? "+" : "-") + pad(Math.abs(off)) + ":00";
-      var when = ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"][d.wd] + " " + pad(d.d) + "." + pad(d.m) + " о " + pad(h) + ":00 (Київ)";
+      var d = ds[cur], tm = +sel.value, h = Math.floor(tm / 60), mi = tm % 60, off = kyivOffset(d.y, d.m, d.d), pad = function(n){ return ("0" + n).slice(-2); };
+      var iso = d.y + "-" + pad(d.m) + "-" + pad(d.d) + "T" + pad(h) + ":" + pad(mi) + ":00" + (off >= 0 ? "+" : "-") + pad(Math.abs(off)) + ":00";
+      var when = ["Нд","Пн","Вт","Ср","Чт","Пт","Сб"][d.wd] + " " + pad(d.d) + "." + pad(d.m) + " о " + hm(tm) + " (Київ)";
       var name = f.name.value.trim(), note = "📞 Передзвонити: " + when + " — спливаюче вікно на сайті";
       var btn = f.querySelector(".vcb-go"); btn.disabled = true;
       var trk = window.VdaloTrack ? VdaloTrack.lead() : null, label = window.VdaloTrack ? VdaloTrack.label() : "";
@@ -99,7 +100,7 @@
         if (!r[0]) { btn.disabled = false; err.textContent = T.fail; return; }
         save({done: Date.now()});
         try { if (window.fbq) fbq("track", "Lead", {content_name: "callback"}); if (window.gtag) gtag("event", "generate_lead", {method: "callback_popup"}); } catch (x) {}
-        bg.querySelector(".vcb").innerHTML = '<button class="vcb-x" type="button" aria-label="' + E(T.close) + '">×</button><div class="vcb-ok">' + E(T.ok + d.lbl.toLowerCase() + T.at + pad(h) + ":00") + '</div><p>' + E(phone) + '</p>';
+        bg.querySelector(".vcb").innerHTML = '<button class="vcb-x" type="button" aria-label="' + E(T.close) + '">×</button><div class="vcb-ok">' + E(T.ok + d.lbl.toLowerCase() + T.at + hm(tm)) + '</div><p>' + E(phone) + '</p>';
         bg.querySelector(".vcb-x").addEventListener("click", function(){ bg.remove(); });
         setTimeout(function(){ if (bg.isConnected) bg.remove(); }, 6000);
       });
