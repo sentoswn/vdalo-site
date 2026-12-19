@@ -399,6 +399,11 @@
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Praca od poniedziałku do piątku po 8 godzin. W przypadku dużych zamówień możliwe są sobotnie dni robocze. Pracownicy zazwyczaj pracują tylko na dzienne zmiany, ale w tygodniu może wystąpić kilka zmian nocnych. Początek tygodnia pracy: środa o godzinie 6:00. Przerwy są płatne: na zmianach dziennych przypadają 2 przerwy w trakcie zmiany, łączny czas trwania 30 minut na zmianach nocnych...",
 "ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - работа с понедельника по пятницу по 8 часов В случае крупных заказов возможны субботние рабочие дни График: постоянный, составляется на неделю вперед бригадиром отдела, преимущественно на дневные смены. Обычно работники работают только в дневные смены, но в течение недели могут происходить несколько ночных смен. Начало рабочей недели: среда в 6:00 Перерывы оплачиваются: в дневных сменах предусмотрено 2 перерыва в течение смены, общая продолжительность — 30 минут на ночных…"
 },
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Робочі дні — з понеділка по п’ятницю + додатково 2 робочі суботи на місяць. У високий сезон можлива робота по 12 годин на день. Графік змін такий: 1-й тиждень — I зміна, 2-й тиждень — II зміна. Передбачені 30-хвилинні оплачувані перерви (при 8-годинній зміні) + додаткова 30-хвилинна перерва при 12-годинній зміні.": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Working days — from Monday to Friday + additionally 2 working Saturdays per month. In the high season, it is possible to work 12 hours a day. The shift schedule is as follows: 1st week — 1st shift, 2nd week — 2nd shift. 30-minute paid breaks are provided (for an 8-hour shift) + an additional 30-minute break for a 12-hour shift.",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Dni robocze – od poniedziałku do piątku + dodatkowo 2 soboty robocze w miesiącu. W sezonie możliwa jest praca po 12 godzin dziennie. Grafik zmianowy przedstawia się następująco: 1 tydzień – 1 zmiana, 2 tydzień – 2 zmiana. Przewidziane są płatne przerwy 30-minutowe (w przypadku zmiany 8-godzinnej) + dodatkowa przerwa 30-minutowa w przypadku zmiany 12-godzinnej.",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - Рабочие дни - с понедельника по пятницу + дополнительно 2 рабочих субботы в месяц. В высокий сезон возможна работа по 12 часов в день. График изменений таков: 1-я неделя - I смена, 2-я неделя - II смена. Предусмотрены 30-минутные оплачиваемые перерывы (при 8-часовой смене) + дополнительный 30-минутный перерыв при 12-часовой смене."
+},
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - робота 5 днів на тиждень (Пн-Пт), інколи можливі робочі суботи 8 годин, інколи робота може бути 10-12 годин – залежить від потреби робота в 3 зміни (06:00-14:00 / 14:00-22:00 / 22:00-6:00) 160-190 годин на місяць перерва на обід 15 хв; в разі фізіологічної потреби потрібно повідомити майстра і тільки тоді можна залишити робоче місце": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work 5 days a week (Mon-Fri), sometimes working Saturdays of 8 hours are possible, sometimes work can be 10-12 hours - depending on the need, work in 3 shifts (06:00-14:00 / 14:00-22:00 / 22:00-6:00) 160-190 hours per month, a 15-minute lunch break; in case of physiological need, the master must be notified and only then can one leave the workplace",
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - praca 5 dni w tygodniu (pn-pt), czasami możliwa jest praca w soboty po 8 godzin, czasami praca może wynosić 10-12 godzin - w zależności od potrzeb praca na 3 zmiany (06:00-14:00 / 14:00-22:00 / 22:00-6:00) 160-190 godzin miesięcznie, 15-minutowa przerwa na lunch; w przypadku konieczności fizjologicznej należy powiadomić kapitana i dopiero wtedy można opuścić stanowisko pracy",
@@ -408,6 +413,11 @@
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work 5 days a week; work for 8 hours a day; work in day and night shifts; overtime and weekend work is possible (depending on needs and volume of orders); one break - 15 minutes.",
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - praca 5 dni w tygodniu; pracować 8 godzin dziennie; praca na zmiany dzienne i nocne; możliwa jest praca w godzinach nadliczbowych oraz w weekendy (w zależności od potrzeb i wielkości zamówień); jedna przerwa - 15 minut.",
 "ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - работа 5 дней в неделю; работа по 8 часов в день; работа в дневные и ночные смены; возможна работа сверхурочно и по выходным (в зависимости от потребностей и объема заказов); один перерыв – 15 минут."
+},
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - робота в 4 бригадах; робота 5-6 днів на тиждень (з понеділка по неділю); робота по 8 годин на день; робота в денні та нічні зміни; 60 хвилин загалом на перерву.": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work in 4 teams; work 5-6 days a week (from Monday to Sunday); work for 8 hours a day; work in day and night shifts; 60 minutes in total for the break.",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - praca w 4 zespołach; praca 5-6 dni w tygodniu (od poniedziałku do niedzieli); pracować 8 godzin dziennie; praca na zmiany dzienne i nocne; Łącznie 60 minut przerwy.",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - работа в 4 бригадах; работа 5-6 дней в неделю (с понедельника по воскресенье); работа по 8 часов в день; работа в дневные и ночные смены; 60 минут в общей сложности на перерыв."
 },
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - робота в 4 бригадах; робота 5-6 днів на тиждень (з понеділка по неділю); робота по 8 годин на день; робота в денні та нічні зміни; одна перерва 20 хвилин.": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work in 4 teams; work 5-6 days a week (from Monday to Sunday); work for 8 hours a day; work in day and night shifts; one break of 20 minutes.",
@@ -423,6 +433,11 @@
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work is possible in 4 shifts of 8 hours each: 4 days of work I shift, 1 day off, 4 days of work II shift, 1 day off, 4 days of work III shift, 2 days off; or in 3 shifts (from Monday to Friday) - there is no possibility to choose a schedule; work in day and night shifts; two breaks, 30 minutes and 15 minutes.",
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - możliwa jest praca na 4 zmiany po 8 godzin każda: 4 dni pracy na I zmianie, 1 dzień wolny, 4 dni pracy na II zmianie, 1 dzień wolny, 4 dni pracy na III zmianie, 2 dni wolne; lub na 3 zmiany (od poniedziałku do piątku) – nie ma możliwości wyboru grafiku; praca na zmiany dzienne i nocne; dwie przerwy po 30 minut i 15 minut.",
 "ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - работа возможна или в 4 бригады по 8 часов: 4 дня работы I смену, 1 выходной, 4 дня работы II смена, 1 выходной, 4 дня работы III смена, 2 выходных; или в 3 смены (с понедельника по пятницу) – нет возможности выбирать график; работа в дневные и ночные смены; два перерыва, 30 минут и 15 минут."
+},
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - робота у 4-х змінах; робота 5–6 днів на тиждень (з понеділка по неділю); робота по 8 годин на день; робота як у денну, так і в нічну зміну; одна перерва тривалістю 20 хвилин.": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - work in 4 shifts; work 5-6 days a week (from Monday to Sunday); work for 8 hours a day; work in both day and night shifts; one break lasting 20 minutes.",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - praca na 4 zmiany; praca 5-6 dni w tygodniu (od poniedziałku do niedzieli); pracować 8 godzin dziennie; praca na zmianę dzienną i nocną; jedna przerwa trwająca 20 minut.",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. - работа в 4-х сменах; работа 5–6 дней в неделю (с понедельника по воскресенье); работа по 8 часов в день; работа как в дневную, так и в ночную смену; один перерыв продолжительностью 20 минут."
 },
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. -Праця по 8 годин в 3 зміни 6 днів на тиждень Перерва: 15 хвилин (оплачується) кожні 4 години": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. - Work for 8 hours in 3 shifts, 6 days a week Break: 15 minutes (paid) every 4 hours",
@@ -453,6 +468,11 @@
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3 shifts: 6:00-14:00, 14:00-22:00, 22:00-06:00. The duration of the shift is 8–12 hours. 6 days a week. The supplement is added to the base rate for each hour worked from 10:00 p.m. to 6:00 a.m.",
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3 zmiany: 6:00-14:00, 14:00-22:00, 22:00-06:00. Czas trwania zmiany wynosi 8–12 godzin. 6 dni w tygodniu. Dodatek doliczany jest do stawki podstawowej za każdą godzinę przepracowaną od godziny 22:00. do 6:00 rano",
 "ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. 3 смены: 6:00–14:00, 14:00–22:00, 22:00–06:00. Продолжительность смены - 8-12 часов. 6 дней в неделю. Добавку добавляем к базовой ставке за каждый отработанный час с 22:00 до 6:00."
+},
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3-змінна система. Стандартні зміни по 7,5 годин роботи плюс 0,5 години обідньої перерви о 6:00, 14:00 та 22:00. Ці зміни чергуються щотижня: нічна, денна та ранкова; субота та неділя — вихідні. Розклад на 4 зміни (приклад): у перший тиждень — 2 ранкові зміни (понеділок, вівторок) з 6:00, по 7,5 годин роботи плюс 0,5 години перерви на обід; 2 стандартні післяобідні зміни (середа, четвер) з 14:00; а також 3 довгі зміни (п’ятниця, субота, неділя) з…": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3-variable system. Standard shifts are 7.5 hours plus 0.5 hour lunch break at 6:00am, 2:00pm and 10:00pm. These shifts alternate every week: night, day and morning; Saturday and Sunday are weekends. Schedule for 4 shifts (example): in the first week — 2 morning shifts (Monday, Tuesday) from 6:00 a.m., 7.5 hours of work plus 0.5 hour lunch break; 2 standard afternoon shifts (Wednesday, Thursday) from 14:00; as well as 3 long shifts (Friday, Saturday, Sunday) with…",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. System 3 zmiennych. Standardowe zmiany trwają 7,5 godziny plus 0,5 godziny przerwy na lunch o 6:00, 14:00 i 22:00. Zmiany te zmieniają się co tydzień: w nocy, w dzień i rano; Sobota i niedziela to weekendy. Grafik na 4 zmiany (przykład): w pierwszym tygodniu — 2 zmiany poranne (poniedziałek, wtorek) od godziny 6:00, 7,5 godziny pracy plus 0,5 godziny przerwy na lunch; 2 standardowe zmiany popołudniowe (środa, czwartek) od godz. 14:00; oraz 3 długie zmiany (piątek, sobota, niedziela) z…",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. 3-сменная система. Стандартные изменения по 7,5 часов работы плюс 0,5 часа обеденного перерыва в 6:00, 14:00 и 22:00. Эти изменения чередуются еженедельно: ночная, дневная и утренняя; суббота и воскресенье – выходные. Расписание на 4 смены (пример): в первую неделю - 2 утренних смены (понедельник, вторник) с 6:00, по 7,5 часов работы плюс 0,5 часа перерыва на обед; 2 стандартных послеобеденных смены (среда, четверг) с 14:00; а также 3 длинных смены (пятница, суббота, воскресенье) с…"
 },
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3-змінна система. Стандартні зміни по 7,5 годин роботи плюс 0,5 години обідньої перерви о 6:00, 14:00 та 22:00. Ці зміни чергуються щотижня: нічна, денна та ранкова; субота та неділя — вихідні. Розклад на 4 зміни (приклад): у першому тижні — 2 ранкові зміни (понеділок, вівторок) з 6:00, по 7,5 годин роботи плюс 0,5 години перерви на обід; 2 стандартні післяобідні зміни (середа, четвер) з 14:00; а також 3 довгі зміни (п’ятниця, субота, неділя) з…": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. 3-variable system. Standard shifts are 7.5 hours plus 0.5 hour lunch break at 6:00am, 2:00pm and 10:00pm. These shifts alternate every week: night, day and morning; Saturday and Sunday are weekends. Schedule for 4 shifts (example): in the first week — 2 morning shifts (Monday, Tuesday) from 6:00 a.m., 7.5 hours of work plus 0.5 hour lunch break; 2 standard afternoon shifts (Wednesday, Thursday) from 14:00; as well as 3 long shifts (Friday, Saturday, Sunday) with…",
@@ -638,6 +658,11 @@
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. There is also an opportunity to work additional hours, if the company has such a need, where you can earn up to 150 euros.",
 "pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. Istnieje również możliwość pracy w dodatkowych godzinach, jeśli firma ma taką potrzebę, gdzie można zarobić nawet do 150 euro.",
 "ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. Также есть возможность работать дополнительные часы, если на предприятии есть потребность, где можно дополнительно заработать до 150 евро."
+},
+"06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. пн.-пт. + є можливість роботи у вихідні та понаднормово Перерва: 20 хвилин": {
+"en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. Mon.-Fri. + it is possible to work on weekends and overtime. Break: 20 minutes",
+"pl": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. pon.-pt. + istnieje możliwość pracy w weekendy oraz w nadgodzinach. Przerwa: 20 minut",
+"ru": "06:00 – 14:00, 14:00 – 22:00, 22:00 – 06:00. пн.-пт. + есть возможность работы в выходные и сверхурочно Перерыв: 20 минут"
 },
 "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. робота 5 днів на тиждень (Пн-Пт), інколи можливі робочі суботи 8 годин, інколи робота може бути 10-12 годин – залежить від потреби робота в 3 зміни (06:00-14:00 / 14:00-22:00 / 22:00-6:00) 160-190 годин на місяць перерва на обід 15 хв; в разі фізіологічної потреби потрібно повідомити майстра і…": {
 "en": "06:00 - 14:00, 14:00 - 22:00, 22:00 - 06:00. work 5 days a week (Mon-Fri), sometimes working Saturdays 8 hours are possible, sometimes work can be 10-12 hours - depends on the need work in 3 shifts (06:00-14:00 / 14:00-22:00 / 22:00-6:00) 160-190 hours per month, lunch break 15 minutes; in case of physiological need, you need to inform the master and...",
@@ -1538,6 +1563,11 @@
 "en": "PLN 30.50 gross/hour (students under 26 years of age — gross = net rate)",
 "pl": "30,50 zł brutto/godz. (studenci do 26 roku życia — stawka brutto = netto)",
 "ru": "30,50 PLN брутто/час (студенты до 26 лет – ставка брутто = нетто)"
+},
+"3–4-місні кімнати (стандартні ліжка та двоярусні ліжка). Ковдри, подушки та постільна білизна надаються. Туалети, душові кабіни та кухні є спільними. На кухні є холодильник, необхідне обладнання та посуд. Пральні машини доступні безкоштовно. Найближчі магазини розташовані на відстані 1,5 км (продуктовий магазин).": {
+"en": "3-4 bed rooms (standard beds and bunk beds). Blankets, pillows and bed linen are provided. Toilets, showers and kitchens are shared. The kitchen has a refrigerator, necessary equipment and utensils. Washing machines are available free of charge. The nearest shops are located at a distance of 1.5 km (grocery store).",
+"pl": "Pokoje 3-4 osobowe (łóżka standardowe i łóżka piętrowe). Obiekt zapewnia koce, poduszki i pościel. Toalety, prysznice i kuchnie są wspólne. W kuchni znajduje się lodówka, niezbędny sprzęt i przybory kuchenne. Pralki są dostępne bezpłatnie. Najbliższe sklepy znajdują się w odległości 1,5 km (sklep spożywczy).",
+"ru": "3-4-местные комнаты (стандартные кровати и двухъярусные кровати). Одеяла, подушки и постельное белье предоставляются. Туалеты, душевые кабины и кухни общие. На кухне есть холодильник, необходимое оборудование и посуда. Стиральные машины доступны бесплатно. Ближайшие магазины расположены в 1,5 км (продуктовый магазин)."
 },
 "4-бригадна система, зміни по 8 годин, 2 дні — I зміна 6:00 - 14:00, 2 дні — II зміна 14:00 - 22:00, 2 дні — III зміна 22:00 - 6:00, 2 дні — вихідні, Перерви що дві години, Кількість робочих годин в місяць: близько 180": {
 "en": "4-shift system, shifts of 8 hours, 2 days - I shift 6:00 - 14:00, 2 days - II shift 14:00 - 22:00, 2 days - III shift 22:00 - 6:00, 2 days - weekends, Breaks every two hours, Number of working hours per month: about 180",
@@ -2958,6 +2988,11 @@
 "en": "There is no free transport: tram #2 (about 15 minutes on foot to the enterprise) or bus #68 (about 20 minutes on foot).",
 "pl": "Nie ma darmowej komunikacji: tramwaj nr 2 (ok. 15 min pieszo do przedsiębiorstwa) lub autobus nr 68 (ok. 20 min pieszo).",
 "ru": "Бесплатного транспорта нет: трамвай №2 (около 15 мин пешком к предприятию) или автобус №68 (около 20 мин пешком)."
+},
+"Безкоштовні": {
+"en": "Free",
+"pl": "Bezpłatny",
+"ru": "Бесплатные"
 },
 "Безкоштовні обіди для працівників. Картки на безкоштовну каву в автоматах.": {
 "en": "Free lunches for employees. Cards for free coffee in machines.",
@@ -4429,6 +4464,11 @@
 "pl": "Dla pracowników zapewnione są mieszkania: domy lub mieszkania Pokoje 2-4 osobowe (łóżka standardowe) Koce, poduszki, pościel - dostępne Kuchnie z podstawowym wyposażeniem i naczyniami Bezpłatne pralki Bezpłatne Wi-Fi",
 "ru": "Для работников предоставляется жилье: дома или квартиры Комнаты на 2–4 человека (стандартные кровати) Одеяла, подушки, постельное белье — есть Кухни с основным оборудованием и посудой Бесплатные стиральные машины Бесплатный WI-FI"
 },
+"Для працівників орендуються квартири та гуртожитки. Кімнати розраховані на 2–5 осіб (є як стандартні ліжка, так і двоярусні). Ковдри, подушки, постільна білизна — є в кожній квартирі. На кухні є холодильники, мікрохвильові печі та необхідне обладнання. Пральні машини є, прання — безкоштовне. У кожному об’єкті є безкоштовний доступ до Wi-Fi. Найближчі магазини здебільшого розташовані на відстані до 750 м (Biedronka), дві адреси знаходяться на відстані 2 км від магазину. Проживання безкоштовне.": {
+"en": "Apartments and dormitories are rented for employees. The rooms are designed for 2-5 people (there are both standard beds and bunk beds). Blankets, pillows, bed linen are available in every apartment. The kitchen has refrigerators, microwave ovens and necessary equipment. There are washing machines, laundry is free. Each facility has free Wi-Fi access. The nearest shops are mostly located at a distance of up to 750 m (Biedronka), two addresses are located at a distance of 2 km from the shop. Accommodation is free.",
+"pl": "Mieszkania i akademiki wynajmowane są dla pracowników. Pokoje przeznaczone są dla 2-5 osób (w ofercie znajdują się zarówno łóżka standardowe, jak i łóżka piętrowe). W każdym apartamencie dostępne są koce, poduszki, pościel. W kuchni znajdują się lodówki, kuchenki mikrofalowe i niezbędny sprzęt. Są pralki, pranie jest bezpłatne. W każdym obiekcie dostępny jest bezpłatny dostęp do Wi-Fi. Najbliższe sklepy znajdują się przeważnie w odległości do 750 m (Biedronka), dwa adresy znajdują się w odległości 2 km od sklepu. Zakwaterowanie jest bezpłatne.",
+"ru": "Для работников арендуются квартиры и общежития. Комнаты рассчитаны на 2–5 человек (имеются как стандартные кровати, так и двухъярусные). Одеяла, подушки, постельное белье есть в каждой квартире. На кухне есть холодильники, микроволновые печи и необходимое оборудование. Стиральные машины есть, стирка — бесплатная. В каждом объекте есть бесплатный доступ к Wi-Fi. Ближайшие магазины в основном расположены на расстоянии до 750 м (Biedronka), два адреса находятся в 2 км от магазина. Проживание бесплатно."
+},
 "Для працівників орендуються квартири та гуртожитки. Кімнати розраховані на 2–5 осіб (є як стандартні ліжка, так і двоярусні). Ковдри, подушки, постільна білизна — є в кожній квартирі. На кухні є холодильники, мікрохвильові печі та необхідне обладнання. Пральні машини є, прання — безкоштовне. У кожному об’єкті є безкоштовний доступ до Wi-Fi. Найближчі магазини, як правило, розташовані на відстані до 750 м. Проживання безкоштовне.": {
 "en": "Apartments and dormitories are rented for employees. The rooms are designed for 2-5 people (there are both standard beds and bunk beds). Blankets, pillows, bed linen are available in every apartment. The kitchen has refrigerators, microwave ovens and necessary equipment. There are washing machines, laundry is free. Each facility has free Wi-Fi access. The nearest shops are usually located at a distance of up to 750 m. Accommodation is free.",
 "pl": "Mieszkania i akademiki wynajmowane są dla pracowników. Pokoje przeznaczone są dla 2-5 osób (w ofercie znajdują się zarówno łóżka standardowe, jak i łóżka piętrowe). W każdym apartamencie dostępne są koce, poduszki, pościel. W kuchni znajdują się lodówki, kuchenki mikrofalowe i niezbędny sprzęt. Są pralki, pranie jest bezpłatne. W każdym obiekcie dostępny jest bezpłatny dostęp do Wi-Fi. Najbliższe sklepy znajdują się zazwyczaj w odległości do 750 m. Zakwaterowanie jest bezpłatne.",
@@ -4719,6 +4759,11 @@
 "pl": "Dodatek do stawki: 1,10 zł. brutto za każdą przepracowaną godzinę. Dopłata za uczestnictwo: 1,50 zł. brutto za każdą przepracowaną godzinę, z zastrzeżeniem absencji chorobowej (L4) i nieobecności nieusprawiedliwionych (NN). W przypadku dobrowolnej rezygnacji lub zwolnienia dyscyplinarnego pracownik traci prawo do obu dodatków. Możliwość otrzymania premii od 300/500 zł nawet do 1000 zł.",
 "ru": "Доплата к ставке: 1,10 зл. брутто за каждый отработанный час. Доплата за посещаемость: 1,50 зл. брутто за каждый отработанный час при отсутствии больничного (L4) и неоправданных прогулов (NN). В случае самовольного ухода или дисциплинарного увольнения работник теряет право на обе доплаты. Возможность получить премию от 300/500 зл даже до 1000 зл."
 },
+"Доплата за власне проживання: 300 злотих на місяць.": {
+"en": "Surcharge for own accommodation: PLN 300 per month.",
+"pl": "Dopłata za własne zakwaterowanie: 300 zł miesięcznie.",
+"ru": "Доплата за проживание: 300 злотых в месяц."
+},
 "Доплата за самостійний доїзд (до зарплати): до 10 км — 0,90 євро за відпрацьований день, від 10 до 20 км — 2 євро на день.": {
 "en": "Surcharge for independent travel (before salary): up to 10 km — 0.90 euros per day worked, from 10 to 20 km — 2 euros per day.",
 "pl": "Dopłata za dojazdy samodzielne (przed wynagrodzeniem): do 10 km — 0,90 euro za przepracowany dzień, od 10 do 20 km — 2 euro za dzień.",
@@ -4943,6 +4988,11 @@
 "en": "Commuting to work is organized by the employer - PLN 200 per month. Employees get to the bus stop on foot or by public transport.",
 "pl": "Dojazd do pracy organizuje pracodawca - 200 zł miesięcznie. Pracownicy docierają na przystanek autobusowy pieszo lub komunikacją miejską.",
 "ru": "Доезд на работу организует работодатель — 200 злотых в месяц. До автобусной остановки работники добираются пешком или на общественном транспорте."
+},
+"Доїзд до роботи є безкоштовним і забезпечується роботодавцем. Щодо осіб, які проживають у власних квартирах, питання щодо можливості користування цим транспортом узгоджуватиметься індивідуально в кожному конкретному випадку.": {
+"en": "Commuting to work is free and provided by the employer. As for people who live in their own apartments, the question of the possibility of using this transport will be agreed individually in each specific case.",
+"pl": "Dojazd do pracy jest bezpłatny i zapewniany przez pracodawcę. W przypadku osób mieszkających we własnym mieszkaniu kwestia możliwości skorzystania z tego transportu będzie ustalana indywidualnie w każdym konkretnym przypadku.",
+"ru": "Доезд на работу бесплатный и обеспечивается работодателем. Что касается лиц, проживающих в собственных квартирах, то вопрос о возможности пользования этим транспортом будет согласовываться индивидуально в каждом конкретном случае."
 },
 "Доїзд на роботу безкоштовним робочим автобусом. Працівники до автобусної зупинки робочого автобуса йдуть пішки або доїзжають на громадському транспорті за власний кошт.": {
 "en": "Travel to work by free bus. Employees walk to the bus stop of the work bus or use public transport at their own expense.",
@@ -5973,6 +6023,11 @@
 "en": "The company refunds 100 zł for a monthly travel ticket.",
 "pl": "Firma zwraca 100 zł za bilet miesięczny.",
 "ru": "Компания возвращает 100 zł за месячный проездной билет."
+},
+"Компанія повертає 100 злотих за місячний проїзний квиток": {
+"en": "The company refunds PLN 100 for a monthly travel ticket",
+"pl": "Za miesięczny bilet podróżny firma zwraca kwotę 100 zł",
+"ru": "Компания возвращает 100 злотых за месячный проездной билет"
 },
 "Компанія спеціалізується на виробництві автомобільних інтер’єрів (виробництво внутрішньої обшивки стелі та сонцезахисних козирків для автомобілів Volkswagen і Porsche).": {
 "en": "The company specializes in the production of car interiors (production of interior lining of the ceiling and sun visors for Volkswagen and Porsche cars).",
@@ -7094,6 +7149,11 @@
 "pl": "W magazynie znajduje się stołówka, w której znajduje się wszystko, czego potrzebujesz: kuchenki mikrofalowe, lodówki, czajniki, naczynia, szafki do przechowywania żywności, automaty z...",
 "ru": "На складе есть столовая со всем необходимым: микроволновые печи, холодильники, чайники, посуда, шкафчики для хранения еды, автоматы…"
 },
+"На території виробництва розташована їдальня, де працівники можуть купувати обіди за символічну ціну — приблизно 23 чеські крони (повна вартість становить близько 50 чеських крон, решту доплачує роботодавець). За інші страви, доступні в їдальні, працівник оплачує повну вартість відповідно до…": {
+"en": "There is a canteen on the production site where employees can buy lunch for a symbolic price of about 23 Czech crowns (the full cost is about 50 Czech crowns, the rest is paid by the employer). For other meals available in the canteen, the employee shall pay full price in accordance with…",
+"pl": "Na terenie zakładu produkcyjnego znajduje się stołówka, w której pracownicy mogą kupić obiady za symboliczną cenę około 23 koron czeskich (cały koszt to około 50 koron czeskich, resztę pokrywa pracodawca). Za pozostałe posiłki dostępne w stołówce pracownik płaci pełną cenę zgodnie z…",
+"ru": "На территории производства расположена столовая, где работники могут покупать обеды за символическую цену — примерно 23 чешские кроны (полная стоимость составляет около 50 чешских крон, остальное доплачивает работодатель). За другие блюда, доступные в столовой, работник оплачивает полную стоимость…"
+},
 "На території виробництва розташована їдальня, де працівники можуть купувати обіди за символічну ціну — приблизно 23 чеські крони (повна вартість становить близько 50 чеських крон, решту доплачує роботодавець). Кожен працівник отримує спеціальну картку з лімітом 1200 чеських крон на місяць, якою він…": {
 "en": "There is a canteen on the production site where employees can buy lunch for a symbolic price of about 23 Czech crowns (the full cost is about 50 Czech crowns, the rest is paid by the employer). Each employee receives a special card with a limit of 1,200 Czech crowns per month, which he...",
 "pl": "Na terenie zakładu produkcyjnego znajduje się stołówka, w której pracownicy mogą kupić obiady za symboliczną cenę około 23 koron czeskich (cały koszt to około 50 koron czeskich, resztę pokrywa pracodawca). Każdy pracownik otrzymuje specjalną kartę z limitem 1200 koron czeskich miesięcznie, którą może...",
@@ -7168,6 +7228,11 @@
 "en": "There is a dining room on the territory of the enterprise, in which microwave ovens, a kettle, a refrigerator, a coffee machine (for a fee), as well as vending machines with food and drinks are available.",
 "pl": "Na terenie przedsiębiorstwa znajduje się jadalnia, w której dostępne są kuchenki mikrofalowe, czajnik, lodówka, ekspres do kawy (za opłatą), a także automaty z jedzeniem i napojami.",
 "ru": "На территории предприятия есть столовая, в которой доступны микроволновки, чайник, холодильник, кофеварка (платная), а также автоматы с едой и напитками."
+},
+"На території є їдальня з автоматами з продажу їжі, яку можна придбати за власний кошт, а також мікрохвильова піч і холодильник": {
+"en": "There is a cafeteria on site with self-service vending machines, as well as a microwave and refrigerator.",
+"pl": "Na miejscu znajduje się kawiarnia z samoobsługowymi automatami, a także kuchenką mikrofalową i lodówką.",
+"ru": "На территории есть столовая с автоматами по продаже еды, которую можно приобрести за свой счет, а также микроволновая печь и холодильник"
 },
 "На території є їдальня, де можна придбати їжу та готові обіди, а також автомати з кавою": {
 "en": "There is a canteen on site where you can buy food and ready meals, as well as coffee machines",
@@ -7709,6 +7774,11 @@
 "pl": "Jeden bezpłatny lunch regeneracyjny dziennie. Po godzinie 15:00 można wykupić do 5 posiłków dziennie w promocyjnej cenie 1 zł za posiłek. Do godziny 15:00 jeden posiłek kosztuje 8,50 zł, przekąski – 5 zł.",
 "ru": "Один бесплатный обновительный обед в день. После 15:00 можно купить до 5 блюд в день по акционной цене 1 PLN за блюдо. К 15:00 одно блюдо стоит 8,50 PLN, перекусы – 5 PLN."
 },
+"Один гарячий прийом їжі на добу — основне блюдо з торгового автомата. Гарячі напої (у літній сезон — холодні напої)": {
+"en": "One hot meal a day — a main dish from a vending machine. Hot drinks (cold drinks in the summer season)",
+"pl": "Jeden gorący posiłek dziennie – danie główne z automatu. Gorące napoje (zimne napoje w sezonie letnim)",
+"ru": "Один горячий прием пищи в сутки – основное блюдо из торгового автомата. Горячие напитки (в летний сезон – холодные напитки)"
+},
 "Один з найбільших виробників деталей для автомобільної промисловості.": {
 "en": "One of the largest manufacturers of parts for the automotive industry.",
 "pl": "Jeden z największych producentów części dla przemysłu motoryzacyjnego.",
@@ -7753,6 +7823,11 @@
 "en": "Once a day, employees have lunch, which is served in the company canteen. Lunch includes one course - it can be soup or a second course.",
 "pl": "Raz dziennie pracownicy jedzą lunch, który serwowany jest w stołówce zakładowej. Obiad obejmuje jedno danie - może to być zupa lub drugie danie.",
 "ru": "Один раз в день у сотрудников есть обед, который подается в столовой компании. Обед включает одно блюдо – это может быть суп или второе блюдо."
+},
+"Один теплий обід на добу (з автомата з їжею). Теплі напої / холодні напої влітку.": {
+"en": "One warm lunch per day (from a vending machine with food). Warm drinks / cold drinks in summer.",
+"pl": "Jeden ciepły obiad dziennie (z automatu z jedzeniem). Ciepłe napoje/zimne napoje latem.",
+"ru": "Один теплый обед в сутки (из автомата с едой). Теплые напитки/холодные напитки летом."
 },
 "Один із головних розподільчих центрів платформи SHEIN у Європі: склад площею 54 350 м² і понад 2000 працівників.": {
 "en": "One of the main distribution centers of the SHEIN platform in Europe: a warehouse of 54,350 m² and more than 2,000 employees.",
@@ -7963,6 +8038,11 @@
 "en": "Press operator",
 "pl": "Operator prasy",
 "ru": "Оператор прессов"
+},
+"Оператор фарбувальної лінії / Оператор гальванічної лінії / Контролер якості": {
+"en": "Paint line operator / Electroplating line operator / Quality controller",
+"pl": "Operator linii lakierniczej / Operator linii galwanicznej / Kontroler jakości",
+"ru": "Оператор покрасочной линии / Оператор гальванической линии / Контроллер качества"
 },
 "Опубліковано заздалегідь. Якщо смена длиться більше 10 разів, то два перерива і два обіду. Якщо зміна менше 10 годин, один перерив і один обід.": {
 "en": "Published in advance. If the shift lasts more than 10 times, then two breaks and two lunches. If the shift is less than 10 hours, one break and one lunch.",
@@ -9443,6 +9523,11 @@
 "pl": "Pracownik produkcji – wulkanizacja",
 "ru": "Работник производства - вулканизация"
 },
+"Працівник виробничого відділу відповідає за виконання виробничих процесів відповідно до чинних процедур та виробничого плану. До його обов’язків належить обслуговування робочого місця, контроль якості продукції, ведення виробничої документації та моніторинг правильного перебігу виробничого процесу. Він дбає про порядок на робочому місці, дотримання правил охорони праці та співпрацює з командою з метою забезпечення своєчасного та ефективного виконання виробничих замовлень. - Виконання виробничих замовлень відповідно до виробничого плану. Експлуатація виробничої лінії та контроль якості продукції. Ведення виробничої документації. Забезпечення безперебійності виробничого процесу. Дотримання правил охорони праці, якості та чинних процедур. Підтримання порядку на робочому місці.": {
+"en": "The employee of the production department is responsible for the execution of production processes in accordance with the current procedures and the production plan. His duties include maintenance of the workplace, product quality control, production documentation and monitoring of the correct course of the production process. He takes care of order in the workplace, compliance with occupational health and safety rules and cooperates with the team to ensure timely and efficient execution of production orders. - Execution of production orders in accordance with the production plan. Production line operation and product quality control. Maintenance of production documentation. Ensuring uninterrupted production process. Compliance with the rules of labor protection, quality and current procedures. Maintaining order at the workplace.",
+"pl": "Pracownik działu produkcyjnego odpowiada za realizację procesów produkcyjnych zgodnie z obowiązującymi procedurami i planem produkcji. Do jego obowiązków należy utrzymanie stanowiska pracy, kontrola jakości wyrobów, dokumentacja produkcyjna oraz monitorowanie prawidłowego przebiegu procesu produkcyjnego. Dba o porządek w miejscu pracy, przestrzeganie zasad bezpieczeństwa i higieny pracy oraz współpracuje z zespołem, aby zapewnić terminową i sprawną realizację zleceń produkcyjnych. - Realizacja zleceń produkcyjnych zgodnie z planem produkcji. Obsługa linii produkcyjnej i kontrola jakości wyrobów. Prowadzenie dokumentacji produkcyjnej. Zapewnienie nieprzerwanego procesu produkcyjnego. Przestrzeganie zasad ochrony pracy, jakości i obowiązujących procedur. Utrzymanie porządku na stanowisku pracy.",
+"ru": "Работник производственного отдела отвечает за выполнение производственных процессов в соответствии с действующими процедурами и производственным планом. К его обязанностям относятся обслуживание рабочего места, контроль качества продукции, ведение производственной документации и мониторинг правильного протекания производственного процесса. Он работает на порядке на рабочем месте, соблюдении правил охраны труда и сотрудничает с командой с целью обеспечения своевременного и эффективного выполнения производственных заказов. - выполнение производственных заказов в соответствии с производственным планом. Эксплуатация производственной линии и контроль качества продукции. Ведение производственной документации. Обеспечение бесперебойности производственного процесса. Соблюдение правил охраны труда, качества и действующих процедур. Поддержание порядка на рабочем месте."
+},
 "Працівник виробничого обслуговування": {
 "en": "Production service worker",
 "pl": "Pracownik serwisu produkcyjnego",
@@ -9808,6 +9893,11 @@
 "pl": "Pracownik fastfoodu",
 "ru": "Работник фастфуда"
 },
+"Працівник цеху з виробництва морозива": {
+"en": "An employee of an ice cream shop",
+"pl": "Pracownik lodziarni",
+"ru": "Работник цеха по производству мороженого"
+},
 "Працівникам надається житло — будинки або квартири. Кімнати розраховані на 2-3-4-5-6 особи (стандартні ліжка). Ковдри, подушки та постільна білизна є в кожній квартирі. Усі кухні оснащені необхідним обладнанням та посудом. Безкоштовні пральні машини. У кожній квартирі є безкоштовний Wi-Fi.": {
 "en": "Employees are provided with housing - houses or apartments. The rooms are designed for 2-3-4-5-6 persons (standard beds). Blankets, pillows and bed linen are provided in each apartment. All kitchens are equipped with the necessary equipment and utensils. Free washing machines. Each apartment has free Wi-Fi.",
 "pl": "Pracownikom zapewniane są mieszkania - domy lub mieszkania. Pokoje przeznaczone są dla 2-3-4-5-6 osób (łóżka standardowe). W każdym apartamencie zapewnione są koce, poduszki i pościel. Wszystkie kuchnie wyposażone są w niezbędny sprzęt i przybory kuchenne. Darmowe pralki. W każdym apartamencie można korzystać z bezpłatnego Wi-Fi.",
@@ -10093,6 +10183,11 @@
 "pl": "Prywatne apartamenty lub noclegi we Wrocławiu; Pokoje 2–5 osobowe (istnieją pokoje dla par, ale ilość jest ograniczona); Łóżko,…",
 "ru": "Частные квартиры или квартиры во Вроцлаве; Комнаты на 2-5 человек (есть комнаты для пар, но количество ограничено); Постель…"
 },
+"Приймання готової продукції в картонних коробках з конвеєра, укладання коробок на палети відповідно до технічних вимог до даного товару, оприбуткування товару на склад за допомогою сканера, транспортування готової палети до складу, робота з пакувальною машиною, підтримання порядку на робочому місці. - приймання поставок введення даних про поставки в систему SAP відповідно до документації керування навантажувачем підготовка та видача замовлень для виробництва складські роботи": {
+"en": "Acceptance of finished products in cardboard boxes from the conveyor, stacking boxes on pallets in accordance with the technical requirements for this product, placing the goods in the warehouse using a scanner, transporting the finished pallet to the warehouse, working with the packaging machine, maintaining order at the workplace. - acceptance of deliveries, entering data about deliveries into the SAP system in accordance with the loader management documentation, preparing and issuing orders for production, warehouse work",
+"pl": "Przyjmowanie gotowych produktów w kartonach z przenośnika, układanie pudeł na paletach zgodnie z wymaganiami technicznymi dla tego produktu, umieszczanie towaru na magazynie za pomocą skanera, transport gotowej palety na magazyn, praca z maszyną pakującą, utrzymanie porządku na stanowisku pracy. - przyjmowanie dostaw, wprowadzanie danych o dostawach do systemu SAP zgodnie z dokumentacją zarządzania załadowcami, przygotowywanie i wydawanie zamówień na produkcję, prace magazynowe",
+"ru": "Прием готовой продукции в картонных коробках с конвейера, укладка коробок на паллеты в соответствии с техническими требованиями к данному товару, оприходование товара на склад с помощью сканера, транспортировка готовой паллеты в состав, работа с упаковочной машиной, поддержание порядка на рабочем месте. - прием поставок ввода данных о поставках в систему SAP в соответствии с документацией управления погрузчиком подготовка и выдача заказов для производства складских работ"
+},
 "Приймання та завантаження товару, комплектування, пакування, етикетування й сортування; робота на навантажувачі (потрібне посвідчення UDT).": {
 "en": "Acceptance and loading of goods, assembly, packaging, labeling and sorting; work on a forklift (requires a UDT certificate).",
 "pl": "Przyjęcie i załadunek towaru, montaż, pakowanie, etykietowanie i sortowanie; praca na wózku widłowym (wymagany certyfikat UDT).",
@@ -10153,6 +10248,11 @@
 "pl": "Przyjazd: kobiety — 1,12 (1. miejsce)",
 "ru": "Приезд: женщины - 1.12 (1 место)"
 },
+"Приїзд: жінки — 11.01 (1 місце)": {
+"en": "Arrival: women — 11.01 (1st place)",
+"pl": "Przyjazd: kobiety — 11.01 (1 miejsce)",
+"ru": "Приезд: женщины - 11.01 (1 место)"
+},
 "Приїзд: жінки — 11.01 (7 місць)": {
 "en": "Arrival: women — 11.01 (7 seats)",
 "pl": "Przyjazd: kobiety — 11.01 (7 miejsc)",
@@ -10197,6 +10297,11 @@
 "en": "Arrival: women — 2.12 (5 places), 3.12 (4 places)",
 "pl": "Przyjazd: kobiety — 2,12 (5 miejsc), 3,12 (4 miejsca)",
 "ru": "Приезд: женщины - 2.12 (5 мест), 3.12 (4 места)"
+},
+"Приїзд: жінки — 22.12 (3 місця)": {
+"en": "Arrival: women — 22.12 (3 places)",
+"pl": "Przyjazd: kobiety — 22.12 (3 miejsca)",
+"ru": "Приезд: женщины - 22.12 (3 места)"
 },
 "Приїзд: жінки — 23.12 (10 місць), 8.01 (10 місць)": {
 "en": "Arrival: women — 23.12 (10 places), 8.01 (10 places)",
@@ -10527,6 +10632,11 @@
 "en": "Arrival: men — 11.12 (7 seats); women — 11.12 (6 places)",
 "pl": "Przyjazd: mężczyźni — 11.12 (7 miejsc); kobiety — 11,12 (6 miejsc)",
 "ru": "Приезд: мужчины - 11.12 (7 мест); женщины - 11.12 (6 мест)"
+},
+"Приїзд: чоловіки — 13.01 (40 місць); жінки — 13.01 (40 місць)": {
+"en": "Arrival: men — 13.01 (40 seats); women — 13.01 (40 seats)",
+"pl": "Przyjazd: mężczyźni — 13.01 (40 miejsc); kobiety — 13.01 (40 miejsc)",
+"ru": "Приезд: мужчины - 13.01 (40 мест); женщины - 13.01 (40 мест)"
 },
 "Приїзд: чоловіки — 14.12 (1 місце)": {
 "en": "Arrival: men — 14.12 (1st place)",
@@ -11183,10 +11293,18 @@
 "pl": "Przyjazd: mężczyźni — 21.12 (19 miejsc), 22.12 (20 miejsc), 23.12 (20 miejsc), 28.12 (20 miejsc)",
 "ru": "Приезд: мужчины - 21.12 (19 мест), 22.12 (20 мест), 23.12 (20 мест), 28.12 (20 мест)"
 },
+"Приїзд: чоловіки — 21.12 (2 місця), 23.12 (5 місць); жінки — 21.12 (2 місця), 23.12 (15 місць)": {
+"en": "Arrival: men — 21.12 (2 places), 23.12 (5 places); women — 21.12 (2 places), 23.12 (15 places)",
+"pl": "Przyjazd: mężczyźni — 21.12 (2 miejsca), 23.12 (5 miejsc); kobiety — 21,12 (2 miejsca), 23,12 (15 miejsc)",
+"ru": "Приезд: мужчины - 21.12 (2 места), 23.12 (5 мест); женщины - 21.12 (2 места), 23.12 (15 мест)"
+},
 "Приїзд: чоловіки — 21.12 (2 місця); жінки — 21.12 (2 місця)": {
 "en": "Arrival: men — 21.12 (2 places); women — 21.12 (2 places)",
 "pl": "Przyjazd: mężczyźni — 21.12 (2 miejsca); kobiety — 21.12 (2 miejsca)",
 "ru": "Приезд: мужчины - 21.12 (2 места); женщины - 21.12 (2 места)"
+},
+"Приїзд: чоловіки — 21.12 (28 місць), 28.12 (30 місць); жінки — 21.12 (28 місць), 28.12 (30 місць)": {
+"ru": "Приезд: мужчины - 21.12 (28 мест), 28.12 (30 мест); женщины - 21.12 (28 мест), 28.12 (30 мест)"
 },
 "Приїзд: чоловіки — 21.12 (3 місця)": {
 "en": "Arrival: men — 21.12 (3 places)",
@@ -12483,6 +12601,11 @@
 "pl": "Przygotowanie części do montażu, Kompletacja elementów mebli, Kontrola elementów skręconych, Sprzątanie stanowiska pracy",
 "ru": "Подготовка деталей к монтажу, Комплектация мебели, Проверка скрученных элементов, Уборка рабочего места"
 },
+"Підготовка сировини та кондитерських виробів, обслуговування виробничого обладнання, контроль якості, транспортування продукції та підтримання чистоти на робочому місці. - підготовка допоміжних матеріалів для виробництва та готової продукції відповідно до плану та інструкцій контроль якості сировини, що використовується у виробництві, обробка фруктів (розсипання заморожених, миття, очищення свіжих та/або сушених, підготовка до подальшої обробки), подрібнення, зважування сировини (наприклад, шоколадна глазур, горіхи, фрукти), варіння: заварки, соуси, напівфабрикати підготовка та виготовлення кондитерських виробів (наприклад, безе, печиво, торти), після проходження навчання — обслуговування виробничого обладнання (міксер, пастеризатор, млинок, подрібнювач, піч, допоміжне обладнання тощо) миття відер та ящиків, у яких зберігалися сировини, миття та дезінфекція обладнання та приладів, що…": {
+"en": "Preparation of raw materials and confectionery products, maintenance of production equipment, quality control, transportation of products and maintenance of cleanliness in the workplace. - preparation of auxiliary materials for production and finished products in accordance with the plan and instructions, quality control of raw materials used in production, processing of fruits (scattering of frozen, washing, cleaning of fresh and/or dried, preparation for further processing), grinding, weighing of raw materials (for example, chocolate glaze, nuts, fruits), cooking: teas, sauces, semi-finished products, preparation and manufacture of confectionery products (for example, meringue, cookies, cakes), after training — maintenance of production equipment (mixer, pasteurizer, grinder, grinder, oven, auxiliary equipment, etc.), washing of buckets and boxes in which raw materials were stored, washing and disinfection of equipment and devices that...",
+"pl": "Przygotowanie surowców i wyrobów cukierniczych, obsługa urządzeń produkcyjnych, kontrola jakości, transport produktów oraz utrzymanie czystości w miejscu pracy. - przygotowanie materiałów pomocniczych do produkcji i wyrobów gotowych zgodnie z planem i instrukcją, kontrola jakości surowców użytych do produkcji, obróbka owoców (rozsypywanie mrożonek, mycie, oczyszczanie świeżych i/lub suszonych, przygotowanie do dalszego przetwarzania), rozdrabnianie, ważenie surowców (np. polewy czekoladowej, orzechów, owoców), gotowanie: herbat, sosów, półproduktów, przygotowanie i produkcja wyrobów cukierniczych (np. bezy, ciasteczka, ciasta), po szkoleniach — obsługa urządzeń produkcyjnych (mikser, pasteryzator, młynek, młynek, piec, urządzenia pomocnicze itp.), mycie wiader i skrzyń, w których przechowywano surowce, mycie i dezynfekcja sprzętu i urządzeń...",
+"ru": "Подготовка сырья и кондитерских изделий, обслуживание производственного оборудования, контроль качества, транспортировка продукции и поддержание чистоты на рабочем месте. - подготовка вспомогательных материалов для производства и готовой продукции в соответствии с планом и инструкциями контроль качества используемого в производстве сырья, обработка фруктов (рассыпка замороженных, мойка, очистка свежих и/или сушеных, подготовка к дальнейшей обработке), измельчение, взвешивание сырья (например, шоколадная глазурь, орехи, орехи полуфабрикаты подготовка и изготовление кондитерских изделий (например, безе, печенье, торты), после прохождения обучения - обслуживание производственного оборудования (миксер, пастеризатор, мельница, измельчитель, печь, вспомогательное оборудование и т.п.) мытье ведер и ящиков, в которых хранились сырья, мытье и дезинфекция оборудования и приборов,"
+},
 "Підготовка товару до відправлення в магазини Action, Розвантаження/завантаження і транспортування товару на складі на штабелері, Участь в інших процесах, Бічне завантаження": {
 "en": "Preparation of goods for shipment to Action stores, Unloading/loading and transportation of goods in the warehouse on a stacker, Participation in other processes, Side loading",
 "pl": "Przygotowanie towaru do wysyłki do sklepów Action, Rozładunek/załadunek i transport towaru w magazynie na układarce, Udział w innych procesach, Załadunek boczny",
@@ -12888,6 +13011,11 @@
 "pl": "Praca od poniedziałku do piątku po 12 godzin. Pierwsza zmiana: 06:00-18:00 Druga zmiana: 18:00-06:00 Sobota praca: 06:00-14:00",
 "ru": "Работа с понедельника по пятницу по 12 часов Первая смена: 06:00–18:00 Вторая смена: 18:00–06:00 Работа в субботу: 06:00–14:00"
 },
+"Робота з підготовки товару до відправлення – палетування, сканування, пакування стрейч-плівкою та транспортування палет. - прийом готової продукції в картонних коробках з транспортера; складання коробок на піддони згідно специфікацій; прийом товару на склад за допомогою сканера; обмотування стрейч-плівкою готових піддонів з асортиментом за допомогою пакувальної машини та нанесення етикеток на піддони відповідно до специфікації даного асортименту; транспортування готових піддонів на склад; підтримка порядку на робочому місці.": {
+"en": "Work on preparing goods for shipment - palletizing, scanning, packing with stretch film and transporting pallets. - reception of finished products in cardboard boxes from the conveyor; assembling boxes on pallets according to specifications; reception of goods in the warehouse using a scanner; wrapping ready-made pallets with an assortment with stretch film using a packaging machine and applying labels to the pallets in accordance with the specification of the given assortment; transportation of finished pallets to the warehouse; maintenance of order in the workplace.",
+"pl": "Prace przy przygotowaniu towaru do wysyłki - paletyzacja, skanowanie, pakowanie w folię stretch i transport palet. - odbiór gotowych produktów w kartonach z przenośnika; montaż pudeł na paletach zgodnie ze specyfikacją; przyjęcie towaru w magazynie za pomocą skanera; owijanie gotowych palet asortymentem w folię stretch przy użyciu maszyny pakującej i naklejanie na palety etykiet zgodnie ze specyfikacją danego asortymentu; transport gotowych palet do magazynu; utrzymanie porządku w miejscu pracy.",
+"ru": "Работа по подготовке товара к отправке – паллетирование, сканирование, упаковка стрейч-пленкой и транспортировка паллет. - прием готовой продукции в картонных коробках из транспортера; сборка коробок на поддоны согласно спецификациям; прием товара на склад с помощью сканера; обмотка стрейч-пленкой готовых поддонов с ассортиментом с помощью упаковочной машины и нанесение этикеток на поддоны в соответствии со спецификацией данного ассортимента; транспортировка готовых поддонов на склад; поддержание порядка на рабочем месте."
+},
 "Робота зі сканером, Комплектація замовлень, Внесення даних у базу, Інші складські роботи (завантаження/розвантаження, прибирання), Умови, Ставка: 31.40 zl brutto, Відповідно до польського законодавства, після перевищення річного доходу 30 000 zł подальша заробітна плата оподатковується додатковим податком PIT 12%": {
 "en": "Scanner operation, Order picking, Data entry into the database, Other warehouse work (loading/unloading, cleaning), Conditions, Rate: 31.40 zl brutto, According to Polish law, after exceeding the annual income of 30,000 zł, further wages are subject to an additional PIT tax of 12%",
 "pl": "Obsługa skanera, Kompletacja zamówień, Wprowadzanie danych do bazy, Pozostałe prace magazynowe (załadunek/rozładunek, sprzątanie), Warunki, Stawka: 31,40 zł brutto, Zgodnie z polskim prawem, po przekroczeniu rocznego dochodu wynoszącego 30 000 zł, dalsze wynagrodzenia podlegają dodatkowemu opodatkowaniu PIT w wysokości 12%",
@@ -13142,6 +13270,11 @@
 "en": "Work in the production and packaging of bakery products and semi-finished products, quality control and maintenance of order in the workplace. - packaging of finished bakery products and semi-finished products; checking products for compliance with the established form and weight; manual and machine forming of rolls; labeling of boxes with products; maintaining cleanliness at the workplace; cleaning the workplace and the production line.",
 "pl": "Praca przy produkcji i pakowaniu wyrobów piekarniczych i półproduktów, kontrola jakości i utrzymanie porządku na stanowisku pracy. - pakowanie gotowych wyrobów piekarniczych i półproduktów; sprawdzanie produktów pod kątem zgodności z ustaloną formą i wagą; ręczne i maszynowe formowanie rolek; etykietowanie pudełek z produktami; utrzymanie czystości w miejscu pracy; sprzątanie miejsca pracy i linii produkcyjnej.",
 "ru": "Работа на производстве и упаковке хлебобулочных изделий и полуфабрикатов, контроль качества и поддержание порядка на рабочем месте. - упаковка готовых хлебобулочных изделий и полуфабрикатов; проверка продукции на соответствие установленной форме и весу; ручная и машинная формовка рулонов; этикетирование коробок с продукцией; поддержание чистоты на рабочем месте; уборка рабочего места и производственной линии"
+},
+"Робота на виробництві та пакуванні хлібобулочних виробів і напівфабрикатів, контроль якості та підтримання порядку на робочому місці. - пакування готової хлібобулочної продукції та напівфабрикатів; перевірка виробів на відповідність встановленим формам та вазі; формування булочок як вручну, так і за допомогою машин; етикетування коробок з продукцією; підтримання чистоти на робочому місці; миття робочого місця та виробничої лінії.": {
+"en": "Work in the production and packaging of bakery products and semi-finished products, quality control and maintenance of order in the workplace. - packaging of finished bakery products and semi-finished products; checking products for compliance with established forms and weight; forming buns both manually and with the help of machines; labeling of boxes with products; maintaining cleanliness at the workplace; washing the workplace and the production line.",
+"pl": "Praca przy produkcji i pakowaniu wyrobów piekarniczych i półproduktów, kontrola jakości i utrzymanie porządku na stanowisku pracy. - pakowanie gotowych wyrobów piekarniczych i półproduktów; sprawdzanie produktów pod kątem zgodności z ustalonymi formami i wagą; formowanie bułek zarówno ręcznie, jak i za pomocą maszyn; etykietowanie pudełek z produktami; utrzymanie czystości w miejscu pracy; mycie miejsca pracy i linii produkcyjnej.",
+"ru": "Работа на производстве и упаковке хлебобулочных изделий и полуфабрикатов, контроль качества и поддержание порядка на рабочем месте. - упаковка готовой хлебобулочной продукции и полуфабрикатов; проверка изделий на соответствие установленным формам и весу; формирование булочек как вручную, так и с помощью машин; этикетирование коробок с продукцией; поддержание чистоты на рабочем месте; мойка рабочего места и производственной линии."
 },
 "Робота на виробництві технічних текстильних виробів -Робота полягає в склеюванні, зварюванні тканин на брезенті для вантажних автомобілів, а також у допоміжних діях: * створення отворів для кріплень (кільця, затискачі, шнури), * фарбування кріплень, * монтаж кріплень, * обслуговування зварювальних пристроїв, * контроль якості виробленої продукції. Склеювання брезенту здійснюється командою з двох працівників на великому розкладному столі або на підлозі. Брезент розкладається по всій довжині, згинається відповідно до позначок і склеюється по всій довжині за допомогою спеціального зварювального обладнання (подібного до фена). Потім працівники перевертають полотно і повторюють дії. Після цього склеєний намет згортають, а на його місце кладуть новий. Отвори в наметі для кріплень робляться через рівні проміжки за допомогою спеціального пристрою, а потім в них вставляються металеві кільця.…": {
 "en": "Work in the production of technical textile products - The work consists in gluing and welding fabrics on tarpaulins for trucks, as well as in auxiliary activities: * creating holes for fasteners (rings, clips, cords), * painting fasteners, * mounting fasteners, * maintenance of welding devices, * quality control of manufactured products. Tarpaulin gluing is carried out by a team of two workers on a large folding table or on the floor. The tarpaulin is unfolded along its entire length, bent according to the marks and glued along its entire length using special welding equipment (similar to a hair dryer). Then the workers turn the canvas over and repeat the actions. After that, the glued tent is rolled up, and a new one is put in its place. Holes in the tent for fastenings are made at regular intervals with the help of a special device, and then metal rings are inserted into them.…",
@@ -13427,6 +13560,11 @@
 "en": "Work on the cheese sticks packaging line. Re-selection of products. Packing products into boxes. - Manual packing of cheese sticks in packages. Visual control of product quality. Manual sorting of products and removal of low-quality or damaged product parts. Preparation and assembly of packaging containers. Washing and disinfection of the workplace and production equipment.",
 "pl": "Praca na linii pakowania paluszków serowych. Ponowny wybór produktów. Pakowanie produktów do pudełek. - Ręczne pakowanie paluszków serowych w opakowania. Wizualna kontrola jakości produktu. Ręczne sortowanie produktów i usuwanie części produktów niskiej jakości lub uszkodzonych. Przygotowanie i montaż pojemników opakowaniowych. Mycie i dezynfekcja stanowisk pracy i urządzeń produkcyjnych.",
 "ru": "Работа на линии упаковки сырных палочек. Повторный выбор продукции. Укладка продукции в коробки. - ручная фасовка сырных палочек в упаковки. Визуальный контроль качества продукции. Ручная сортировка изделий и удаление некачественных или поврежденных частей продукта. Подготовка и сборка упаковочной тары. Мытье и дезинфекция рабочего места и производственного оборудования."
+},
+"Робота на лінії у виробництві автомобільних деталей - Робота включає в себе виймання деталей з цистерн в зоні завантаження і розміщення деталей на спеціальних вішалках, а також виймання і пакування їх в зоні розвантаження; Контроль якості деталей; Оператор лінії фарбування/покриття, в безперервному русі (зверніть увагу! Більшість робіт виконується стоячи, безперервне підняття деталей, до 12 кг); Працівникам доведеться мати справу з: зварювальним пістолетом, пневматичними шліфувальними машинами (полірування), візками без електроприводу, візками з електроприводом і т.д.": {
+"en": "Work on the line in the production of automotive parts - Work includes removing parts from tanks in the loading area and placing the parts on special hangers, as well as removing and packing them in the unloading area; Quality control of parts; Operator of the painting/coating line, in continuous movement (please note! Most of the work is performed standing, continuous lifting of parts, up to 12 kg); Workers will have to deal with: welding gun, pneumatic grinding machines (polishing), non-powered carts, powered carts, etc.",
+"pl": "Praca na linii do produkcji części samochodowych - Prace obejmują wyjmowanie części ze zbiorników w strefie załadunku i umieszczanie części na specjalnych wieszakach, a także wyjmowanie i pakowanie ich w strefie rozładunku; Kontrola jakości części; Operator linii malarsko-lakierniczej, w ruchu ciągłym (uwaga! Większość prac wykonywana jest na stojąco, ciągłe podnoszenie detali do 12 kg); Pracownicy będą mieli do czynienia z: uchwytem spawalniczym, szlifierkami pneumatycznymi (polerowanie), wózkami bez napędu, wózkami z napędem itp.",
+"ru": "Работа на линии в производстве автомобильных деталей – работа включает в себя выемку деталей из цистерн в зоне загрузки и размещение деталей на специальных вешалках, а также выемку и упаковку их в зоне разгрузки; Контроль качества деталей; Оператор линии покраски/покрытия, в непрерывном движении (обратите внимание! Большинство работ выполняется стоя, непрерывное поднятие деталей, до 12 кг); Работникам придется иметь дело с: сварочным пистолетом, пневматическими шлифовальными машинами (полирование), тележками без электропривода, тележками с электроприводом и т.д."
 },
 "Робота на машинах для набивання та пакування, а також у коптильних камерах. Робота на машинах для зняття оболонки з ковбас. Соління та нарізання. Порціонування готової продукції. Контроль виробництва та якості.": {
 "en": "Work on stuffing and packaging machines, as well as in smoking chambers. Work on machines for removing casings from sausages. Salting and slicing. Portioning of finished products. Production and quality control.",
@@ -14532,6 +14670,11 @@
 "en": "Employees can get to work independently by public transport or on foot. The distance from the place of residence to the place of work is approximately 1-2.5 km.",
 "pl": "Pracownicy mogą dojeżdżać do pracy samodzielnie komunikacją miejską lub pieszo. Odległość miejsca zamieszkania od miejsca pracy wynosi około 1-2,5 km.",
 "ru": "Сотрудники могут самостоятельно добираться на работу общественным транспортом или пешком. Расстояние от места обитания до места работы составляет примерно 1-2,5 км."
+},
+"Співробітники, які мешкають у квартирі агентства, добираються до Підприємства праці пішки за 15 хвилин": {
+"en": "Employees who live in the agency's apartment can walk to the Employment Enterprise in 15 minutes",
+"pl": "Pracownicy mieszkający w mieszkaniu agencji dotrą do Zakładu Zatrudnienia w 15 minut",
+"ru": "Сотрудники, проживающие в квартире агентства, добираются до Предприятия труда пешком за 15 минут"
 },
 "Співробітники, які проживають у житлових приміщеннях, наданих Агентством, добираються на роботу пішки — приблизно 10 хвилин (місце роботи розташоване неподалік від житла). Працівники, які мешкають у власній квартирі, добираються на роботу самостійно. Існує можливість відшкодування витрат на проїзд (для тих, хто має власний автомобіль). Доплата за власний транспорт: від +75 до +300 злотих на місяць (залежно від відстані).": {
 "en": "Employees who live in housing provided by the Agency walk to work in about 10 minutes (the place of work is located not far from the housing). Employees who live in their own apartment get to work independently. There is a possibility of reimbursement of travel expenses (for those who have their own car). Surcharge for own transport: from +75 to +300 zlotys per month (depending on the distance).",
@@ -16923,10 +17066,20 @@
 "pl": "własny",
 "ru": "свое"
 },
+"сертифікат UDT на право керування навантажувачем досвід роботи на навантажувачі вміння працювати з комп'ютером готовність працювати за тризмінним графіком (наразі — дві зміни) санітарна книжка": {
+"en": "UDT certificate for the right to drive a forklift, experience working on a forklift, ability to work with a computer, willingness to work on a three-shift schedule (currently two shifts) sanitary book",
+"pl": "Certyfikat UDT uprawniający do kierowania wózkiem widłowym, doświadczenie w pracy na wózku widłowym, umiejętność pracy z komputerem, chęć pracy w systemie trzyzmianowym (obecnie dwie zmiany) książeczka sanitarna",
+"ru": "сертификат UDT на право управления погрузчиком опыт работы на погрузчике умение работать с компьютером готовность работать по трехсменному графику (в настоящее время — две смены)"
+},
 "складається заздалегідь і може передбачати роботу в суботу, неділю та святкові…": {
 "en": "is arranged in advance and may involve working on Saturdays, Sundays and holidays...",
 "pl": "jest ustalana z wyprzedzeniem i może obejmować pracę w soboty, niedziele i święta...",
 "ru": "составляется заранее и может предусматривать работу в субботу, воскресенье и…"
+},
+"складський працівник": {
+"en": "warehouse worker",
+"pl": "pracownik magazynu",
+"ru": "складской работник"
 },
 "стандартно 8 годин на день. За підвищеної потреби складу можливі 12-годинні…": {
 "en": "standard 8 hours a day. 12-hour shifts are possible in case of increased demand of the staff...",
