@@ -426,6 +426,7 @@ section.vpage{padding-top:14px}
 .art .callout.warn{background:var(--warm-bg);color:var(--ink)}
 .art .tbl{overflow-x:auto;margin:12px 0}
 .art table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
+.art .tbl.fit table{min-width:0}
 .art th,.art td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .art th{font-weight:800;background:var(--soft)}
 .art ul.check{list-style:none;padding-left:0}
@@ -1851,6 +1852,7 @@ window.VdaloTrack = window.VdaloTrack || (function(){
   function house(v){
     var h=v.housing||"", t=v.title||"";
     if (/без прожив/i.test(t) || /не надається|не передбач|без прожив/i.test(h)) return {k:"no", t:"Без житла"};
+    if (/(?:лише|тільки)\s+(?:зі?|на)\s+(?:сво[їє]\S*|власн\S*)\s+житл|^\s*(?:своє|власне|на власному житлі|працівники з власним житлом)(?=[\s,.]|$)/i.test(h)) return {k:"no", t:"Без житла"};
     if (!h) return null;
     // «безкоштовне» лише якщо йдеться саме про житло (а не, напр., «безкоштовний доїзд»), і в тексті немає ціни за житло
     var freeH=/^\s*безкоштовн|житл\S*\s*(?:—|-|:)?\s*безкоштовн|безкоштовн\S*\s*(?:житл|прожив)|проживання\s*(?:—|-|:)?\s*безкоштовн/i.test(h);

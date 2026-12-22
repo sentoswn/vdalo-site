@@ -47,11 +47,11 @@ CHANGED = [
 ]
 # статті, де стару дату звірено після зміни й залишено свідомо (пояснення, інший документ): slug → дата звірки
 REVIEWED = {
-    "dokumenty-dlia-roboty-v-polshchi": "19.12.2026",        # паперові посвідчення UdSC — справді до 4.03.2027
+    "dokumenty-dlia-roboty-v-polshchi": "22.12.2026",        # паперові посвідчення UdSC — справді до 4.03.2027
     "pesel-ta-status-ukr": "15.12.2026",                     # пояснює, чому на сайтах стара дата
     "dokumenty-dlia-roboty-v-lytvi": "15.12.2026",           # стара посвідка, яку треба замінити
-    "karta-pobytu-cukr": "19.12.2026",                       # CUKR і після 4.03.2027 (UdSC 18.12), гарантія — до 4.03.2027
-    "status-ukr-pislia-4-bereznia-2027": "19.12.2026",       # тема статті; CUKR оновлено 19.12
+    "karta-pobytu-cukr": "22.12.2026",                       # CUKR і після 4.03.2027 (UdSC 18.12), гарантія — до 4.03.2027
+    "status-ukr-pislia-4-bereznia-2027": "22.12.2026",       # тема статті; CUKR оновлено 19.12
     "dokumenty-dlia-roboty-v-slovachchyni": "15.12.2026",    # словацьку дату 2028 офіційно не оголошено — перевіряти щомісяця
 }
 CHANGED_RX = [(re.compile(rx), note, src) for rx, note, src in CHANGED]

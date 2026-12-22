@@ -32,7 +32,7 @@ UNVERIFIED = {"459 599 000": "мобільний номер PIP не підтв�
               "459 590 000": "мобільний номер PIP не підтверджено на pip.gov.pl"}
 MIN_INBOUND = 2  # скільки статей мають посилатися на статтю в тексті
 SERVICE = {"", "statti", "vakansii", "zayavka", "kontakty", "pro-nas", "pytannia", "yak-tse-pratsiuie",
-           "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v"}
+           "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v", "statystyka"}
 
 
 def landing_slugs():

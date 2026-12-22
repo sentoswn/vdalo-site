@@ -144,6 +144,8 @@ def main():
              f"- [Усі вакансії]({SITE}/): актуальний список із фільтрами за країною, статтю й житлом"]
     for p, l in live:
         pages.append(f"- [{p['h1']}]({SITE}/{p['slug']}/): {B.nvac(len(l))}. {p['lead']}")
+    if os.path.exists(os.path.join(ROOT, "statystyka", "index.html")):
+        pages.append(f"- [{B.STAT_H1}]({SITE}{B.STAT_PATH}): {B.STAT_DESC}")
     pages += [f"- [Як це працює]({SITE}/yak-tse-pratsiuie/): як поїхати на роботу за кордон покроково",
               f"- [Часті питання]({SITE}/pytannia/): оплата, податки, житло, договір, документи",
               f"- [Приведи друга]({SITE}/pryvedy-druha/): бонус за рекомендацію",
