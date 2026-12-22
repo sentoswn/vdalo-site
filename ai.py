@@ -5,6 +5,8 @@
 Створює:
   * /llms.txt       — короткий опис сайту й карта головних сторінок (стандарт llmstxt.org);
   * /llms-full.txt  — повний текст: усі актуальні вакансії, часті питання, статті;
+  * /data/vacancies.json — вакансії для ІІ й сторонніх сервісів: лише те, що видно на сторінці вакансії,
+                      без службових полів (джерело, внутрішні номери), на відміну від /vacancies.json;
   * /robots.txt     — явний дозвіл пошуковим та ІІ-роботам, посилання на sitemap.
 """
 import html
@@ -100,6 +102,14 @@ def vac_md(v):
     return head + "\n" + "\n".join(f"- {k}: {x}" for k, x in rows)
 
 
+def vac_public(v):
+    """Вакансія для відкритих даних: тільки поля, які бачить відвідувач сайту."""
+    out = {"title": v["title"], "employer": v.get("company"), "country": v["country"], "city": v.get("city"), "pay": pay(v),
+           "housing": v["_h"][1] if v["_h"] else None, "contract": v["_c"]["full"] if v["_c"] else None, "hours_per_month": v.get("hours"),
+           "schedule": v.get("schedule"), "for_whom": v.get("who"), "start_dates": v.get("trips"), "url": SITE + B.vurl(v)}
+    return {k: x.replace(B.NBSP, " ") for k, x in out.items() if x}
+
+
 def main():
     data = json.load(open(os.path.join(ROOT, "vacancies.json"), encoding="utf-8"))
     items = [B.enrich(v) for v in data.get("items", []) if v and v.get("title") and v.get("salary")]
@@ -127,7 +137,7 @@ def main():
         + (f"- Типова ставка: {B.rng(s['rate'])} за годину брутто" + (f"; на руки зазвичай {B.rng(s['net'])} за годину" if s.get("net") else "") + ".\n" if s.get("rate") else "")
         + f"- Житло пропонують у {s['housing']} вакансіях з {s['n']}; трудовий договір — {s['labor']}, договір доручення (umowa zlecenie) — {s['zlec']}.\n"
         + (f"- Серед роботодавців: {', '.join(s['companies'])}.\n" if s["companies"] else "")
-        + "- Дані вакансій у машиночитаному вигляді: " + SITE + "/vacancies.json. Кожна сторінка вакансії має розмітку schema.org/JobPosting.\n"
+        + "- Дані вакансій у машиночитаному вигляді: " + SITE + "/data/vacancies.json. Кожна сторінка вакансії має розмітку schema.org/JobPosting.\n"
     ).replace(B.NBSP, " ")
 
     pages = ["## Головні сторінки",
@@ -146,9 +156,15 @@ def main():
               f"- [Русская версия]({SITE}/ru/)", f"- [English version]({SITE}/en/)", f"- [Wersja polska]({SITE}/pl/)",
               "", "## Optional",
               f"- [Повний текст: усі вакансії, питання й статті]({SITE}/llms-full.txt)",
-              f"- [Вакансії у JSON]({SITE}/vacancies.json)",
+              f"- [Вакансії у JSON]({SITE}/data/vacancies.json)",
               f"- [Карта сайту]({SITE}/sitemap.xml)"]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write(intro + "\n" + "\n".join(pages) + "\n")
+
+    os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)
+    json.dump({"publisher": "Вдало (Vdalo)", "site": SITE + "/", "updated": TODAY.isoformat(), "count": len(items),
+               "note": "Оплата брутто; «на руки» — орієнтовний розрахунок. Умови підтверджує менеджер перед виїздом.",
+               "vacancies": [vac_public(v) for v in B.sort_list(items)]},
+              open(os.path.join(ROOT, "data", "vacancies.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     full = [intro, f"## Актуальні вакансії ({B.nvac(len(items))}, станом на {date})"]
     for c, l in sorted(by_c.items(), key=lambda x: -len(x[1])):
