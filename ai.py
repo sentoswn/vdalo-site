@@ -114,7 +114,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, "vacancies.json"), encoding="utf-8"))
     items = [B.enrich(v) for v in data.get("items", []) if v and v.get("title") and v.get("salary")]
     live = [(p, [v for v in items if p["match"](v)]) for p in B.PAGES]
-    live = [(p, l) for p, l in live if len(l) >= B.MIN_PAGE]
+    live = [(p, l) for p, l in live if B.page_live(p, l)]
     s = B.stats(items)
     by_c = {}
     for v in items:

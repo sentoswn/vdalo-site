@@ -33,7 +33,7 @@ TG = "https://t.me/+380660050060"
 VIBER = "viber://chat?number=%2B380660050060"
 NOW = dt.datetime.now(ZoneInfo("Europe/Kyiv"))
 TODAY = NOW.date()
-MIN_PAGE = 3  # посадкова сторінка створюється, лише якщо на ній є стільки вакансій
+MIN_PAGE = 3  # посадкова міста, професії чи групи створюється, лише якщо на ній є стільки вакансій; сторінки країн живуть завжди (page_live)
 NBSP = " "
 
 CC = {"Польща": "PL", "Литва": "LT", "Чехія": "CZ", "Словаччина": "SK", "Німеччина": "DE", "Нідерланди": "NL", "Україна": "UA"}
@@ -532,7 +532,7 @@ def common_par(s):
     if s.get("uah"):
         lo, hi, net = s["uah"]
         d = f" на {RATES['date']}" if RATES.get("date") else ""
-        p.append(f"Зазвичай {'на руки' if net else 'до сплати податків'} виходить ≈ {fmt(lo)}–{fmt(hi)} грн на місяць (за {rate_label()}{d}; зарплату виплачують у валюті країни)"
+        p.append(f"Зазвичай {'на руки' if net else 'до сплати податків'} виходить ≈ {fmt(lo) if lo == hi else fmt(lo) + "–" + fmt(hi)} грн на місяць (за {rate_label()}{d}; зарплату виплачують у валюті країни)"
                  + (f" — це {rng(s['rate'])} за годину брутто" if s.get("rate") else "")
                  + (f", {rng(s['net'])} за годину на руки" if s.get("net") else "") + ".")
     elif s.get("rate"):
@@ -785,6 +785,21 @@ HOME = {
     "text": ["«Вдало» допомагає українцям знайти роботу за кордоном: на складах, заводах і харчових виробництвах Польщі, Литви, Чехії та Словаччини. Для кандидатів підбір безкоштовний.",
              "Ми показуємо умови так, щоб їх можна було порівняти ще до виїзду: ставку брутто й приблизну суму на руки, кількість годин, житло, тип договору та найближчі дати заїзду. Список вакансій оновлюється щодня."],
 }
+
+
+def page_live(p, lst):
+    """Чи показувати посадкову: країни — завжди, навіть без вакансій (є текст, питання й заявка); решта — від MIN_PAGE."""
+    return bool(p.get("country")) or len(lst) >= MIN_PAGE
+
+
+NO_VAC_DESC = "Документи, зарплати й відповіді на часті питання. Залиште заявку — підберемо варіант. Безкоштовно для кандидатів."
+
+
+def page_meta(p, s):
+    """title і description посадкової; коли вакансій немає — без «0 вакансій»."""
+    if not s["n"]:
+        return p["h1"] + " | Вдало", p["h1"] + ". " + NO_VAC_DESC
+    return fill(p["title"], s), fill(p["desc"], s)
 
 
 def fill(t, s):
@@ -1067,7 +1082,7 @@ def write(path, text):
         text = region(region(text, "nav", nav), "mnav", mn)
     full = os.path.join(ROOT, path.strip("/"), "index.html") if path.endswith("/") and path != "/" else os.path.join(ROOT, path.strip("/") or "index.html")
     os.makedirs(os.path.dirname(full), exist_ok=True)
-    # посадкова існує, лише поки в ній ≥ MIN_PAGE вакансій: посилання на відсутню ведемо на головну зі списком вакансій, а не на 404
+    # посадкова міста чи професії існує, лише поки в ній ≥ MIN_PAGE вакансій: посилання на відсутню ведемо на головну зі списком вакансій, а не на 404
     if NAV_LIVE:
         dead = {p["slug"] for p in PAGES} - {p["slug"] for p, _ in NAV_LIVE}
         text = re.sub(r'href="/([a-z0-9-]+)/"', lambda m: 'href="/"' if m.group(1) in dead else m.group(0), text)
@@ -1556,7 +1571,7 @@ def main():
     live = []
     for p in PAGES:
         lst = [v for v in items if p["match"](v)]
-        if len(lst) >= MIN_PAGE:
+        if page_live(p, lst):
             live.append((p, lst))
     sitemap = [("/", TODAY.isoformat(), "daily", "1.0")]
 
@@ -1597,7 +1612,7 @@ def main():
         if p.get("who"):
             page = {"who": p["who"]}
         lfaq, lfaq_ld = landing_faq(p)
-        t = region(tpl, "head", head(fill(p["title"], s), fill(p["desc"], s), path, [crumbs_ld(cr)] + ([lfaq_ld] if lfaq_ld else []), page))
+        t = region(tpl, "head", head(*page_meta(p, s), path, [crumbs_ld(cr)] + ([lfaq_ld] if lfaq_ld else []), page))
         hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]) + page_nav(bool(lfaq)))
         t = region(t, "hero", "\n  " + crumbs(cr) + hero)
         t = region(t, "vach", f"Вакансії: {p['label'] if p.get('city') else p['label'].lower() if not p.get('country') else p['h1'].lower()}")
