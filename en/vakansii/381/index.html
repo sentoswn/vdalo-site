@@ -1263,7 +1263,15 @@ window.Vdalo = window.Vdalo || (function(){
      Перехід з іншого сайту / пошуку — лише якщо явної мітки ще немає. Прямий захід нічого не змінює.
    • Кожен браузер має випадковий анонімний ID — за ним рахуємо унікальних відвідувачів.
    • Один запис «візит» на сесію й джерело (база ще й сама відкидає повтори протягом 30 хв).
-   Ключі джерел: ref:<код>, utm:<source>[/<campaign>], ads:google|facebook|tiktok, seo:<пошуковик>, site:<домен>, direct */
+   Ключі джерел: ref:<код>, utm:<source>[/<campaign>], ads:google|facebook|tiktok, seo:<пошуковик>, utm:ai/<асистент>, site:<домен>, direct */
+/* ІІ-асистент за utm_source або доменом переходу: chatgpt, perplexity, gemini, copilot, claude… або "" */
+window.VDALO_AI = function(t){
+  t = " " + String(t || "").toLowerCase() + " ";
+  var L = [["chatgpt", /chatgpt|openai/], ["perplexity", /perplexity/], ["gemini", /gemini\.google|bard\.google| gemini /], ["copilot", /copilot/],
+    ["claude", /claude\.ai| claude /], ["deepseek", /deepseek/], ["grok", /grok\.com|x\.ai /], ["mistral", /mistral\.ai/], ["you", / you\.com/], ["meta-ai", /meta\.ai /]];
+  for (var i = 0; i < L.length; i++) if (L[i][1].test(t)) return L[i][0];
+  return "";
+};
 window.VdaloTrack = window.VdaloTrack || (function(){
   var TTL = 30 * 864e5, KS = "vdalo_src2", KV = "vdalo_vid";
   function get(k){ try { return JSON.parse(localStorage.getItem(k) || "null"); } catch(e){ return null; } }
@@ -1288,8 +1296,13 @@ window.VdaloTrack = window.VdaloTrack || (function(){
   var ref = refNorm(q.get("ref") || "");
   if (!(ref.length >= 9 || /[a-z]/.test(ref))) ref = "";
 
+  /* Перехід з ІІ-асистента: ChatGPT додає utm_source=chatgpt.com, решта видно лише з referrer.
+     Перевіряємо раніше за пошук: gemini.google.com інакше рахувався б як «Пошук Google». У CRM — «ai · chatgpt» */
+  var ai = window.VDALO_AI((utm.source || "") + " " + host);
+
   var now = null, strong = true;
   if (ref) now = {key: "ref:" + ref, ref: ref};
+  else if (ai && !/cpc|ppc|paid|ads|cpm/.test(low(utm.medium, 60))) { strong = !!utm.source; now = {key: "utm:ai/" + ai}; }
   else if (utm.source) now = {key: "utm:" + low(utm.source, 60) + (utm.campaign ? "/" + low(utm.campaign, 60) : "")};
   else if (q.get("gclid") || q.get("wbraid") || q.get("gbraid")) now = {key: "ads:google"};
   else if (q.get("fbclid")) now = {key: "ads:facebook"};
@@ -1550,6 +1563,7 @@ window.VdaloTrack = window.VdaloTrack || (function(){
     if (tr === location.hostname.replace(/^www\./, "")) tr = "";
     var tNow = "";
     if (tq.get("gclid") || tq.get("fbclid") || tq.get("ttclid") || tq.get("wbraid") || tq.get("gbraid") || /cpc|ppc|paid|ads|cpm/.test(tm)) tNow = "paid";
+    else if (window.VDALO_AI((tq.get("utm_source") || "") + " " + tr)) tNow = "other"; /* ІІ-асистент — не соцмережа й не пошук */
     else if (tq.get("utm_source")) tNow = "social";
     else if (/(^|\.)(google|bing|yahoo|duckduckgo|ecosia|yandex|ukr\.net|meta\.ua)\./.test(tr + ".")) tNow = "seo";
     else if (/(t\.me|telegram|facebook|fb\.|instagram|tiktok|viber|olx|youtube|youtu\.be|linkedin|twitter|x\.com|threads)/.test(tr)) tNow = "social";

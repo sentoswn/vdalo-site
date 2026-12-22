@@ -12,7 +12,7 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 - Типова ставка: 31,40–37,40 PLN за годину брутто; на руки зазвичай 22,69–29,33 PLN за годину.
 - Житло пропонують у 98 вакансіях з 127; трудовий договір — 19, договір доручення (umowa zlecenie) — 62.
 - Серед роботодавців: Sunreef Yachts, AIC, PKC Group, Putka, Vilniaus, Agrofirma, Animex Foods, Aryzta.
-- Дані вакансій у машиночитаному вигляді: https://vdalo-robota.com.ua/vacancies.json. Кожна сторінка вакансії має розмітку schema.org/JobPosting.
+- Дані вакансій у машиночитаному вигляді: https://vdalo-robota.com.ua/data/vacancies.json. Кожна сторінка вакансії має розмітку schema.org/JobPosting.
 
 ## Головні сторінки
 - [Усі вакансії](https://vdalo-robota.com.ua/): актуальний список із фільтрами за країною, статтю й житлом
@@ -118,5 +118,5 @@ English summary: Vdalo is a Ukrainian job-matching service that helps Ukrainians
 
 ## Optional
 - [Повний текст: усі вакансії, питання й статті](https://vdalo-robota.com.ua/llms-full.txt)
-- [Вакансії у JSON](https://vdalo-robota.com.ua/vacancies.json)
+- [Вакансії у JSON](https://vdalo-robota.com.ua/data/vacancies.json)
 - [Карта сайту](https://vdalo-robota.com.ua/sitemap.xml)
