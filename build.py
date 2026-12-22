@@ -927,6 +927,8 @@ def page_nav(has_faq):
 ORG = {"@context": "https://schema.org", "@type": "EmploymentAgency", "name": "Вдало", "url": SITE + "/",
        "image": SITE + "/og.png", "telephone": "+380660050060", "email": "info@vdalo-robota.com.ua", "areaServed": "UA",
        "address": {"@type": "PostalAddress", "streetAddress": "вул. Джона Маккейна, 7, офіс 169", "addressLocality": "Київ", "addressCountry": "UA"},
+       "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "opens": "10:00", "closes": "17:00",
+                                     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]},
        "description": "Підбір роботи для українців у Польщі, Литві, Чехії та Словаччині. Безкоштовно для кандидатів."}
 
 
@@ -1727,7 +1729,7 @@ def main():
                        "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq_qa]})
         elif key == "contacts":
             office = ('\n  <section id="office" aria-labelledby="off-h"><h2 id="off-h" class="sr-only" style="position:absolute;left:-9999px">Офіс і телефон</h2><div class="kgrid">'
-                      '<div class="card"><h3>Офіс у Києві</h3><p>вул. Джона Маккейна, 7, офіс 169</p><p style="color:var(--muted)">Перед візитом радимо зателефонувати й домовитися про час.</p>'
+                      '<div class="card"><h3>Офіс у Києві</h3><p>вул. Джона Маккейна, 7, офіс 169</p><p><b>Пн–пт, 10:00–17:00</b></p><p style="color:var(--muted)">Перед візитом радимо зателефонувати й домовитися про час.</p>'
                       f'<p style="margin-top:14px"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Київ,+вулиця+Джона+Маккейна,+7" target="_blank" rel="noopener">Відкрити на мапі</a></p></div>'
                       '<div class="card"><h3>Телефон і месенджери</h3><p><a href="tel:+380660050060" data-ch="phone" style="font-weight:800;font-size:22px">+380 66 005 00 60</a></p>'
                       '<p style="color:var(--muted)">Telegram, Viber і WhatsApp — за цим самим номером. Пишіть, як вам зручніше.</p>'
