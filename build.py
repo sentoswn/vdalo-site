@@ -1509,7 +1509,11 @@ def main():
             ld.append(ORG)
         else:  # about
             prose = "".join(f"<h2>{esc(h)}</h2>" + "".join(f"<p>{esc(x)}</p>" for x in ps) for h, ps in SEC.ABOUT)
-            hero = phead(P) + f'\n  <section id="about" aria-label="Про компанію"><div class="prose">{prose}</div></section>\n'
+            hero = (phead(P) + f'\n  <section id="about" aria-label="Про компанію"><div class="prose">{prose}</div></section>\n'
+                    + '  <section id="about-qa" aria-labelledby="aq-h"><div class="sec-head"><div><h2 id="aq-h">Коротко про «Вдало»: питання й відповіді</h2></div></div><div class="faq">'
+                    + "".join(f"<details open><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in SEC.ABOUT_QA) + "</div></section>\n")
+            ld.append({"@context": "https://schema.org", "@type": "FAQPage",
+                       "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in SEC.ABOUT_QA]})
             blocks = sec("why", path) + sec("village") + sec("doroha")
             ld.append(ORG)
         t = region(tpl, "head", head(P["title"], P["desc"], path, ld, {"ids": [v["id"] for v in hot]}))
