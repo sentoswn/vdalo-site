@@ -859,12 +859,22 @@ def links_html(live, current=None):
     return '<div class="links">' + "".join(a) + "</div>"
 
 
+# статті, які людині потрібні до заявки, — на посадкових країн вони йдуть першими
+KEY_ARTICLES = {
+    "robota-v-polshchi": ["dokumenty-dlia-roboty-v-polshchi", "skilky-na-ruky-v-polshchi", "dohovir-doruchennia-chy-trudovyi", "zhytlo-vid-robotodavtsia"],
+    "robota-v-chekhii": ["dokumenty-dlia-roboty-v-chekhii", "skilky-na-ruky-v-chekhii", "dpp-dpc-v-chekhii", "medychne-strakhuvannia-v-chekhii"],
+    "robota-v-lytvi": ["dokumenty-dlia-roboty-v-lytvi", "skilky-na-ruky-v-lytvi", "trudovyi-dohovir-u-lytvi", "medychne-strakhuvannia-v-lytvi"],
+    "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni"],
+}
+
+
 def page_articles(slug, n=3):
-    """Статті для посадкової (slug "" — головна): ті, у полі pages яких є ця сторінка."""
+    """Статті для посадкової (slug "" — головна): ключові (KEY_ARTICLES), потім ті, у полі pages яких є ця сторінка."""
     own = [a for a in ARTICLES if slug in a.get("pages", ())]
     # спершу статті, для яких ця сторінка стоїть раніше в pages (головна тема), потім новіші
     own.sort(key=lambda a: (list(a["pages"]).index(slug), -ARTICLES.index(a)))
-    return own[:n]
+    key = [a for s in KEY_ARTICLES.get(slug, ()) for a in ARTICLES if a["slug"] == s]
+    return key + [a for a in own if a not in key][:n]
 
 
 def related_articles(a, n=3):
@@ -1335,6 +1345,19 @@ def stat_group(lst, cur_="PLN"):
             "net_lo": median([n[0] for n in nets]) if ok else None, "net_hi": median([n[1] for n in nets]) if ok else None}
 
 
+def stat_country(l):
+    """Країна поза Польщею з місячною оплатою: медіани, години, договір, житло; None, якщо даних замало."""
+    ms = [v for v in l if v["_rate"] and v["_rate"]["unit"] == "міс"]
+    if len(ms) < STAT_MIN or len({v["_rate"]["cur"] for v in ms}) > 1:
+        return None
+    cur_ = ms[0]["_rate"]["cur"]
+    nets = [v["net"] for v in ms if v.get("net") and v["net"][2] == "міс" and v["net"][3] == cur_]
+    hs = [hours(v) for v in l if hours(v)]
+    med = lambda xs: (median([x[0] for x in xs]), median([x[1] for x in xs])) if len(xs) >= STAT_MIN else None
+    return {"n": len(ms), "all": len(l), "cur": cur_, "gross": med([(v["_rate"]["min"], v["_rate"]["max"]) for v in ms]), "net": med(nets), "hours": med(hs),
+            "labor": sum(1 for v in l if contract_kind(v) == "labor"), "housing": sum(1 for v in l if v["_h"] and v["_h"][0] != "no")}
+
+
 def contract_kind(v):
     c = (v.get("contract") or "").strip()
     if re.search(r"zlecen|доручен|^UZ$", c, re.I):
@@ -1346,15 +1369,24 @@ def contract_kind(v):
 
 def stat_data(items):
     pl = [v for v in items if v["country"] == "Польща"]
-    D = {"date": TODAY.isoformat(), "n": len(items), "pl_n": len(pl), "pl": stat_group(pl), "countries": [], "kinds": [], "monthly": []}
+    D = {"date": TODAY.isoformat(), "n": len(items), "pl_n": len(pl), "pl": stat_group(pl), "countries": [], "kinds": [], "cities": [], "monthly": [], "abroad": []}
     match = {p["slug"]: p["match"] for p in PAGES}
     for slug, name in STAT_KINDS:
         g = stat_group([v for v in pl if match[slug](v)])
         if g:
             D["kinds"].append((slug, name, g))
+    for p in PAGES:  # міста, які мають свою посадкову (агломерація рахується так само, як на ній)
+        g = stat_group([v for v in pl if p["match"](v)]) if p.get("city") else None
+        if g:
+            D["cities"].append((p["slug"], p["city"], g))
+    D["cities"].sort(key=lambda x: -x[2]["n"])
     cs = {}
     for v in items:
         cs.setdefault(v["country"], []).append(v)
+    for c, l in sorted(cs.items(), key=lambda x: -len(x[1])):
+        g = stat_country(l) if c != "Польща" and len(l) >= STAT_MIN else None
+        if g:
+            D["abroad"].append((c, g))
     D["countries"] = [(c, len(l)) for c, l in sorted(cs.items(), key=lambda x: -len(x[1]))]
     for c, l in sorted(cs.items(), key=lambda x: -len(x[1])):
         ms = [v for v in l if v["_rate"] and (v["_rate"]["unit"] == "міс" or v["_rate"]["min"] >= 1000)]
@@ -1407,7 +1439,7 @@ def stat_csv(D):
         w = csv.writer(f)
         w.writerow(["date", "group", "vacancies", "unit", "currency", "gross_median", "gross_p10", "gross_p90", "net_low_median", "net_high_median"])
         r = lambda x: "" if x is None else round(x, 2)
-        for name, g in ([("Польща — усі погодинні", D["pl"])] if D["pl"] else []) + [("Польща — " + n, g) for _, n, g in D["kinds"]]:
+        for name, g in ([("Польща — усі погодинні", D["pl"])] if D["pl"] else []) + [("Польща — " + n, g) for _, n, g in D["kinds"] + D["cities"]]:
             w.writerow([D["date"], name, g["n"], "hour", "PLN", r(g["gross"]), r(g["p10"]), r(g["p90"]), r(g["net_lo"]), r(g["net_hi"])])
         for c, g in D["monthly"]:
             w.writerow([D["date"], c + " — оклад за місяць", g["n"], "month", g["cur"], r(g["gross"]), "", "", r(g["net_lo"]), r(g["net_hi"])])
@@ -1429,8 +1461,10 @@ def stat_page(items):
     tbl = lambda heads, rows: f'<div class="tbl{" fit" if len(heads) <= 3 else ""}"><table><tr>' + "".join(f"<th>{h}</th>" for h in heads) + "</tr>" + "".join(rows) + "</table></div>"
     hs, ho = D["house"], D["n"]
     with_h = hs["free"] + hs["paid"] + hs["given"]
+    prev = max(((k, x) for k, x in H.items() if k < D["date"][:7]), key=lambda kx: kx[0], default=None)  # останній знімок до цього місяця
     b = [f'<div class="callout"><b>Коротко.</b> <span>Медіанна ставка у відкритих вакансіях у Польщі з погодинною оплатою —</span> <b>{f2(pl["gross"])} PLN</b> <span>брутто за годину.</span> '
          + (f'<span>Медіана сум «на руки», які обіцяють роботодавці, —</span> <b>{span(pl["net_lo"], pl["net_hi"])} PLN</b> <span>за годину: сума залежить від віку, договору й поданих заяв.</span> ' if pl["net_lo"] else "")
+         + (f'<span>У попередньому знімку</span> (<b>{prev[0][5:]}.{prev[0][:4]}</b>) <span>медіана брутто була</span> <b>{f2(prev[1]["pl_gross_median"])} PLN</b>. ' if prev else "")
          + f'<span>Житло від роботодавця вказано в</span> <b>{pc(with_h, ho)}</b> <span>вакансій. Дата розрахунку:</span> <b>{date}</b>.</div>']
     b.append("<h2>Скільки платять українцям у Польщі: головні цифри</h2>")
     rows = [row("Вакансій із погодинною ставкою", pl["n"]), row("Медіанна ставка брутто, PLN за годину", f2(pl["gross"])),
@@ -1452,10 +1486,22 @@ def stat_page(items):
         b.append(tbl(["Вид роботи", "Вакансій", "Медіана брутто, PLN за годину", "Більшість вакансій, PLN за годину", "Медіана «на руки», PLN за годину"],
                      [row(f'<a href="/{s_}/">{esc(n)}</a>', g["n"], f2(g["gross"]), span(g["p10"], g["p90"]), span(g["net_lo"], g["net_hi"])) for s_, n, g in D["kinds"]]))
         b.append("<p>Одна вакансія може належати до двох видів — наприклад, водій навантажувача на складі, — тому сума рядків більша за загальну кількість.</p>")
+    if D["cities"]:
+        b.append("<h2>Ставки за містом у Польщі</h2>")
+        b.append(tbl(["Місто з передмістям", "Вакансій", "Медіана брутто, PLN за годину", "Більшість вакансій, PLN за годину", "Медіана «на руки», PLN за годину"],
+                     [row(f'<a href="/{s_}/">{esc(n)}</a>', g["n"], f2(g["gross"]), span(g["p10"], g["p90"]), span(g["net_lo"], g["net_hi"])) for s_, n, g in D["cities"]]))
+        b.append("<p>Показуємо лише міста, де зараз щонайменше 5 вакансій із погодинною ставкою. Коли вакансій мало, одна нова пропозиція помітно змінює медіану, тому порівнюйте ще й години та житло.</p>")
     if D["monthly"]:
         b.append("<h2>Вакансії з місячним окладом</h2>")
         b.append(tbl(["Країна", "Вакансій", "Медіана брутто за місяць", "Медіана «на руки» за місяць"],
                      [row(esc(c), g["n"], f'{r10(g["gross"])} {g["cur"]}', "—" if g["net_lo"] is None else f'{span(g["net_lo"], g["net_hi"], r10)} {g["cur"]}') for c, g in D["monthly"]]))
+    for c, g in D["abroad"]:
+        m2 = lambda t: f'{span(t[0], t[1], r10)} {g["cur"]}'
+        b.append(f"<h2>{esc(c)}: цифри відкритих вакансій</h2>")
+        b.append(tbl(["Показник", "Значення"], [row("Відкритих вакансій", g["all"]), row("Оклад брутто за місяць (медіана від і до)", m2(g["gross"]))]
+                     + ([row("«На руки» за місяць, як вказали роботодавці (медіана від і до)", m2(g["net"]))] if g["net"] else [])
+                     + ([row("Годин на місяць (медіана від і до)", span(g["hours"][0], g["hours"][1], lambda x: str(round(x))))] if g["hours"] else [])
+                     + [row("Вакансій із трудовим договором", g["labor"]), row("Вакансій із житлом", g["housing"])]))
     few = [(c, n) for c, n in D["countries"] if n < STAT_MIN]
     if few:
         b.append("<p><span>Країни, де відкритих вакансій зараз замало для статистики:</span> " + ", ".join(f"<span>{esc(c)}</span> ({n})" for c, n in few) + ".</p>")
@@ -1617,7 +1663,7 @@ def main():
         t = region(tpl, "head", head(*page_meta(p, s), path, [crumbs_ld(cr)] + ([lfaq_ld] if lfaq_ld else []), page))
         hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]) + page_nav(bool(lfaq)))
         t = region(t, "hero", "\n  " + crumbs(cr) + hero)
-        t = region(t, "vach", f"Вакансії: {p['label'] if p.get('city') else p['label'].lower() if not p.get('country') else p['h1'].lower()}")
+        t = region(t, "vach", f"Вакансії: {p['label'] if p.get('city') else p['label'].lower() if not p.get('country') else p['h1'][0].lower() + p['h1'][1:]}")
         t = region(t, "grid", grid_html(lst))
         t = region(t, "text", text_section(p["h1"], p["text"] + [common_par(s)], s, live, p["slug"], page_articles(p["slug"])))
         t = inner(t, sec("why") + sec("how"), lfaq)
