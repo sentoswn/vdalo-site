@@ -526,7 +526,7 @@ def facts_html(s):
         for k, ic, a, b in t) + "</div>"
 
 
-def common_par(s):
+def common_par(s, short=False):
     """Абзац із живими цифрами — робить кожну сторінку унікальною й актуальною."""
     p = []
     if s.get("uah"):
@@ -537,10 +537,10 @@ def common_par(s):
                  + (f", {rng(s['net'])} за годину на руки" if s.get("net") else "") + ".")
     elif s.get("rate"):
         p.append(f"Типова ставка — {rng(s['rate'])} за годину брутто" + (f", на руки зазвичай {rng(s['net'])} за годину" if s.get("net") else "") + ".")
-    if s["n"]:
+    if s["n"] and not short:  # short — на посадковій житло й договори вже є в таблиці «Коротко в цифрах»
         p.append(f"Житло пропонують у {s['housing']} {plural(s['housing'], 'вакансії', 'вакансіях', 'вакансіях')} з {s['n']}"
                  + (f", з них безкоштовне — у {s['free_housing']}" if s["free_housing"] else "") + ".")
-    if s["labor"] or s["zlec"]:
+    if (s["labor"] or s["zlec"]) and not short:
         p.append(f"Тип договору вказаний у кожній вакансії: трудовий договір — {s['labor']}, договір доручення (umowa zlecenie) — {s['zlec']}.")
     if s["cities"]:
         p.append("\n\nМіста й селища, де зараз є робота: " + ", ".join(s["cities"]) + ".")
@@ -859,12 +859,21 @@ def links_html(live, current=None):
     return '<div class="links">' + "".join(a) + "</div>"
 
 
-# статті, які людині потрібні до заявки, — на посадкових країн вони йдуть першими
+# статті, які людині потрібні до заявки, — на посадкових країн, професій і груп вони йдуть першими
 KEY_ARTICLES = {
     "robota-v-polshchi": ["dokumenty-dlia-roboty-v-polshchi", "skilky-na-ruky-v-polshchi", "dohovir-doruchennia-chy-trudovyi", "zhytlo-vid-robotodavtsia"],
     "robota-v-chekhii": ["dokumenty-dlia-roboty-v-chekhii", "skilky-na-ruky-v-chekhii", "dpp-dpc-v-chekhii", "medychne-strakhuvannia-v-chekhii"],
     "robota-v-lytvi": ["dokumenty-dlia-roboty-v-lytvi", "skilky-na-ruky-v-lytvi", "trudovyi-dohovir-u-lytvi", "medychne-strakhuvannia-v-lytvi"],
     "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni"],
+    # професії й групи: спершу стаття саме про цю роботу, потім гроші, документи, умови
+    "robota-na-skladi": ["robota-na-skladi-v-polshchi", "skilky-na-ruky-v-polshchi", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
+    "robota-na-vyrobnytstvi": ["robota-v-polshchi-bez-znannia-movy", "robota-na-vyrobnytstvi-v-chekhii", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
+    "robota-na-kharchovomu-vyrobnytstvi": ["sanitarna-knyzhka-v-polshchi", "robota-v-polshchi-bez-znannia-movy", "skilky-na-ruky-v-polshchi", "nichna-zmina-ta-nadhodyny"],
+    "vodii-navantazhuvacha": ["udt-vodii-navantazhuvacha", "obmin-vodiiskykh-prav-u-polshchi", "robota-na-skladi-v-polshchi", "skilky-na-ruky-v-polshchi"],
+    "robota-dlia-zhinok": ["robota-dlia-zhinok-50", "dokumenty-dlia-roboty-v-polshchi", "skilky-na-ruky-v-polshchi", "800-plus-dlia-ukraintsiv-2026"],
+    "robota-dlia-cholovikiv": ["vyizd-cholovikiv-18-22-na-robotu", "dokumenty-dlia-roboty-v-polshchi", "robota-na-budivnytstvi-v-polshchi", "udt-vodii-navantazhuvacha"],
+    "robota-dlia-par": ["robota-dlia-par-za-kordonom", "zhytlo-vid-robotodavtsia", "umova-naimu-zhytla-v-polshchi", "skilky-na-ruky-v-polshchi"],
+    "robota-v-polshchi-dlia-studentiv": ["robota-dlia-studentiv-do-26", "skilky-na-ruky-v-polshchi", "dohovir-doruchennia-chy-trudovyi", "dokumenty-dlia-roboty-v-polshchi"],
 }
 
 
@@ -923,10 +932,10 @@ def h1_block(h1, lead):
     return f"\n      <h1>{esc(h1)}</h1>\n      <p class=\"lead\">{esc(lead)}</p>\n      "
 
 
-def page_nav(has_faq):
+def page_nav(has_faq, has_nums=False):
     """Навігація «На сторінці» для посадкових: якорі на вакансії, умови (текст), як це працює, FAQ і заявку.
     Один рядок-чипи під lead (на телефоні — горизонтальна прокрутка), тож не дублює колонку вакансій."""
-    items = [("vacancies", "Вакансії"), ("umovy", "Умови й поради"), ("how", "Як це працює")]
+    items = [("vacancies", "Вакансії")] + ([("tsyfry", "Цифри")] if has_nums else []) + [("umovy", "Умови й поради"), ("how", "Як це працює")]
     if has_faq:
         items.append(("faq", "Часті питання"))
     items.append(("apply", "Залишити заявку"))
@@ -1358,6 +1367,58 @@ def stat_country(l):
             "labor": sum(1 for v in l if contract_kind(v) == "labor"), "housing": sum(1 for v in l if v["_h"] and v["_h"][0] != "no")}
 
 
+def land_numbers(p, lst):
+    """Блок «Коротко в цифрах» на посадковій: показники за всіма її вакансіями + таблиця всіх вакансій.
+    Рахуємо так само, як на /statystyka/: нижня межа ставки, медіани — лише від STAT_MIN вакансій."""
+    if not lst:
+        return ""
+    n, date = len(lst), TODAY.strftime("%d.%m.%Y")
+    f2 = lambda x: f"{x:.2f}".replace(".", ",")
+    r10 = lambda x: fmt(round(x / 10) * 10)
+    span = lambda a, b, f=f2: f(a) if f(a) == f(b) else f"{f(a)}–{f(b)}"
+    row = lambda *c: "<tr>" + "".join(f"<td>{x}</td>" for x in c) + "</tr>"
+    rows = [row("Відкритих вакансій", n)]
+    g = stat_group([v for v in lst if v["country"] == "Польща"])
+    abroad = stat_country(lst) if p.get("country") and p["country"] != "Польща" else None
+    if g:
+        mix = any(v["country"] != "Польща" for v in lst)  # на змішаних сторінках уточнюємо, що медіана — лише за польськими вакансіями
+        rows.append(row("Медіанна ставка у вакансіях у Польщі, брутто за годину" if mix else "Медіанна ставка, брутто за годину", f'{f2(g["gross"])} PLN'))
+        rows.append(row("Ставка у більшості вакансій у Польщі, брутто за годину" if mix else "Ставка у більшості вакансій, брутто за годину", f'{span(g["p10"], g["p90"])} PLN'))
+        if g["net_lo"]:
+            rows.append(row("Медіана «на руки» за годину, як вказали роботодавці", f'{span(g["net_lo"], g["net_hi"])} PLN'))
+    if abroad:
+        rows.append(row("Оклад брутто за місяць (медіана від і до)", f'{span(*abroad["gross"], r10)} {abroad["cur"]}'))
+        if abroad["net"]:
+            rows.append(row("«На руки» за місяць, як вказали роботодавці (медіана від і до)", f'{span(*abroad["net"], r10)} {abroad["cur"]}'))
+    hs = [hours(v) for v in lst if hours(v)]
+    if len(hs) >= STAT_MIN:
+        rows.append(row("Годин на місяць (медіана від і до)", span(median([h[0] for h in hs]), median([h[1] for h in hs]), lambda x: str(round(x)))))
+    given = sum(1 for v in lst if v["_h"] and v["_h"][0] != "no")
+    free = sum(1 for v in lst if v["_h"] and v["_h"][1] == "Житло безкоштовне")
+    rows.append(row("Вакансій із житлом", given))
+    if free:
+        rows.append(row("З них житло безкоштовне", free))
+    ck = [contract_kind(v) for v in lst]
+    rows += [row(t, ck.count(k)) for t, k in (("Договір доручення (umowa zlecenie)", "zlec"), ("Трудовий договір", "labor"), ("Тип договору не вказано", "none")) if ck.count(k)]
+    few = "" if g or abroad else "<p>Вакансій зі ставкою тут замало, щоб рахувати медіану, — дивіться умови кожної в таблиці нижче.</p>"
+    lines = []
+    for v in sort_list(lst):
+        r_, net, h = v["_rate"], v.get("net"), v["_h"]
+        u = lambda x: "/год" if x == "год" else "/міс"
+        unit = "міс" if r_ and r_["min"] >= 1000 else r_["unit"] if r_ else ""  # місячний оклад, помилково підписаний «за годину»
+        gross = f'{fmt_r(r_["min"])}{"–" + fmt_r(r_["max"]) if r_["max"] != r_["min"] else ""} {r_["cur"]}{u(unit)}' if r_ else "—"
+        nett = f'{fmt_r(net[0])}{"–" + fmt_r(net[1]) if net[1] != net[0] else ""} {net[3]}{u(net[2])}' if net else "—"
+        lines.append(row(f'<a href="{vurl(v)}">{esc(v["title"])}</a>', esc(v.get("city") or v["country"]), gross, nett, esc(h[1]) if h else "—", {"zlec": "Договір доручення", "labor": "Трудовий договір", "none": "—"}[contract_kind(v)]))
+    table = ('<div class="tbl wide"><table><tr>' + "".join(f"<th>{x}</th>" for x in ("Вакансія", "Місто", "Брутто", "На руки", "Житло", "Договір")) + "</tr>" + "".join(lines) + "</table></div>")
+    return ('\n  <section id="tsyfry" aria-labelledby="num-h"><div class="seo art">'
+            f'<h2 id="num-h" style="margin-top:0"><span>Коротко в цифрах:</span> <span>{esc(p["label"])}</span></h2>'
+            f'<p><span>Рахуємо за всіма вакансіями цієї сторінки. Дата розрахунку:</span> <b>{date}</b>.</p>'
+            f'<div class="tbl fit"><table><tr><th>Показник</th><th>Значення</th></tr>{"".join(rows)}</table></div>{few}'
+            f'<details{" open" if n <= 8 else ""}><summary><span><span>Усі вакансії цієї сторінки таблицею</span> ({n})</span></summary>{table}</details>'
+            '<p>«На руки» — суми, які вказали роботодавці: вони залежать від віку, договору й податкових заяв. <a href="/statystyka/">Як ми рахуємо й більше даних</a></p>'
+            "</div></section>\n  ")
+
+
 def contract_kind(v):
     c = (v.get("contract") or "").strip()
     if re.search(r"zlecen|доручен|^UZ$", c, re.I):
@@ -1661,11 +1722,11 @@ def main():
             page = {"who": p["who"]}
         lfaq, lfaq_ld = landing_faq(p)
         t = region(tpl, "head", head(*page_meta(p, s), path, [crumbs_ld(cr)] + ([lfaq_ld] if lfaq_ld else []), page))
-        hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]) + page_nav(bool(lfaq)))
+        hero = region(hero_tpl, "h1", h1_block(p["h1"], p["lead"]) + page_nav(bool(lfaq), bool(lst)))
         t = region(t, "hero", "\n  " + crumbs(cr) + hero)
         t = region(t, "vach", f"Вакансії: {p['label'] if p.get('city') else p['label'].lower() if not p.get('country') else p['h1'][0].lower() + p['h1'][1:]}")
         t = region(t, "grid", grid_html(lst))
-        t = region(t, "text", text_section(p["h1"], p["text"] + [common_par(s)], s, live, p["slug"], page_articles(p["slug"])))
+        t = region(t, "text", land_numbers(p, lst) + text_section(p["h1"], p["text"] + [common_par(s, True)], s, live, p["slug"], page_articles(p["slug"])))
         t = inner(t, sec("why") + sec("how"), lfaq)
         write(path, t)
         sitemap.append((path, TODAY.isoformat(), "daily", "0.9"))

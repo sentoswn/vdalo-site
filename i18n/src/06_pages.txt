@@ -159,3 +159,17 @@ Telegram, Viber і WhatsApp — за цим самим номером. Пиші�
 медіана брутто була ¦ медиана брутто была ¦ the gross median was ¦ mediana brutto wynosiła
 Чехія: цифри відкритих вакансій ¦ Чехия: цифры открытых вакансий ¦ Czechia: open jobs in figures ¦ Czechy: otwarte oferty w liczbach
 Словаччина: цифри відкритих вакансій ¦ Словакия: цифры открытых вакансий ¦ Slovakia: open jobs in figures ¦ Słowacja: otwarte oferty w liczbach
+# Посадкові: блок «Коротко в цифрах»
+Коротко в цифрах: ¦ Коротко в цифрах: ¦ Key figures: ¦ W skrócie w liczbach:
+Цифри ¦ Цифры ¦ Figures ¦ Liczby
+Рахуємо за всіма вакансіями цієї сторінки. Дата розрахунку: ¦ Считаем по всем вакансиям этой страницы. Дата расчёта: ¦ Calculated from all jobs on this page. Date of calculation: ¦ Liczymy na podstawie wszystkich ofert z tej strony. Data obliczenia:
+Медіанна ставка у вакансіях у Польщі, брутто за годину ¦ Медианная ставка в вакансиях в Польше, брутто в час ¦ Median rate in jobs in Poland, gross per hour ¦ Mediana stawki w ofertach w Polsce, brutto za godzinę
+Медіанна ставка, брутто за годину ¦ Медианная ставка, брутто в час ¦ Median rate, gross per hour ¦ Mediana stawki, brutto za godzinę
+Ставка у більшості вакансій, брутто за годину ¦ Ставка в большинстве вакансий, брутто в час ¦ Rate in most jobs, gross per hour ¦ Stawka w większości ofert, brutto za godzinę
+Ставка у більшості вакансій у Польщі, брутто за годину ¦ Ставка в большинстве вакансий в Польше, брутто в час ¦ Rate in most jobs in Poland, gross per hour ¦ Stawka w większości ofert w Polsce, brutto za godzinę
+Медіана «на руки» за годину, як вказали роботодавці ¦ Медиана «на руки» в час, как указали работодатели ¦ Median take-home per hour, as stated by employers ¦ Mediana „na rękę” za godzinę, według pracodawców
+З них житло безкоштовне ¦ Из них жильё бесплатное ¦ Of these, housing is free ¦ W tym zakwaterowanie bezpłatne
+Усі вакансії цієї сторінки таблицею ¦ Все вакансии этой страницы таблицей ¦ All jobs on this page in a table ¦ Wszystkie oferty z tej strony w tabeli
+Вакансій зі ставкою тут замало, щоб рахувати медіану, — дивіться умови кожної в таблиці нижче. ¦ Вакансий со ставкой здесь слишком мало, чтобы считать медиану, — смотрите условия каждой в таблице ниже. ¦ There are too few jobs with a stated rate here to calculate a median, so see the terms of each one in the table below. ¦ Ofert ze stawką jest tu za mało, by liczyć medianę, — warunki każdej znajdziesz w tabeli poniżej.
+«На руки» — суми, які вказали роботодавці: вони залежать від віку, договору й податкових заяв. ¦ «На руки» — суммы, которые указали работодатели: они зависят от возраста, договора и налоговых заявлений. ¦ Take-home amounts are those stated by employers: they depend on age, contract and tax forms. ¦ „Na rękę” to kwoty podane przez pracodawców: zależą od wieku, umowy i oświadczeń podatkowych.
+Як ми рахуємо й більше даних ¦ Как мы считаем и больше данных ¦ How we calculate this, and more data ¦ Jak liczymy i więcej danych
