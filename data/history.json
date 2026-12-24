@@ -1,10 +1,10 @@
 {
  "2026-12": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "pl_gross_median": 32.3,
-  "pl_hourly_vacancies": 117,
+  "pl_hourly_vacancies": 111,
   "pl_net_high_median": 26.08,
-  "pl_net_low_median": 23.62,
-  "vacancies": 134
+  "pl_net_low_median": 23.83,
+  "vacancies": 128
  }
 }
