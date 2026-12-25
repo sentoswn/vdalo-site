@@ -8419,6 +8419,11 @@
 "pl": "Pakowanie produktów i prosta praca na linii produkcyjnej.",
 "ru": "Упаковка продукции и простые работы на производственной линии."
 },
+"Пакування страв для кейтерингу": {
+"en": "Packaging of dishes for catering",
+"pl": "Pakowanie naczyń dla cateringu",
+"ru": "Упаковка блюд для кейтеринга"
+},
 "Пакування та розбирання на курячому заводі": {
 "en": "Packaging and disassembly at the chicken plant",
 "pl": "Pakowanie i demontaż w zakładzie drobiarskim",
@@ -9449,6 +9454,11 @@
 "pl": "Pomocnik tapicera w firmie meblarskiej",
 "ru": "Помощник тапицера на мебельное предприятие"
 },
+"Пон-Нд один день вихідний , плаваючий, Денна зміна, 05:00 - 13:00 , може бути до 15 або 17:00 в залежності від замовлень": {
+"en": "Mon-Sun, one day off, floating, Day shift, 05:00 - 13:00, can be until 15:00 or 17:00 depending on orders",
+"pl": "pon-niedziela, jeden dzień wolny, pływający, zmiana dzienna, 05:00 - 13:00, może być do 15:00 lub 17:00 w zależności od zamówień",
+"ru": "Пон-Вс один день выходной, плавающий, Дневная смена, 05:00 - 13:00, может быть до 15 или 17:00 в зависимости от заказов."
+},
 "Понад 20 років виробляє дерев’яні меблі та комплектуючі, зокрема для IKEA.": {
 "en": "For more than 20 years, he has been producing wooden furniture and components, in particular for IKEA.",
 "pl": "Od ponad 20 lat zajmuje się produkcją mebli i komponentów drewnianych, w szczególności dla IKEA.",
@@ -9518,6 +9528,11 @@
 "en": "Near the place of residence there are public transport stops and a wide network is available…",
 "pl": "W pobliżu miejsca zamieszkania znajdują się przystanki komunikacji miejskiej, dostępna jest szeroka sieć…",
 "ru": "Рядом с местом жительства есть остановки общественного транспорта и доступная широкая сеть."
+},
+"Порційне фасування страв, Зважування готової продукції, Стикерування готової продукції, Пакування у коробки, Складати в пластикову коробочку, яка відразу стоїть на вагах, необхідну кількість інгрідієнтів по рецепту (помідор, листя салату, огірок, оливки, сухарики ) накрити пластиковою кришкою і помістити в картону упаковку з логотипом і поставити на лінію, Прибирати на підприємстві, Може бути робота на кухні (помічник на кухні та мийка посуду )": {
+"en": "Portion packaging of dishes, Weighing of finished products, Labeling of finished products, Packing in boxes, Put in a plastic box that immediately stands on the scale, the required amount of ingredients according to the recipe (tomatoes, lettuce leaves, cucumbers, olives, croutons), cover with a plastic lid and place in a cardboard package with a logo and put on the line, Cleaning at the enterprise, There may be work in the kitchen (kitchen assistant and dishwasher dishes)",
+"pl": "Porcjowanie potraw, Ważenie wyrobów gotowych, Oznakowanie wyrobów gotowych, Pakowanie w pudełka, Do plastikowego pudełka, które od razu stoi na wadze, należy włożyć wymaganą ilość składników zgodnie z przepisem (pomidory, liście sałaty, ogórki, oliwki, grzanki), przykryć plastikowym wieczkiem i umieścić w kartonowym opakowaniu z logo i odłożyć na sznurek, Sprzątanie w przedsiębiorstwie, Możliwość pracy w kuchni (pomoc kuchenna i naczynia do zmywarki)",
+"ru": "Порционная фасовка блюд, взвешивание готовой продукции, стикерование готовой продукции, упаковка в коробки, складывать в пластиковую коробочку, которая сразу стоит на весах, необходимое количество ингредиентов по рецепту (помидор, листья салата, огурец, оливки, сухарики) накрыть пластиковой крышкой и поместить в картофель. на предприятии, Может быть работа на кухне (помощник на кухне и мойка посуды)"
 },
 "Посадка плюща та інших рослин, Засипання декоративною корою, Висадка та пересадка дерев, Заміна дерев, які не прижилися, Укладання спеціальної сітки, її закріплення та засипання ґрунтом, Роботи, пов’язані з благоустроєм та наведенням порядку на території": {
 "en": "Planting ivy and other plants, Backfilling with decorative bark, Planting and transplanting trees, Replacing trees that have not taken root, Laying a special net, fixing it and filling it with soil, Works related to beautification and bringing order to the territory",
@@ -14393,6 +14408,11 @@
 "pl": "Praca w magazynie logistycznym przy zwrocie towaru (odzież, pościel, artykuły gospodarstwa domowego).",
 "ru": "Работа на логистическом складе на ретраке с товарами (одежда, постельное белье, товары для дома)."
 },
+"Робота на лінії в цеху +9+10°С, Перерва 20 хвилин": {
+"en": "Work on the line in the shop +9+10°С, Break 20 minutes",
+"pl": "Praca na linii w sklepie +9+10°С, przerwa 20 minut",
+"ru": "Работа на линии в цехе +9+10°С, Перерыв 20 минут"
+},
 "Робота на лінії з виготовлення диванів та подушок до них, Склеювання картону гарячим клеєм, Пакування товару (подушок) у картон, Наклеювання наліпок та позначок для доставки, Оббивка подушок тканиною, Обклеювання дерев'яних елементів поролоном (холодним клеєм)": {
 "en": "Work on the production line of sofas and their cushions, Gluing of cardboard with hot glue, Packaging of goods (cushions) in cardboard, Sticking of stickers and marks for delivery, Upholstery of cushions with fabric, Pasting of wooden elements with foam rubber (cold glue)",
 "pl": "Prace na linii produkcyjnej sof i ich poduszek, Klejenie tektury klejem na gorąco, Pakowanie towarów (poduszek) w tekturę, Naklejanie naklejek i oznaczeń dostawczych, Tapicerowanie poduszek tkaniną, Klejenie elementów drewnianych pianką gumową (klej na zimno)",
@@ -16352,6 +16372,11 @@
 "en": "Good physical condition, Understanding of the Polish language (A2-B1)",
 "pl": "Dobra kondycja fizyczna, Znajomość języka polskiego (A2-B1)",
 "ru": "Хорошая физическая форма, Понимание польского языка (A2-B1)"
+},
+"Хороша фізична форма, зір, мануальні навички, Розуміння польської мови і можливість читати": {
+"en": "Good physical condition, eyesight, manual skills, understanding of the Polish language and the ability to read",
+"pl": "Dobra kondycja fizyczna, wzrok, zdolności manualne, znajomość języka polskiego i umiejętność czytania",
+"ru": "Хорошая физическая форма, зрение, мануальные навыки, Понимание польского языка и возможность читать"
 },
 "Хороший зір (обов'язково). Готовність до фізичної та позмінної роботи. Націленість на довгострокову співпрацю.": {
 "en": "Good eyesight (required). Willingness for physical and shift work. Focus on long-term cooperation.",
