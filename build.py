@@ -263,7 +263,7 @@ def card_facts(v):
         k, txt = v["_h"]
         t.append(f'<li class="{"ok" if k == "ok" else ""}"><svg class="i"><use href="#i-home"/></svg>{esc(txt)}</li>')
     if v.get("own"):
-        t.append('<li class="ok"><svg class="i"><use href="#i-piggy"/></svg>Доплата за своє житло</li>')
+        t.append('<li class="ok"><svg class="i"><use href="#i-piggy"/></svg>Доплата, якщо живете окремо</li>')
     if v["_c"]:
         t.append(f'<li class="{"ok" if v["_c"]["ok"] else ""}"><svg class="i"><use href="#i-doc"/></svg>{esc(v["_c"]["short"])}</li>')
     if v["_next"]:
@@ -285,6 +285,8 @@ def card_facts(v):
 
 def enrich(v):
     v["id"] = str(v["id"])
+    if re.match(r"\s*(?:немає|нема|ні\b|без доплат)", v.get("own") or "", re.I):  # «Немає доплат» — не показуємо як доплату (те саме правило — в index.html)
+        v["own"] = None
     # польська мова: ручна позначка або явна вимога у тексті (рівень B1/B2, «знання польської мови»)
     if not v.get("lang") and re.search(r"знання польськ\w* мов|польськ\w* мов\w*[^.;]{0,20}(?:на рівні|рівень)\s*[AB][12]", v.get("req") or "", re.I) and not re.search(r"без[^.;]{0,30}польськ|польськ\w* мов\w*[^.;,]{0,25}(?:буде перевагою|перевага|бажан|не обов|не є обов|не потрібн|не вимага)|(?:бажан|перевагою|перевага)[^.;]{0,25}польськ", v.get("req") or "", re.I):
         v["lang"] = "pl"
@@ -1327,6 +1329,10 @@ STAT_PATH = "/statystyka/"
 STAT_MIN = 5  # групи, менші за це число вакансій, не показуємо
 STAT_KINDS = [("robota-na-skladi", "Склад і логістика"), ("robota-na-vyrobnytstvi", "Заводи й виробництво"),
               ("robota-na-kharchovomu-vyrobnytstvi", "М’ясне й рибне виробництво"), ("vodii-navantazhuvacha", "Водій навантажувача")]
+# Офіційна мінімальна зарплата брутто за місяць; джерела — у статтях minimalna-zarplata-… (Dz.U., socmin.lrv.lt, mpsv.gov.cz, employment.gov.sk). Новий рік — додати
+MIN_MONTH = {"Польща": ("PLN", {2026: 4806, 2027: 4950}), "Литва": ("EUR", {2026: 1153, 2027: 1245}),
+             "Чехія": ("CZK", {2026: 22400, 2027: 24900}), "Словаччина": ("EUR", {2026: 915, 2027: 972})}
+MIN_ARTICLE = {"Польща": "minimalna-zarplata-v-polshchi-2027"}
 MIN_HOUR_PL = {2026: 31.40, 2027: 32.30}  # Польща, мінімальна погодинна ставка (Dz.U.); новий рік — додати
 
 
@@ -1390,6 +1396,15 @@ def land_numbers(p, lst):
         rows.append(row("Оклад брутто за місяць (медіана від і до)", f'{span(*abroad["gross"], r10)} {abroad["cur"]}'))
         if abroad["net"]:
             rows.append(row("«На руки» за місяць, як вказали роботодавці (медіана від і до)", f'{span(*abroad["net"], r10)} {abroad["cur"]}'))
+    mm = MIN_MONTH.get(p.get("country"))
+    if mm:
+        for y in (TODAY.year, TODAY.year + 1):
+            if y in mm[1]:
+                rows.append(row(f"<span>Мінімальна зарплата за законом, брутто за місяць:</span> <b>{y}</b>", f"{fmt(mm[1][y])} {mm[0]}"))
+        ms = [v["_rate"]["min"] for v in lst if v["_rate"] and v["_rate"]["cur"] == mm[0] and v["_rate"]["min"] >= 0.5 * min(mm[1].values())]
+        last = max(mm[1])
+        if p["country"] != "Польща" and ms:  # у Польщі ставки погодинні — порівняння з мінімумом є на /statystyka/
+            rows.append(row(f"<span>Вакансій, де оклад брутто не нижчий за мінімум</span> <b>{last}</b>", f"{sum(1 for x in ms if x >= mm[1][last])} / {len(ms)}"))
     hs = [hours(v) for v in lst if hours(v)]
     if len(hs) >= STAT_MIN:
         rows.append(row("Годин на місяць (медіана від і до)", span(median([h[0] for h in hs]), median([h[1] for h in hs]), lambda x: str(round(x)))))
@@ -1400,6 +1415,7 @@ def land_numbers(p, lst):
         rows.append(row("З них житло безкоштовне", free))
     ck = [contract_kind(v) for v in lst]
     rows += [row(t, ck.count(k)) for t, k in (("Договір доручення (umowa zlecenie)", "zlec"), ("Трудовий договір", "labor"), ("Тип договору не вказано", "none")) if ck.count(k)]
+    low = "<p>Якщо нижня межа окладу менша за новий мінімум, запитайте менеджера, якою буде ставка з 1 січня.</p>" if mm and p["country"] != "Польща" and ms and last > TODAY.year and min(ms) < mm[1][last] else ""
     few = "" if g or abroad else "<p>Вакансій зі ставкою тут замало, щоб рахувати медіану, — дивіться умови кожної в таблиці нижче.</p>"
     lines = []
     for v in sort_list(lst):
@@ -1413,9 +1429,10 @@ def land_numbers(p, lst):
     return ('\n  <section id="tsyfry" aria-labelledby="num-h"><div class="seo art">'
             f'<h2 id="num-h" style="margin-top:0"><span>Коротко в цифрах:</span> <span>{esc(p["label"])}</span></h2>'
             f'<p><span>Рахуємо за всіма вакансіями цієї сторінки. Дата розрахунку:</span> <b>{date}</b>.</p>'
-            f'<div class="tbl fit"><table><tr><th>Показник</th><th>Значення</th></tr>{"".join(rows)}</table></div>{few}'
+            f'<div class="tbl fit"><table><tr><th>Показник</th><th>Значення</th></tr>{"".join(rows)}</table></div>{low}{few}'
             f'<details{" open" if n <= 8 else ""}><summary><span><span>Усі вакансії цієї сторінки таблицею</span> ({n})</span></summary>{table}</details>'
             '<p>«На руки» — суми, які вказали роботодавці: вони залежать від віку, договору й податкових заяв. <a href="/statystyka/">Як ми рахуємо й більше даних</a></p>'
+            + (f'<p>Звідки мінімальна зарплата й скільки це на руки — у статті <a href="/statti/{MIN_ARTICLE.get(p["country"], "minimalna-zarplata-lytva-chekhiia-slovachchyna")}/">{"мінімальна зарплата в Польщі у 2027 році" if p["country"] == "Польща" else "мінімальна зарплата в Литві, Чехії й Словаччині"}</a>.</p>' if mm else "") +
             "</div></section>\n  ")
 
 
