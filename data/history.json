@@ -2,9 +2,9 @@
  "2026-12": {
   "date": "2026-12-25",
   "pl_gross_median": 32.3,
-  "pl_hourly_vacancies": 111,
+  "pl_hourly_vacancies": 112,
   "pl_net_high_median": 26.08,
-  "pl_net_low_median": 23.83,
-  "vacancies": 128
+  "pl_net_low_median": 23.725,
+  "vacancies": 129
  }
 }
