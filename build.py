@@ -896,6 +896,48 @@ def related_articles(a, n=3):
     return sorted(rest, key=score)[:n]
 
 
+# статті про вузьку професію: вакансії добираємо за назвою (slug → шаблон)
+ARTICLE_VAC_RX = {"robota-na-budivnytstvi-v-polshchi": r"будів|будма|зварюв|зварник|електрик|електромонт|маляр|монтер"}
+ARTICLE_COUNTRY = {"polshcha": "Польща", "chekhiia": "Чехія", "lytva": "Литва", "slovachchyna": "Словаччина"}
+
+
+def article_vacs(a, items, live, n=4):
+    """До n вакансій за темою статті + заголовок і посилання на решту: (список, h2, (адреса, підпис)).
+    Країна статті — завжди; професія чи група — якщо посадкова стоїть у pages першою. Одна компанія — одна картка."""
+    country = ARTICLE_COUNTRY.get(article_group(a))
+    pages = {p["slug"]: (p, lst) for p, lst in live}
+    first = (a.get("pages") or [""])[0]
+    if first not in pages or (country and pages[first][0].get("country") not in (None, country)):
+        first = next((p["slug"] for p, _ in live if country and p.get("country") == country), "")
+    pool = pages[first][1] if first else items
+    if country:
+        pool = [v for v in pool if v["country"] == country]
+    rx_ = ARTICLE_VAC_RX.get(a["slug"])
+    if rx_:
+        pool = [v for v in pool if re.search(rx_, v["title"].lower())] or pool
+    out, rest, seen = [], [], set()
+    for v in sort_list(pool):
+        co = (v.get("company") or v["id"]).lower()
+        (rest if co in seen else out).append(v)
+        seen.add(co)
+    out = (out + rest)[:n]
+    if not out:  # у країні статті зараз немає вакансій — показуємо гарячі без прив’язки до теми
+        return sort_list(items)[:n], "Вакансії, відкриті зараз", ("/#vacancies", "Усі вакансії")
+    if first:
+        return out, "Вакансії за темою статті", (f"/{first}/", pages[first][0]["label"])
+    return out, "Вакансії, відкриті зараз", ("/#vacancies", "Усі вакансії")
+
+
+def article_foot(a, live):
+    """Підвал сторінки статті: напрямки, статті того самого розділу й сторінки компанії (повний список статей — на /statti/)."""
+    near = related_articles(a, len(ARTICLES))
+    near = [x for x in near if article_group(x) == article_group(a)][3:9]
+    arts = '<div class="links" style="margin-top:6px">' + "".join(f'<a href="/statti/{x["slug"]}/">{esc(x["h1"])}</a>' for x in near) + '<a href="/statti/">Усі статті</a><a href="/statystyka/">Статистика ставок у вакансіях</a></div>'
+    sec = '<b style="display:block;margin-top:16px">Про компанію</b><div class="links" style="margin-top:6px">' + "".join(f'<a href="{SEC.PAGES[k]["path"]}">{esc(SEC.PAGES[k]["label"])}</a>' for k in SEC.ORDER + ["privacy"]) + "</div>"
+    return ('\n  <div class="flinks"><b>Робота за кордоном</b>' + links_html(live).replace('class="links"', 'class="links" style="margin-top:6px"')
+            + '<b style="display:block;margin-top:16px">Ще за цією темою</b>' + arts + sec + "</div>\n  ")
+
+
 def text_section(h2, paras, s, live, current, arts=()):
     body = "".join(f"<p>{esc(q.strip())}</p>" for p in paras if p for q in p.split("\n\n") if q.strip())
     fx = facts_html(s) if s else ""
@@ -1779,12 +1821,15 @@ def main():
     for a in ARTICLES:
         path = f"/statti/{a['slug']}/"
         cr = [("Головна", "/"), ("Статті", "/statti/"), (a["h1"], path)]
+        avs, ah2, amore = article_vacs(a, items, live)
         lds = [article_ld(a, path), crumbs_ld(cr)] + [x for x in [article_faq_ld(a)] if x]
-        t = region(tpl, "head", head(a["title"], a["desc"], path, lds, {"ids": [v["id"] for v in hot]}))
-        t = region(t, "hero", "\n  " + article_page(a))
-        t = region(t, "vach", "Вакансії, відкриті зараз")
-        t = region(t, "grid", grid_html(hot))
-        t = region(t, "text", text_section("Напрямки", [], None, live, None))
+        t = region(tpl, "head", head(a["title"], a["desc"], path, lds, {"ids": [v["id"] for v in avs]}))
+        t = region(t, "hero", "\n  " + article_page(a) + "<style>#cos,#fbar,.fmeta{display:none!important}@media(min-width:1000px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>  ")
+        t = region(t, "vach", ah2)
+        t = region(t, "grid", grid_html(avs, 4))
+        t = region(t, "vacmore", f'<div class="more"><a class="btn ghost" href="{amore[0]}">{esc(amore[1])}</a></div>')
+        t = region(t, "text", "")
+        t = region(t, "foot", article_foot(a, live))
         t = inner(t)
         write(path, t)
         sitemap.append((path, "-".join(reversed(a["updated"].split("."))), "monthly", "0.6"))
