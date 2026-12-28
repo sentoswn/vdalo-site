@@ -901,6 +901,15 @@ ARTICLE_VAC_RX = {"robota-na-budivnytstvi-v-polshchi": r"будів|будма|�
 ARTICLE_COUNTRY = {"polshcha": "Польща", "chekhiia": "Чехія", "lytva": "Литва", "slovachchyna": "Словаччина"}
 
 
+# поле "vac" статті: умови вакансій, про які в ній ідеться (ключ → фільтр і заголовок блоку)
+ARTICLE_VAC_KINDS = {
+    "labor": (lambda v: contract_kind(v) == "labor", "Вакансії з трудовим договором"),
+    "zlec": (lambda v: contract_kind(v) == "zlec", "Вакансії за договором доручення"),
+    "temp": (lambda v: re.search(r"tymczas|тимчас", v.get("contract") or "", re.I), "Вакансії з тимчасовим трудовим договором"),
+    "night": (lambda v: v.get("night") == "Так" and contract_kind(v) == "labor", "Вакансії з нічними змінами й трудовим договором"),
+}
+
+
 def article_vacs(a, items, live, n=4):
     """До n вакансій за темою статті + заголовок і посилання на решту: (список, h2, (адреса, підпис)).
     Країна статті — завжди; професія чи група — якщо посадкова стоїть у pages першою. Одна компанія — одна картка."""
@@ -915,6 +924,14 @@ def article_vacs(a, items, live, n=4):
     rx_ = ARTICLE_VAC_RX.get(a["slug"])
     if rx_:
         pool = [v for v in pool if re.search(rx_, v["title"].lower())] or pool
+    title = "Вакансії за темою статті"
+    if a.get("vac"):  # спершу на посадковій статті, потім по всій країні; менше двох — без фільтра
+        ok, h2 = ARTICLE_VAC_KINDS[a["vac"]]
+        fit = [v for v in pool if ok(v)]
+        if len(fit) < 2:
+            fit = [v for v in items if ok(v) and (not country or v["country"] == country)]
+        if len(fit) >= 2:
+            pool, title = fit, h2
     out, rest, seen = [], [], set()
     for v in sort_list(pool):
         co = (v.get("company") or v["id"]).lower()
@@ -924,7 +941,7 @@ def article_vacs(a, items, live, n=4):
     if not out:  # у країні статті зараз немає вакансій — показуємо гарячі без прив’язки до теми
         return sort_list(items)[:n], "Вакансії, відкриті зараз", ("/#vacancies", "Усі вакансії")
     if first:
-        return out, "Вакансії за темою статті", (f"/{first}/", pages[first][0]["label"])
+        return out, title, (f"/{first}/", pages[first][0]["label"])
     return out, "Вакансії, відкриті зараз", ("/#vacancies", "Усі вакансії")
 
 
