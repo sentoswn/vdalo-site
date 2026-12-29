@@ -865,8 +865,8 @@ def links_html(live, current=None):
 KEY_ARTICLES = {
     "robota-v-polshchi": ["dokumenty-dlia-roboty-v-polshchi", "skilky-na-ruky-v-polshchi", "dohovir-doruchennia-chy-trudovyi", "zhytlo-vid-robotodavtsia"],
     "robota-v-chekhii": ["dokumenty-dlia-roboty-v-chekhii", "skilky-na-ruky-v-chekhii", "dpp-dpc-v-chekhii", "medychne-strakhuvannia-v-chekhii"],
-    "robota-v-lytvi": ["dokumenty-dlia-roboty-v-lytvi", "skilky-na-ruky-v-lytvi", "trudovyi-dohovir-u-lytvi", "medychne-strakhuvannia-v-lytvi"],
-    "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni"],
+    "robota-v-lytvi": ["dokumenty-dlia-roboty-v-lytvi", "skilky-na-ruky-v-lytvi", "trudovyi-dohovir-u-lytvi", "medychne-strakhuvannia-v-lytvi", "likarnianyi-v-lytvi"],
+    "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni", "medychne-strakhuvannia-v-slovachchyni"],
     # професії й групи: спершу стаття саме про цю роботу, потім гроші, документи, умови
     "robota-na-skladi": ["robota-na-skladi-v-polshchi", "skilky-na-ruky-v-polshchi", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
     "robota-na-vyrobnytstvi": ["robota-v-polshchi-bez-znannia-movy", "robota-na-vyrobnytstvi-v-chekhii", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
@@ -1004,8 +1004,13 @@ def page_nav(has_faq, has_nums=False):
             + "".join(f'<a href="#{i}">{esc(t)}</a>' for i, t in items) + "</nav>\n      ")
 
 
-ORG = {"@context": "https://schema.org", "@type": "EmploymentAgency", "name": "Вдало", "url": SITE + "/",
-       "image": SITE + "/og.png", "telephone": "+380660050060", "email": "info@vdalo-robota.com.ua", "areaServed": "UA",
+# «Вдало» у структурованих даних: один @id на всіх сторінках. Повний опис (ORG) — на головній, «Про нас» і «Контактах»,
+# в інших місцях — ORG_REF з тим самим @id. sameAs додавати лише для підтверджених офіційних сторінок, які є й видимими посиланнями.
+ORG_ID = SITE + "/#organization"
+ORG_LOGO = {"@type": "ImageObject", "url": SITE + "/img/app/icon-512.png", "width": 512, "height": 512}
+ORG_REF = {"@type": "Organization", "@id": ORG_ID, "name": "Вдало", "url": SITE + "/", "logo": ORG_LOGO}
+ORG = {"@context": "https://schema.org", "@type": "EmploymentAgency", "@id": ORG_ID, "name": "Вдало", "alternateName": "Vdalo", "url": SITE + "/",
+       "logo": ORG_LOGO, "image": SITE + "/og.png", "telephone": "+380660050060", "email": "info@vdalo-robota.com.ua", "areaServed": "UA",
        "address": {"@type": "PostalAddress", "streetAddress": "вул. Джона Маккейна, 7, офіс 169", "addressLocality": "Київ", "addressCountry": "UA"},
        "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "opens": "10:00", "closes": "17:00",
                                      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]},
@@ -1070,6 +1075,52 @@ def vac_detail(v, back):
             '<style>.m-sticky{display:none}@media (max-width:899px){.m-sticky{display:block;position:fixed;left:12px;right:84px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:50}'
             '.m-sticky .btn{width:100%;box-shadow:0 8px 24px rgba(16,24,40,.22)}body{padding-bottom:76px}}</style>'
             f'<div class="m-sticky"><button class="btn" type="button" data-apply="{esc(v["id"])}">Залишити заявку — 1 хвилина</button></div>\n  ')
+
+
+# ---------- Сторінка вакансії → статті за її умовами ----------
+# країна → (про гроші, {вид договору: стаття}); "" — якщо вид договору не вказано
+VAC_ARTICLES = {
+    "Польща": ("skilky-na-ruky-v-polshchi", {"zlec": "dohovir-doruchennia-chy-trudovyi", "temp": "robota-cherez-ahentsiiu-tymchasovoi-pratsi",
+                                              "labor": "vyprobuvalnyi-termin-v-polshchi", "": "dokumenty-dlia-roboty-v-polshchi"}),
+    "Литва": ("skilky-na-ruky-v-lytvi", {"": "trudovyi-dohovir-u-lytvi"}),
+    "Чехія": ("skilky-na-ruky-v-chekhii", {"temp": "yak-perevirytu-ahentsiiu-v-chekhii", "": "dokumenty-dlia-roboty-v-chekhii"}),
+    "Словаччина": ("skilky-na-ruky-v-slovachchyni", {"": "trudovyi-dohovir-u-slovachchyni"}),
+}
+# особливість вакансії (перша, що підійшла) → стаття; країна None — для всіх країн
+VAC_ARTICLE_RULES = [
+    ("Польща", lambda v: re.search(r"навантажувач|погрузчик|wózk", v["title"], re.I), "udt-vodii-navantazhuvacha"),
+    ("Польща", lambda v: re.search(r"будів|зварюв|зварник|електрик|маляр|монтер", v["title"], re.I), "robota-na-budivnytstvi-v-polshchi"),
+    ("Польща", lambda v: v.get("night") == "Так", "nichna-zmina-ta-nadhodyny"),
+    ("Чехія", lambda v: v.get("night") == "Так", "nadhodyny-i-nichni-v-chekhii"),
+    ("Литва", lambda v: True, "likarnianyi-v-lytvi"),
+    ("Словаччина", lambda v: True, "medychne-strakhuvannia-v-slovachchyni"),
+    (None, lambda v: v.get("_h"), "zhytlo-vid-robotodavtsia"),
+    ("Польща", lambda v: True, "pershyi-tyzhden-na-roboti"),
+    ("Чехія", lambda v: True, "robota-na-vyrobnytstvi-v-chekhii"),
+]
+VAC_PAGE_VER = "2"  # збільшити, коли змінюється вміст усіх сторінок вакансій: оновить lastmod у sitemap.xml, отже й IndexNow
+
+
+def vac_articles(v):
+    """Три статті під умови вакансії: договір, особливість (навантажувач, нічні, житло…), гроші."""
+    if v["country"] not in VAC_ARTICLES:
+        return []
+    money, kinds = VAC_ARTICLES[v["country"]]
+    kind = contract_kind(v)
+    if kind == "labor" and re.search(r"tymczas|тимчас", v.get("contract") or "", re.I):
+        kind = "temp"
+    feat = next((s for c, ok, s in VAC_ARTICLE_RULES if c in (None, v["country"]) and ok(v)), None)
+    by = {a["slug"]: a for a in ARTICLES}
+    return [by[s] for s in dict.fromkeys([kinds.get(kind, kinds[""]), feat, money]) if s in by]
+
+
+def vac_articles_html(v):
+    arts = vac_articles(v)
+    if not arts:
+        return ""
+    return ('\n  <section id="porady" aria-labelledby="por-h"><div class="sec-head"><div><h2 id="por-h">Що прочитати перед виїздом</h2>'
+            '<p>Статті за умовами цієї вакансії: договір, робота й гроші.</p></div></div>'
+            '<div class="alist">' + "".join(article_card(a) for a in arts) + "</div></section>\n  ")
 
 
 def city_ok(c):
@@ -1361,9 +1412,7 @@ def article_ld(a, path):
     d = iso(a["updated"])
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"],
           "inLanguage": "uk", "image": SITE + "/og.png", "dateModified": d, "mainEntityOfPage": SITE + path,
-          "author": {"@type": "Organization", "name": "Вдало", "url": SITE + "/"},
-          "publisher": {"@type": "Organization", "name": "Вдало", "url": SITE + "/",
-                        "logo": {"@type": "ImageObject", "url": SITE + "/og.png"}}}
+          "author": ORG_REF, "publisher": ORG_REF}
     pub = a.get("published") or PUBLISHED.get(a["slug"])
     if pub:
         ld["datePublished"] = min(iso(pub), d)
@@ -1670,7 +1719,7 @@ def stat_page(items):
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": STAT_H1, "description": STAT_DESC, "url": SITE + STAT_PATH, "inLanguage": "uk",
           "dateModified": D["date"], "temporalCoverage": D["date"], "isAccessibleForFree": True, "spatialCoverage": "Poland",
           "variableMeasured": ["Ставка брутто за годину", "Сума на руки за годину", "Години на місяць", "Житло", "Тип договору"],
-          "creator": {"@type": "Organization", "name": "Вдало", "url": SITE + "/"},
+          "creator": ORG_REF, "publisher": ORG_REF,
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": SITE + "/data/statystyka.csv"}]}
     return hero, ld
 
@@ -1749,7 +1798,7 @@ def main():
     state = json.load(open(sp, encoding="utf-8")) if os.path.exists(sp) else {}
     new_state = {}
     for v in items:
-        hsh = hashlib.md5(json.dumps({k: x for k, x in v.items() if not k.startswith("_")}, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12]
+        hsh = hashlib.md5((VAC_PAGE_VER + json.dumps({k: x for k, x in v.items() if not k.startswith("_")}, ensure_ascii=False, sort_keys=True)).encode()).hexdigest()[:12]
         old = state.get(v["id"], {})
         new_state[v["id"]] = {"first": old.get("first", TODAY.isoformat()), "mod": old.get("mod", TODAY.isoformat()) if old.get("hash") == hsh else TODAY.isoformat(), "hash": hsh}
 
@@ -1779,7 +1828,7 @@ def main():
     # головна
     s = stats(items)
     home = region(tpl, "head", head(fill(HOME["title"], s), fill(HOME["desc"], s), "/",
-                                   [ORG, {"@context": "https://schema.org", "@type": "WebSite", "name": "Вдало", "url": SITE + "/", "inLanguage": "uk"}]))
+                                   [ORG, {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "Вдало", "url": SITE + "/", "inLanguage": "uk", "publisher": {"@id": ORG_ID}}]))
     home = region(home, "hero", hero_tpl)
     home = region(home, "vach", "Актуальні вакансії")
     home = region(home, "grid", grid_html(items))
@@ -1822,7 +1871,7 @@ def main():
         title = f"{v['title']}" + (f" — {v['city']}" if city_ok(v.get("city")) else "") + f", {v['country']} | Вдало"
         t = region(tpl, "head", head(title, vac_desc(v), path, [job_ld(v, st_["first"]), crumbs_ld(cr)],
                                      {"ids": [x["id"] for x in similar], "vac": v["id"]}))
-        t = region(t, "hero", "\n  " + vac_detail(v, back))
+        t = region(t, "hero", "\n  " + vac_detail(v, back) + vac_articles_html(v))
         t = region(t, "vach", f"Схожі вакансії — {COUNTRY_IN.get(v['country'], v['country'])}" if v["country"] in COUNTRY_IN else "Схожі вакансії")
         t = region(t, "grid", grid_html(similar))
         t = region(t, "text", text_section("Шукаєте інші варіанти?", [], None, live, None))
