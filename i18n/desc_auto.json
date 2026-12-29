@@ -12680,12 +12680,28 @@
 },
 "Приїзд: чоловіки — 4.01 (74 місця), 11.01 (90 місць), 18.01 (90 місць), 25.01 (90 місць); жінки — 4.01 (74 місця), 11.01 (90 місць), 18.01 (90 місць), 25.01 (90 місць)": {
 "en": "Arrival: men — 4.01 (74 places), 11.01 (90 places), 18.01 (90 places), 25.01 (90 places); women — 4.01 (74 seats), 11.01 (90 seats), 18.01 (90 seats), 25.01 (90 seats)",
+"pl": "Przyjazd: mężczyźni — 4,01 (74 miejsca), 11,01 (90 miejsc), 18,01 (90 miejsc), 25,01 (90 miejsc); kobiety — 4,01 (74 mandaty), 11,01 (90 mandatów), 18,01 (90 mandatów), 25,01 (90 mandatów)",
 "ru": "Приезд: мужчины - 4.01 (74 места), 11.01 (90 мест), 18.01 (90 мест), 25.01 (90 мест); женщины - 4.01 (74 места), 11.01 (90 мест), 18.01 (90 мест), 25.01 (90 мест)"
+},
+"Приїзд: чоловіки — 4.01 (8 місць)": {
+"en": "Arrival: men — 4.01 (8 seats)",
+"pl": "Przyjazd: mężczyźni — 4,01 (8 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (8 мест)"
+},
+"Приїзд: чоловіки — 4.01 (8 місць), 11.01 (15 місць), 18.01 (10 місць); жінки — 4.01 (8 місць), 11.01 (15 місць), 18.01 (10 місць)": {
+"en": "Arrival: men — 4.01 (8 places), 11.01 (15 places), 18.01 (10 places); women — 4.01 (8 places), 11.01 (15 places), 18.01 (10 places)",
+"pl": "Przyjazd: mężczyźni — 4,01 (8 miejsc), 11,01 (15 miejsc), 18,01 (10 miejsc); kobiety — 4,01 (8 miejsc), 11,01 (15 miejsc), 18,01 (10 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (8 мест), 11.01 (15 мест), 18.01 (10 мест); женщины - 4.01 (8 мест), 11.01 (15 мест), 18.01 (10 мест)"
 },
 "Приїзд: чоловіки — 4.01 (8 місць), 11.01 (18 місць), 18.01 (10 місць); жінки — 4.01 (8 місць), 11.01 (18 місць), 18.01 (10 місць)": {
 "en": "Arrival: men — 4.01 (8 places), 11.01 (18 places), 18.01 (10 places); women — 4.01 (8 places), 11.01 (18 places), 18.01 (10 places)",
 "pl": "Przyjazd: mężczyźni — 4,01 (8 miejsc), 11,01 (18 miejsc), 18,01 (10 miejsc); kobiety — 4,01 (8 miejsc), 11,01 (18 miejsc), 18,01 (10 miejsc)",
 "ru": "Приезд: мужчины - 4.01 (8 мест), 11.01 (18 мест), 18.01 (10 мест); женщины - 4.01 (8 мест), 11.01 (18 мест), 18.01 (10 мест)"
+},
+"Приїзд: чоловіки — 4.01 (8 місць), 5.01 (14 місць); жінки — 4.01 (8 місць), 5.01 (14 місць)": {
+"en": "Arrival: men — 4.01 (8 places), 5.01 (14 places); women — 4.01 (8 places), 5.01 (14 places)",
+"pl": "Przyjazd: mężczyźni — 4,01 (8 miejsc), 5,01 (14 miejsc); kobiety — 4,01 (8 miejsc), 5,01 (14 miejsc)",
+"ru": "Приезд: мужчины - 4.01 (8 мест), 5.01 (14 мест); женщины - 4.01 (8 мест), 5.01 (14 мест)"
 },
 "Приїзд: чоловіки — 4.01 (9 місць), 11.01 (18 місць), 18.01 (10 місць); жінки — 4.01 (9 місць), 11.01 (18 місць), 18.01 (10 місць)": {
 "en": "Arrival: men — 4.01 (9 places), 11.01 (18 places), 18.01 (10 places); women — 4.01 (9 places), 11.01 (18 places), 18.01 (10 places)",
@@ -12907,6 +12923,11 @@
 "pl": "Przyjazd: mężczyźni — 5.01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (15 мест)"
 },
+"Приїзд: чоловіки — 5.01 (15 місць); жінки — 5.01 (15 місць)": {
+"en": "Arrival: men — 5.01 (15 places); women — 5.01 (15 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (15 miejsc); kobiety — 5,01 (15 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (15 мест); женщины - 5.01 (15 мест)"
+},
 "Приїзд: чоловіки — 5.01 (16 місць), 8.01 (15 місць), 12.01 (15 місць); жінки — 5.01 (16 місць), 8.01 (15 місць), 12.01 (15 місць)": {
 "en": "Arrival: men — 5.01 (16 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (16 places), 8.01 (15 places), 12.01 (15 places)",
 "pl": "Przyjazd: mężczyźni — 5,01 (16 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (16 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
@@ -12921,6 +12942,11 @@
 "en": "Arrival: men — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places); women — 5.01 (18 places), 8.01 (15 places), 12.01 (15 places)",
 "pl": "Przyjazd: mężczyźni — 5,01 (18 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc); kobiety — 5,01 (18 miejsc), 8,01 (15 miejsc), 12,01 (15 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (18 мест), 8.01 (15 мест), 12.01 (15 мест); женщины - 5.01 (18 мест), 8.01 (15 мест), 12.01 (15 мест)"
+},
+"Приїзд: чоловіки — 5.01 (18 місць); жінки — 5.01 (18 місць)": {
+"en": "Arrival: men — 5.01 (18 seats); women — 5.01 (18 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (18 miejsc); kobiety — 5,01 (18 miejsc)",
+"ru": "Приезд: мужчины - 5.01 (18 мест); женщины - 5.01 (18 мест)"
 },
 "Приїзд: чоловіки — 5.01 (19 місць); жінки — 5.01 (19 місць)": {
 "en": "Arrival: men — 5.01 (19 seats); women — 5.01 (19 places)",
@@ -12946,6 +12972,11 @@
 "en": "Arrival: men — 5.01 (3 places)",
 "pl": "Przyjazd: mężczyźni — 5.01 (3 miejsca)",
 "ru": "Приезд: мужчины - 5.01 (3 места)"
+},
+"Приїзд: чоловіки — 5.01 (3 місця); жінки — 5.01 (3 місця)": {
+"en": "Arrival: men — 5.01 (3 places); women — 5.01 (3 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (3 miejsca); kobiety — 5,01 (3 miejsca)",
+"ru": "Приезд: мужчины - 5.01 (3 места); женщины - 5.01 (3 места)"
 },
 "Приїзд: чоловіки — 5.01 (4 місця)": {
 "en": "Arrival: men — 5.01 (4 places)",
@@ -12976,6 +13007,11 @@
 "en": "Arrival: men — 5.01 (5 seats); women — 5.01 (5 places)",
 "pl": "Przyjazd: mężczyźni — 5,01 (5 miejsc); kobiety — 5,01 (5 miejsc)",
 "ru": "Приезд: мужчины - 5.01 (5 мест); женщины - 5.01 (5 мест)"
+},
+"Приїзд: чоловіки — 5.01 (6 місць), 12.01 (11 місць), 20.01 (18 місць), 27.01 (2 місця)": {
+"en": "Arrival: men — 5.01 (6 places), 12.01 (11 places), 20.01 (18 places), 27.01 (2 places)",
+"pl": "Przyjazd: mężczyźni — 5,01 (6 miejsc), 12,01 (11 miejsc), 20,01 (18 miejsc), 27,01 (2 miejsca)",
+"ru": "Приезд: мужчины - 5.01 (6 мест), 12.01 (11 мест), 20.01 (18 мест), 27.01 (2 места)"
 },
 "Приїзд: чоловіки — 5.01 (6 місць), 7.01 (12 місць); жінки — 5.01 (6 місць), 7.01 (12 місць)": {
 "en": "Arrival: men — 5.01 (6 places), 7.01 (12 places); women — 5.01 (6 places), 7.01 (12 places)",
@@ -13031,6 +13067,16 @@
 "en": "Arrival: men — 7.01 (3 places)",
 "pl": "Przyjazd: mężczyźni — 7.01 (3 miejsca)",
 "ru": "Приезд: мужчины - 7.01 (3 места)"
+},
+"Приїзд: чоловіки — 7.01 (3 місця); жінки — 7.01 (2 місця)": {
+"en": "Arrival: men — 7.01 (3 places); women — 7.01 (2 places)",
+"pl": "Przyjazd: mężczyźni — 7,01 (3 miejsca); kobiety — 7,01 (2 miejsca)",
+"ru": "Приезд: мужчины - 7.01 (3 места); женщины - 7.01 (2 места)"
+},
+"Приїзд: чоловіки — 7.01 (30 місць); жінки — 7.01 (30 місць)": {
+"en": "Arrival: men — 7.01 (30 seats); women — 7.01 (30 places)",
+"pl": "Przyjazd: mężczyźni — 7,01 (30 miejsc); kobiety — 7,01 (30 miejsc)",
+"ru": "Приезд: мужчины - 7.01 (30 мест); женщины - 7.01 (30 мест)"
 },
 "Приїзд: чоловіки — 7.01 (4 місця)": {
 "en": "Arrival: men — 7.01 (4 places)",
@@ -13246,6 +13292,11 @@
 "en": "Arrival: men — 8.01 (8 places)",
 "pl": "Przyjazd: mężczyźni — 8.01 (8 miejsc)",
 "ru": "Приезд: мужчины - 8.01 (8 мест)"
+},
+"Приїзд: чоловіки — 8.01 (8 місць); жінки — 8.01 (8 місць)": {
+"en": "Arrival: men — 8.01 (8 seats); women — 8.01 (8 places)",
+"pl": "Przyjazd: mężczyźni — 8,01 (8 miejsc); kobiety — 8,01 (8 miejsc)",
+"ru": "Приезд: мужчины - 8.01 (8 мест); женщины - 8.01 (8 мест)"
 },
 "Приїзд: чоловіки — 8.01 (9 місць)": {
 "en": "Arrival: men — 8.01 (9 seats)",
@@ -16102,6 +16153,11 @@
 "pl": "Oraz mieszkania, * Stawka: 36,00 zł/godz. brutto",
 "ru": "Та жилья, * Ставка: 36.00 zł/час brutto"
 },
+"Та житла, Ставка: 31,40 zł/годину brutto, Згідно з польським законодавством, після перевищення річного порогу доходу у 30 000 злотих брутто подальші зарплати оподатковуються додатковим податком, тому ставка буде нижчою, Графік: Пн.-Пт. позмінно, Рідко буває робоча субота, І зміна: 5:50-14:00, ІІ зміна: 13:50-22:00, Проживання: щомісячна вартість 850 zł (за комунальні, вираховується із зарплати), Спецодяг: безкоштовно, Медогляд: 230 zł, вираховується із зарплати, Умові роботи на підприємстві, Перерви: 2 перерви по 15 хвилин, Температура: кімнатна температура на підприємстві, Безкоштовний чай, кава на виробництві, Житло в пішій доступності": {
+"en": "And housing, Rate: 31.40 zł/hour gross, According to Polish law, after exceeding the annual income threshold of 30,000 zlotys gross, further salaries are subject to additional tax, so the rate will be lower, Schedule: Mon.-Fri. in shifts, Rarely working Saturday, 1st shift: 5:50-14:00, 2nd shift: 13:50-22:00, Accommodation: monthly cost 850 zł (for utilities, deducted from salary), Overalls: free, Medical examination: 230 zł, deducted from salary, Working conditions at the company, Breaks: 2 breaks of 15 minutes, Temperature: room temperature at the enterprise, Free tea, coffee at the factory, Housing within walking distance",
+"pl": "Oraz mieszkania, Stawka: 31,40 zł/godz. brutto. Zgodnie z polskim prawem, po przekroczeniu rocznego progu dochodów wynoszącego 30 000 zł brutto, dalsze wynagrodzenia podlegają dodatkowemu opodatkowaniu, w związku z czym stawka będzie niższa. Harmonogram: pon.-pt. na zmiany, Rzadko pracująca sobota, I zmiana: 5:50-14:00, II zmiana: 13:50-22:00, Zakwaterowanie: koszt miesięczny 850 zł (media, odliczane od wynagrodzenia), Kombinezon: bezpłatny, Badania lekarskie: 230 zł, potrącane z wynagrodzenia, Warunki pracy w firmie, Przerwy: 2 przerwy po 15 minut, Temperatura: temperatura pokojowa w przedsiębiorstwie, Bezpłatna kawa, herbata w przedsiębiorstwie fabryka, mieszkanie w odległości spaceru",
+"ru": "Жилье, Ставка: 31,40 zł/час brutto, Согласно польскому законодательству, после превышения годового порога дохода в 30 000 злотых брутто дальнейшие зарплаты облагаются налогом, поэтому ставка будет ниже, График: Пн.-Пт. посменно, Редко бывает рабочая суббота, И изменение: 5:50-14:00, ІІ изменение: 13:50-22:00, Проживание: ежемесячная стоимость 850 zł (за коммунальные, высчитывается из зарплаты), Спецодежда: бесплатно, Медосмотр: 230 zł, вычитается с перерыва по 15 минут, Температура: комнатная температура на предприятии, Бесплатный чай, кофе на производстве, Жилье в пешей доступности"
+},
 "Та житла: 700 zł/місяць. У кімнатах проживає 3–4 особи. Прохання брати із собою власну постільну білизну, Ставка: 31,40 zł/год brutto, Графік: Пн.-Нд. 4-6 днів в тиждень по 12 годин, I зміна 6-18, II зміна 18-6, Перерви, — 1 по 30 хвилин, — 1 по 15 хвилин (15 хвилин перерви не оплачується), Проживання: 700 zł (з зарплати), Доїзд до роботи фірмовим автобусом: безкоштовно, Робочий одяг: безкоштовно, Медогляд: 130 zł": {
 "en": "And housing: 700 zł/month. 3-4 people live in the rooms. Please bring your own bed linen, Rate: 31.40 zł/hour gross, Schedule: Mon.-Sun. 4-6 days a week for 12 hours, I shift 6-18, II shift 18-6, Breaks, — 1 for 30 minutes, — 1 for 15 minutes (15-minute break is not paid), Accommodation: 700 zł (from salary), Travel to work by company bus: free, Work clothes: free, Medical examination: 130 zł",
 "pl": "Oraz mieszkanie: 700 zł/miesiąc. W pokojach mieszkają 3-4 osoby. Proszę zabrać ze sobą pościel. Stawka: 31,40 zł/godz. brutto. Harmonogram: pon.-niedz. 4-6 dni w tygodniu po 12 godzin, I zmiana 6-18, II zmiana 18-6, Przerwy — 1 na 30 minut, — 1 na 15 minut (przerwa 15-minutowa nie jest płatna), Zakwaterowanie: 700 zł (od wynagrodzenia), Dojazd do pracy busem firmowym: bezpłatnie, Odzież robocza: bezpłatnie, Badania lekarskie: 130 zł",
@@ -18381,6 +18437,11 @@
 "en": "conversational level of the Polish language; physical fitness; readiness for shift work; ability to work in a team; accuracy, willingness to learn. To start work, the candidate must have an active bank account and a PESEL number - if the candidate does not have any of the listed documents, he must issue them on the spot himself, using the coordinator's instructions. Working conditions: - The temperature at the enterprise is a comfortable 22–25°C. Work sitting (checkout), walking or standing (depending on the process) Smoking is allowed only in a specially designated smoking area on the territory of the enterprise, outside the production workshops. It is forbidden to bring into the production premises: dangerous, flammable...",
 "pl": "poziom konwersacyjny języka polskiego; sprawność fizyczna; gotowość do pracy zmianowej; umiejętność pracy w zespole; dokładność, chęć nauki. Aby rozpocząć pracę kandydat musi posiadać aktywne konto bankowe oraz numer PESEL – jeżeli kandydat nie posiada żadnego z wymienionych dokumentów, musi je wydać samodzielnie na miejscu, korzystając z wskazówek koordynatora. Warunki pracy: - Temperatura w zakładzie wynosi komfortowe 22–25°C. Praca w pozycji siedzącej (kasa), chodząca lub stojąca (w zależności od procesu) Palenie dozwolone jest wyłącznie w specjalnie wyznaczonej strefie dla palących na terenie przedsiębiorstwa, poza halami produkcyjnymi. Zabrania się wnoszenia na teren produkcji: materiałów niebezpiecznych, łatwopalnych...",
 "ru": "разговорный уровень польского языка; физическая подготовленность; готовность к сменной работе; способность работать в команде; точность, желание обучаться. Чтобы приступить к работе, кандидат должен иметь активный банковский счет и номер PESEL - если у кандидата нет какого-либо из перечисленных документов, он должен оформить их самостоятельно на месте, пользуясь инструкциями координатора. Условия работы: - Температура на предприятии удобна 22–25°C. Работа сидячая (касса), ходячая или стоячая (в зависимости от процесса) Курение разрешено только в специально отведенном месте для курения на территории предприятия вне производственных цехов. Запрещено проносить в производственные помещения: опасные, легковоспламеняющиеся…"
+},
+"ручна спритність; хороший зір; хороша фізична форма; дисципліна; необхідне володіння українською мовою в письмовій та усній формі; кандидати повинні вміти рахувати до 25; потрібно бути здоровим; ми не доставляємо кандидатів з офісу до місця проживання; перед початком роботи проводяться тести; на виробництві обов’язкове носіння захисних окулярів; готовність працювати протягом тривалого періоду Які тести проводяться на підприємстві: 1. Ручні: на столі лежать блоки, їх потрібно скласти так, як показано в інструкції. (До однієї деталі потрібно приєднати 4 маленькі деталі). 2. Потрібно вибрати правильну відповідь, спираючись на те, що раніше було сказано на навчанні. Усе відбувається українською…": {
+"en": "manual dexterity; good eyesight; good physical shape; discipline; required command of the Ukrainian language in written and oral form; candidates must be able to count to 25; you need to be healthy; we do not deliver candidates from the office to the place of residence; tests are conducted before starting work; mandatory wearing of protective glasses in production; readiness to work for a long period of time What tests are carried out at the company: 1. Manual: there are blocks on the table, they must be assembled as shown in the instructions. (4 small parts need to be attached to one part). 2. You need to choose the correct answer, based on what was said earlier in the training. Everything happens in Ukrainian...",
+"pl": "zręczność manualna; dobry wzrok; dobra kondycja fizyczna; dyscyplina; wymagana znajomość języka ukraińskiego w formie pisemnej i ustnej; kandydaci muszą umieć liczyć do 25; musisz być zdrowy; nie dowozimy kandydatów z urzędu do miejsca zamieszkania; badania przeprowadzane są przed rozpoczęciem pracy; obowiązkowe noszenie okularów ochronnych podczas produkcji; gotowość do pracy na dłuższy okres Jakie badania są przeprowadzane w firmie: 1. Ręczne: na stole znajdują się klocki, należy je złożyć zgodnie z instrukcją. (4 małe części należy przymocować do jednej części). 2. Musisz wybrać poprawną odpowiedź w oparciu o to, co zostało powiedziane wcześniej na szkoleniu. Wszystko dzieje się po ukraińsku...",
+"ru": "ручная ловкость; хорошее зрение; хорошая физическая форма; дисциплина; необходимо владение украинским языком в письменной и устной форме; кандидаты должны уметь считать до 25; нужно быть здоровым; мы не доставляем кандидатов из офиса в место жительства; перед началом работы проводятся тесты; на производстве обязательно носить защитные очки; Какие тесты проводятся на предприятии: 1. Ручные: на столе лежат блоки, их нужно сложить так, как показано в инструкции. (К одной детали нужно подсоединить 4 маленькие детали). 2. Следует выбрать правильный ответ, опираясь на то, что ранее было сказано на учебе. Все происходит на украинском…"
 },
 "ручна спритність; хороший зір; хороша фізична форма; дисципліна; необхідне володіння українською мовою в письмовій та усній формі; кандидати повинні вміти рахувати до 25; потрібно бути здоровим; ми не доставляємо кандидатів з офісу до місця проживання; перед початком роботи проводяться тести; на виробництві обов’язкове носіння захисних окулярів; готовність працювати протягом тривалого періоду Які тести проводяться на підприємстві: 1. Ручні: на столі лежать блоки, їх потрібно скласти так, як показано в інструкції. (До однієї деталі потрібно приєднати 4 маленькі деталі). 2. Потрібно вибрати правильну відповідь, спираючись на те, що раніше було сказано під час навчання. Усе подано українською…": {
 "en": "manual dexterity; good eyesight; good physical shape; discipline; required command of the Ukrainian language in written and oral form; candidates must be able to count to 25; you need to be healthy; we do not deliver candidates from the office to the place of residence; tests are conducted before starting work; mandatory wearing of protective glasses in production; readiness to work for a long period of time What tests are carried out at the company: 1. Manual: there are blocks on the table, they must be assembled as shown in the instructions. (4 small parts need to be attached to one part). 2. You need to choose the correct answer based on what was said earlier during the study. Everything is presented in Ukrainian...",
