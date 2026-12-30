@@ -174,6 +174,10 @@ select.st{border:0;cursor:pointer;font:inherit;font-weight:700;font-size:12px;pa
   .tbl thead{display:none}.tbl tr.row{display:grid;grid-template-columns:1fr auto;padding:10px 12px;border-bottom:1px solid var(--line)}
   .tbl tr.row td{border:0;padding:2px 0}.tbl td.hide-m{display:none}.g2{grid-template-columns:1fr}
 }
+.acc-f{display:flex;gap:8px}.acc-f input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px}
+.acc-r{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}.acc-i{flex:1;min-width:0}.acc-i b,.acc-i small{display:block;overflow-wrap:anywhere}.acc-i small{color:var(--muted)}
+.acc-r select{padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--surface)}.acc-del{color:var(--red)}
+@media (max-width:560px){.acc-f{flex-direction:column}.acc-r{flex-wrap:wrap}.acc-i{flex-basis:100%}}
 .bars{display:grid;gap:8px}
 .bars .b{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center}
 .bars .t{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}
@@ -382,6 +386,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
     <button role="tab" data-tab="leads" aria-selected="true"><svg class="ic"><use href="#ic-users"/></svg><span id="t-leads">Кандидати</span><span class="n" id="n-leads" hidden></span></button>
     <button role="tab" data-tab="tasks"><svg class="ic"><use href="#ic-check"/></svg>Задачі<span class="n" id="n-tasks" hidden></span></button>
     <button role="tab" data-tab="chat"><svg class="ic"><use href="#ic-chat"/></svg>Чат<span class="n" id="n-chat" hidden></span></button>
+    <button role="tab" data-tab="access" data-own><svg class="ic"><use href="#ic-users"/></svg>Доступи</button>
     <button role="tab" data-tab="mail" data-own><svg class="ic"><use href="#ic-inbox"/></svg>Пошта<span class="n" id="n-mail" hidden></span></button>
     <button role="tab" data-tab="analytics" data-own><svg class="ic"><use href="#ic-chart"/></svg>Аналітика</button>
     <button role="tab" data-tab="sources" data-own><svg class="ic"><use href="#ic-target"/></svg>Джерела</button>
@@ -491,11 +496,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
       },
       makePayout: function(u, a, note, req){ return s.rpc("make_payout", {p_user: u, p_amount: a, p_note: note, p_request: req || null}).then(ok); },
       rejectPayout: function(req){ return s.from("payout_requests").update({status: "rejected"}).eq("id", req).then(ok); },
-      setRole: function(u, role){ return s.from("profiles").update({role: role}).eq("id", u).then(ok); },
-      promoteManagers: function(list){ if (!list.length) return Promise.resolve();
-        return s.from("profiles").select("id,tg_username,role").eq("role", "user").then(ok).then(function(ps){
-          var ids = ps.filter(function(p){ return p.tg_username && list.indexOf(p.tg_username.toLowerCase()) >= 0; }).map(function(p){ return p.id; });
-          return ids.length ? s.from("profiles").update({role: "manager"}).in("id", ids).then(ok) : null; }); },
+      setRole: function(u, role){ return s.from("profiles").update({role: role}).eq("id", u).select("id").then(ok).then(function(r){ if (!r || !r.length) throw new Error("Роль не змінено: немає прав"); }); },
       settings: function(){ return s.from("settings").select("*").then(ok).then(function(r){ var o = {}; r.forEach(function(x){ o[x.key] = x.value; }); return o; }); },
       setSetting: function(k, v){ return s.from("settings").upsert({key: k, value: String(v)}).then(ok); },
       findRef: function(code){ return s.from("profiles").select("id,first_name,last_name,tg_username,ref_code").eq("ref_code", code.toLowerCase()).maybeSingle().then(ok); },
@@ -556,7 +557,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
   function start(){
     API.me().then(function(me){
       if (!me || (me.role !== "manager" && me.role !== "admin")) {
-        app.innerHTML = '<div class="card login"><h1>Немає доступу</h1><p>Ваш акаунт ' + E(pname(me)) + ' ще не має ролі менеджера. Попросіть власника додати ваш Telegram-нік у CRM (Налаштування → Менеджери).</p><button class="btn ghost" id="out">Вийти</button></div>';
+        app.innerHTML = '<div class="card login"><h1>Немає доступу</h1><p>Ваш акаунт ' + E(pname(me)) + ' ще не має ролі менеджера. Попросіть власника додати ваш Telegram-нік у CRM (вкладка «Доступи»).</p><button class="btn ghost" id="out">Вийти</button></div>';
         document.getElementById("out").onclick = function(){ API.logout(); }; return;
       }
       S.me = me; S.own = me.role === "admin";
@@ -628,7 +629,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
  ["Анкета заповнена", p.onboarded_at ? dt(p.onboarded_at, true) : "ні"]];
     return '<b>Анкета</b><dl class="kv">' + rows.filter(function(r){ return r[1]; }).map(function(r){ return '<dt>' + E(r[0]) + '</dt><dd>' + E(r[1]) + '</dd>'; }).join("") + '</dl>';
   }
-  function tabsAllowed(){ return S.own ? ["leads", "tasks", "chat", "mail", "analytics", "sources", "pay", "employers", "people", "payouts", "mylink", "guide", "settings"] : ["leads", "tasks", "chat", "pay", "mylink", "guide"]; }
+  function tabsAllowed(){ return S.own ? ["leads", "tasks", "chat", "mail", "analytics", "sources", "pay", "employers", "people", "payouts", "mylink", "guide", "access", "settings"] : ["leads", "tasks", "chat", "pay", "mylink", "guide"]; }
   function ic(n, cls){ return '<svg class="ic' + (cls ? " " + cls : "") + '"><use href="#ic-' + n + '"/></svg>'; }
   function mgrsOf(l){ var a = (l.managers && l.managers.length) ? l.managers.slice() : []; if (l.manager_id && a.indexOf(l.manager_id) < 0) a.unshift(l.manager_id); return a; }
   function hasMgr(l, id){ return mgrsOf(l).indexOf(id) >= 0; }
@@ -681,7 +682,7 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
   function demoBar(){ return ""; }
   function render(){
     app.innerHTML = '<div class="empty">Завантаження…</div>';
-    ({guide: rGuide, leads: rLeads, tasks: rTasks, analytics: rAnalytics, sources: function(){ VdaloSources(app, {toast: toast, fail: fail}); }, mylink: rMyLink, chat: rChat, mail: rMail, pay: rPay, employers: rEmployers, people: rPeople, payouts: rPayouts, settings: rSettings})[S.tab]();
+    ({guide: rGuide, access: rAccess, leads: rLeads, tasks: rTasks, analytics: rAnalytics, sources: function(){ VdaloSources(app, {toast: toast, fail: fail}); }, mylink: rMyLink, chat: rChat, mail: rMail, pay: rPay, employers: rEmployers, people: rPeople, payouts: rPayouts, settings: rSettings})[S.tab]();
   }
   function fail(e){ console.warn(e); toast("Помилка: " + (e && e.message || "не вдалося зберегти")); }
 
@@ -1747,12 +1748,11 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
           return '<tr><td><b>' + E(p.full_name || pname(p)) + '</b><small>' + E([p.tg_username ? "@" + p.tg_username : "", p.phone, p.city].filter(Boolean).join(" · ")) + '</small></td>' +
             '<td class="hide-m"><code>' + E(p.ref_code || "") + '</code></td><td class="hide-m">' + (p.invited || 0) + '</td><td class="hide-m money">' + E(M(p.earned)) + '</td>' +
             '<td class="money">' + E(M(p.balance)) + '</td>' +
-            '<td class="hide-m">' + (isAdmin && p.id !== S.me.id ? '<select data-role="' + E(p.id) + '">' + opts([["user", "Користувач"], ["manager", "Менеджер"], ["admin", "Власник"]], p.role) + '</select>' : E(ROLES[p.role] || p.role)) + '</td>' +
+            '<td class="hide-m">' + E(ROLES[p.role] || p.role) + '</td>' +
             '<td><button class="btn ghost sm" data-hist="' + E(p.id) + '">Історія</button> ' + (p.balance > 0 ? '<button class="btn sm green" data-pay="' + E(p.id) + '">Виплатити</button>' : "") + '</td></tr>';
         }).join("") || '<tr><td colspan="7" class="empty">Поки нікого</td></tr>';
         document.querySelectorAll("[data-pay]").forEach(function(b){ b.onclick = function(){ payDialog(b.getAttribute("data-pay"), null); }; });
         document.querySelectorAll("[data-hist]").forEach(function(b){ b.textContent = "Анкета й історія"; b.onclick = function(){ histDialog(b.getAttribute("data-hist")); }; });
-        document.querySelectorAll("[data-role]").forEach(function(sel){ sel.onchange = function(){ API.setRole(sel.getAttribute("data-role"), sel.value).then(function(){ toast("Роль змінено"); }).catch(fail); }; });
       }
       document.getElementById("pq").oninput = draw; draw();
     }).catch(fail);
@@ -1807,6 +1807,55 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
     }).catch(fail);
   }
 
+  /* ================= Доступи: хто може заходити в CRM ================= */
+  function nickList(v){ return String(v || "").split(/[\s,]+/).map(function(x){ return x.trim().replace(/^(https?:\/\/)?t\.me\//i, "").replace(/^@/, "").toLowerCase(); }).filter(function(x, i, a){ return x && a.indexOf(x) === i; }); }
+  // список ніків перечитуємо перед кожним записом, щоб не затерти чужі зміни
+  function editNicks(fn){ return API.settings().then(function(st){ return API.setSetting("manager_tg", fn(nickList(st.manager_tg)).join(", ")); }); }
+  function rAccess(){
+    Promise.all([API.people(), API.settings(), API.staff()]).then(function(r){
+      if (S.tab !== "access") return;
+      var all = r[0], nicks = nickList(r[1].manager_tg), seen = {}; r[2].forEach(function(p){ seen[p.id] = p.last_seen_at; }); S.staff = r[2];
+      var team = all.filter(function(p){ return p.role === "manager" || p.role === "admin"; }).sort(function(a, b){ return (a.role === "admin" ? 0 : 1) - (b.role === "admin" ? 0 : 1) || pname(a).localeCompare(pname(b)); });
+      var has = {}; team.forEach(function(p){ if (p.tg_username) has[p.tg_username.toLowerCase()] = 1; });
+      var wait = nicks.filter(function(n){ return !has[n]; });
+      function nm(p){ return p.full_name || pname(p); }
+      app.innerHTML = demoBar() + '<div class="card pad acc" style="max-width:820px;margin-bottom:16px"><h3 style="margin:0 0 4px">Дати доступ менеджеру</h3>' +
+        '<p class="note" style="margin:0 0 10px">Впишіть Telegram-нік. Якщо людина вже входила на сайт — можна знайти її за ім’ям або телефоном.</p>' +
+        '<form id="ac-f" class="acc-f"><input id="ac-q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@ivan_manager або ім’я"><button class="btn" type="submit">Додати менеджера</button></form><div id="ac-m"></div></div>' +
+        '<div class="card pad acc" style="max-width:820px;margin-bottom:16px"><h3 style="margin:0 0 6px">Мають доступ до CRM <span class="note">' + team.length + '</span></h3>' +
+        team.map(function(p){ var me = p.id === S.me.id;
+          return '<div class="acc-r"><div class="acc-i"><b>' + E(nm(p)) + (me ? ' <span class="note">— це ви</span>' : '') + '</b><small>' + E([p.tg_username ? "@" + p.tg_username : "без ніка", p.phone, seen[p.id] ? "був(ла) у CRM " + dt(seen[p.id], true) : ""].filter(Boolean).join(" · ")) + '</small></div>' +
+            (me ? '<span class="st">' + E(ROLES[p.role]) + '</span>' : '<select data-arole="' + E(p.id) + '" aria-label="Роль">' + opts([["manager", "Менеджер"], ["admin", "Власник"]], p.role) + '</select><button class="btn ghost sm acc-del" data-adel="' + E(p.id) + '">Забрати доступ</button>') + '</div>'; }).join("") + '</div>' +
+        (wait.length ? '<div class="card pad acc" style="max-width:820px;margin-bottom:16px"><h3 style="margin:0 0 4px">Запрошені, ще не входили <span class="note">' + wait.length + '</span></h3><p class="note" style="margin:0 0 6px">Доступ з’явиться, коли людина увійде через Telegram на vdalo-robota.com.ua/crm/</p>' +
+          wait.map(function(n){ return '<div class="acc-r"><div class="acc-i"><b>@' + E(n) + '</b></div><button class="btn ghost sm acc-del" data-ndel="' + E(n) + '">Скасувати</button></div>'; }).join("") + '</div>' : '') +
+        '<p class="note" style="max-width:820px">Менеджер бачить усі заявки, свої задачі та чат. Власник бачить усе: оплату, аналітику, виплати й доступи.</p>';
+      var q = document.getElementById("ac-q"), m = document.getElementById("ac-m");
+      function found(){ var v = q.value.trim().replace(/^@/, "").toLowerCase(); if (v.length < 2) return [];
+        return all.filter(function(p){ return p.role === "user" && [nm(p), pname(p), p.tg_username, p.phone].join(" ").toLowerCase().indexOf(v) >= 0; }).slice(0, 6); }
+      function give(p){ if (!confirm("Дати доступ менеджера: " + nm(p) + (p.tg_username ? " (@" + p.tg_username + ")" : "") + "?")) return;
+        API.setRole(p.id, "manager").then(function(){ toast("Доступ надано: " + nm(p)); rAccess(); }).catch(fail); }
+      q.oninput = function(){ m.innerHTML = found().map(function(p){ return '<div class="acc-r"><div class="acc-i"><b>' + E(nm(p)) + '</b><small>' + E([p.tg_username ? "@" + p.tg_username : "", p.phone].filter(Boolean).join(" · ")) + '</small></div><button type="button" class="btn sm" data-give="' + E(p.id) + '">Дати доступ</button></div>'; }).join("");
+        m.querySelectorAll("[data-give]").forEach(function(b){ b.onclick = function(){ give(all.filter(function(p){ return p.id === b.getAttribute("data-give"); })[0]); }; }); };
+      document.getElementById("ac-f").onsubmit = function(e){ e.preventDefault();
+        var n = nickList(q.value)[0] || ""; if (!n) { q.focus(); return; }
+        if (has[n]) { toast("@" + n + " уже має доступ"); return; }
+        var ex = all.filter(function(p){ return (p.tg_username || "").toLowerCase() === n; })[0]; if (ex) { give(ex); return; }
+        if (/\s/.test(q.value.trim()) || !/^[a-z][a-z0-9_]{3,31}$/.test(n)) { toast("Впишіть Telegram-нік латиницею, напр. @ivan_manager"); return; }
+        editNicks(function(a){ return a.indexOf(n) < 0 ? a.concat(n) : a; }).then(function(){ toast("@" + n + " запрошено. Нехай увійде через Telegram на /crm/"); rAccess(); }).catch(fail); };
+      app.querySelectorAll("[data-arole]").forEach(function(sel){ sel.onchange = function(){ var p = team.filter(function(x){ return x.id === sel.getAttribute("data-arole"); })[0];
+        if (!confirm(sel.value === "admin" ? "Зробити власником: " + nm(p) + "? Людина бачитиме оплату, виплати й зможе керувати доступами." : "Зробити менеджером: " + nm(p) + "?")) { sel.value = p.role; return; }
+        API.setRole(p.id, sel.value).then(function(){ toast("Роль змінено"); rAccess(); }).catch(function(e){ sel.value = p.role; fail(e); }); }; });
+      app.querySelectorAll("[data-adel]").forEach(function(b){ b.onclick = function(){ var p = team.filter(function(x){ return x.id === b.getAttribute("data-adel"); })[0];
+        if (!confirm("Забрати доступ до CRM: " + nm(p) + "? Заявки й нотатки залишаться.")) return;
+        b.disabled = true; var n = (p.tg_username || "").toLowerCase();
+        // спершу прибираємо нік зі списку: інакше при наступному вході роль повернулася б сама
+        (n && nicks.indexOf(n) >= 0 ? editNicks(function(a){ return a.filter(function(x){ return x !== n; }); }) : Promise.resolve())
+          .then(function(){ return API.setRole(p.id, "user"); }).then(function(){ toast("Доступ забрано: " + nm(p)); rAccess(); }).catch(function(e){ b.disabled = false; fail(e); }); }; });
+      app.querySelectorAll("[data-ndel]").forEach(function(b){ b.onclick = function(){ var n = b.getAttribute("data-ndel"); b.disabled = true;
+        editNicks(function(a){ return a.filter(function(x){ return x !== n; }); }).then(function(){ toast("Запрошення @" + n + " скасовано"); rAccess(); }).catch(function(e){ b.disabled = false; fail(e); }); }; });
+    }).catch(fail);
+  }
+
   /* ================= Налаштування ================= */
   function rSettings(){
     API.settings().then(function(st){
@@ -1821,10 +1870,6 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         '<p class="note">Зараз: ' + E(ex.join(" · ")) + ' … і так до максимуму ' + E(M(mx)) + '. Щомісяця (за київським часом) відлік починається знову.</p>' +
         '<p class="note">Бонус нараховується автоматично, коли кандидату, який прийшов за посиланням, ставлять статус «Відпрацював 2 тижні, оплату отримано».</p>' +
         (isAdmin ? '<button class="btn" id="s-save" style="justify-self:start">Зберегти</button>' : '<p class="note">Змінювати може лише адміністратор.</p>') + '</div>' +
-        '<div class="card" style="padding:20px;max-width:620px;margin-top:16px;display:grid;gap:10px"><h3 style="margin:0">Менеджери</h3>' +
-        '<div class="fld"><label>Telegram-ніки менеджерів (через кому, без @)</label><textarea id="s-mgr" placeholder="ivan_manager, olena_vdalo"' + dis + '>' + E(st.manager_tg || "") + '</textarea></div>' +
-        '<p class="note">Людина з цим ніком, увійшовши на сайті через Telegram (значок кабінету або /crm/), одразу потрапить у CRM як менеджер. Прибрати доступ — змініть роль на «Користувач» у вкладці «Реферали й баланси».</p>' +
-        (isAdmin ? '<button class="btn" id="s-mgr-save" style="justify-self:start">Зберегти менеджерів</button>' : '') + '</div>' +
         (isAdmin ? '<div class="card" style="padding:20px;max-width:620px;margin-top:16px;display:grid;gap:10px"><h3 style="margin:0">Заявки з форм Facebook / Instagram</h3>' +
           '<p class="note" id="fb-st">Перевіряю…</p>' +
           '<p class="note">Нові заявки з рекламних форм кожні 2 хв самі потрапляють сюди в «Заявки» (джерело «Форма Facebook/Instagram») і в Telegram-групу «Вдало Заявки» разом із Google-таблицею.</p>' +
@@ -1882,12 +1927,6 @@ tr.row:hover .ntx,.ntx:placeholder-shown{border-color:var(--line)}
         Promise.all([API.setSetting("work_start", v("w-s")), API.setSetting("work_end", v("w-e")), API.setSetting("work_days", dd.join(",")),
           API.setSetting("idle_min", Math.max(10, parseInt(v("w-i"), 10) || 45)), API.setSetting("late_min", Math.max(0, parseInt(v("w-l"), 10) || 0))])
           .then(function(){ toast("Робочий час збережено"); rSettings(); }).catch(fail);
-      };
-      var ms = document.getElementById("s-mgr-save");
-      if (ms) ms.onclick = function(){
-        var list = document.getElementById("s-mgr").value.split(/[\s,]+/).map(function(x){ return x.trim().replace(/^@/, "").toLowerCase(); }).filter(Boolean);
-        API.setSetting("manager_tg", list.join(", ")).then(function(){ return API.promoteManagers(list); })
-          .then(function(){ toast("Менеджерів збережено"); rSettings(); }).catch(fail);
       };
       var sv = document.getElementById("s-save");
       if (sv) sv.onclick = function(){
