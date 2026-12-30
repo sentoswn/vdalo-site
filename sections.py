@@ -138,3 +138,147 @@ PRIVACY = [
     ("Ваші права", ["Ви можете дізнатися, які ваші дані в нас є, виправити їх, відкликати згоду або попросити видалити все. Напишіть на info@vdalo-robota.com.ua або в месенджер +380 66 005 00 60 — відповімо протягом 7 днів."]),
     ("Зміни", ["Якщо політика зміниться, ми оновимо цю сторінку. Остання редакція — листопад 2026 року."]),
 ]
+
+
+# ---------- Калькулятор «брутто → на руки» (/kalkulator-zarplaty/) ----------
+# Формули 2027 року — зі статей skilky-na-ruky-*; ті самі в app/netto.js: змінювати разом (щороку в січні).
+def netto(c, g, zlec=False, young=False, stud=False, pit2=True, sick=True, decl=True, kids=0, teens=0):
+    """Повертає (внески, медичне, податок, бонус на дітей, на руки) за місяць; g — брутто."""
+    import math
+    r2 = lambda x: math.floor(x * 100 + 0.5 + 1e-6) / 100
+    up = lambda x: math.ceil(r2(x) - 1e-9)
+    fl = lambda x: math.floor(x * 100 + 1e-6) / 100
+    rnd = lambda x: math.floor(x + 0.5 + 1e-9)
+    soc = med = tax = bonus = 0
+    if c == "PL":
+        stud = zlec and stud
+        if not stud:
+            soc = r2(r2(g * 0.0976) + r2(g * 0.015) + (r2(g * 0.0245) if sick or not zlec else 0))
+            med = r2((g - soc) * 0.09)
+        base = max(0, rnd(g - soc - (r2((g - soc) * 0.2) if zlec else 250)))
+        if not (young or stud):
+            tax = max(0, rnd(base * 0.12 - (300 if pit2 else 0)))
+    elif c == "CZ":
+        soc, med, t = up(g * 0.071), up(g * 0.045), r2(g * 0.15)
+        if decl:
+            kb = (0, 1267, 3127, 5447)[kids]
+            t = max(0, t - 2570)
+            if kb > t:
+                bonus, t = (kb - t if g >= 12450 and kb - t >= 50 else 0), 0
+            else:
+                t -= kb
+        tax, bonus = rnd(t), rnd(bonus)
+    elif c == "LT":
+        soc, med = r2(g * 0.1252), r2(g * 0.0698)
+        npd = 747 if g <= 1245 else max(0, 747 - 0.49 * (g - 1245))
+        tax = r2(max(0, g - npd) * 0.2)
+    else:
+        soc, med = r2(fl(g * 0.04) + fl(g * 0.014) + fl(g * 0.03) + fl(g * 0.01)), fl(g * 0.05)
+        tax = r2(max(0, g - soc - med - (516.64 if decl else 0)) * 0.19)
+        bonus = kids * 100 + teens * 50 if decl else 0
+    return soc, med, tax, bonus, r2(g - soc - med - tax + bonus)
+
+
+NETTO = {
+    "path": "/kalkulator-zarplaty/", "updated": "30.12.2026",
+    "title": "Калькулятор зарплати 2027: брутто в суму на руки | Вдало",
+    "desc": "Скільки на руки в Польщі, Чехії, Литві й Словаччині: впишіть ставку й години. Калькулятор показує внески, податок і чисту зарплату за правилами 2027 року.",
+    "h1": "Калькулятор зарплати: скільки на руки в Польщі, Чехії, Литві й Словаччині",
+    "lead": "У вакансіях пишуть брутто, а на рахунок приходить менше. Впишіть ставку й години — побачите, скільки заберуть внески й податок за правилами 2027 року і скільки залишиться вам.",
+    "link": "Калькулятор: скільки на руки",
+}
+NETTO_CSS = ("<style>.nk{background:var(--grad);border-radius:28px;padding:clamp(18px,3vw,32px);margin:20px 0;display:grid;gap:18px}"
+             ".nk fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;gap:8px}.nk legend{font-weight:800;padding:0;margin-bottom:8px}"
+             ".nk [hidden]{display:none!important}.nk .ch{display:flex;flex-wrap:wrap;gap:8px}.nk .ch label{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:14px;background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer}"
+             ".nk .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.nk .two label{display:grid;gap:6px;font-weight:700;font-size:14px}"
+             ".nk input[type=number],.nk select{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);font:inherit;font-size:17px}"
+             ".nk .ck{display:flex;gap:10px;align-items:flex-start;font-weight:600;line-height:1.45;min-height:32px;cursor:pointer}.nk input[type=checkbox],.nk input[type=radio]{width:20px;height:20px;flex:0 0 20px;margin:1px 0 0;accent-color:var(--ink)}"
+             ".nk .out{background:var(--surface);color:var(--ink);border-radius:20px;padding:16px 18px;display:grid;gap:8px}.nk .out div{display:flex;justify-content:space-between;gap:14px;font-weight:600}.nk .out b{font-variant-numeric:tabular-nums;white-space:nowrap}"
+             ".nk .out .sum{border-top:1px solid var(--line);padding-top:10px;font-size:20px;font-weight:800}.nk .warn2{margin:0;font-size:14px;font-weight:600;line-height:1.5}</style>")
+
+
+def netto_form():
+    radio = lambda n, v, t, on=False: f'<label><input type="radio" name="{n}" value="{v}"{" checked" if on else ""}><span>{t}</span></label>'
+    ck = lambda n, t, on=False: f'<label class="ck"><input type="checkbox" name="{n}"{" checked" if on else ""}><span>{t}</span></label>'
+    sel = lambda n, t, k: f'<label>{t}<select name="{n}">' + "".join(f'<option value="{i}">{i}</option>' for i in range(k + 1)) + "</select></label>"
+    row = lambda i, t, rid="": f'<div{f" id={chr(34)}{rid}{chr(34)}" if rid else ""}><span>{t}</span><b id="{i}">—</b></div>'
+    return (NETTO_CSS + '<form class="nk" id="nk" novalidate>'
+            '<fieldset><legend>Країна</legend><div class="ch">' + radio("c", "PL", "Польща", True) + radio("c", "CZ", "Чехія") + radio("c", "LT", "Литва") + radio("c", "SK", "Словаччина") + "</div></fieldset>"
+            '<fieldset data-c="PL"><legend>Договір</legend><div class="ch">' + radio("pl-t", "zlec", "Доручення (zlecenie)", True) + radio("pl-t", "prac", "Трудовий") + "</div></fieldset>"
+            '<fieldset><legend>Зарплата брутто</legend><div class="ch">' + radio("m", "h", "За годину", True) + radio("m", "g", "За місяць") + "</div>"
+            '<div class="two" data-m="h"><label><span>Ставка брутто, <span data-cur>zł</span></span><input type="number" id="nk-r" inputmode="decimal" min="0" step="any" value="32.30"></label>'
+            '<label>Годин на місяць<input type="number" id="nk-h" inputmode="decimal" min="0" step="any" value="168"></label></div>'
+            '<div class="two" data-m="g"><label><span>Брутто за місяць, <span data-cur>zł</span></span><input type="number" id="nk-g" inputmode="decimal" min="0" step="any" value="4950"></label></div></fieldset>'
+            '<fieldset data-c="PL"><legend>Про вас</legend>' + ck("pl-u26", "Мені ще немає 26 років") + ck("pl-pit2", "Подаю заяву PIT-2", True)
+            + '<div id="nk-zl" style="display:grid;gap:8px">' + ck("pl-stud", "Навчаюся і мені ще немає 26 років") + ck("pl-sick", "Плачу добровільний лікарняний внесок", True) + "</div></fieldset>"
+            '<fieldset data-c="CZ"><legend>Про вас</legend>' + ck("cz-pr", "Підписую заяву prohlášení poplatníka", True) + '<div class="two">' + sel("cz-k", "Дітей, на яких оформлено пільгу", 3) + "</div></fieldset>"
+            '<fieldset data-c="SK"><legend>Про вас</legend>' + ck("sk-pr", "Підписую заяву на неоподатковувану частину (NČZD)", True) + '<div class="two">' + sel("sk-k1", "Дітей до 15 років", 2) + sel("sk-k2", "Дітей 15–18 років", 2) + "</div></fieldset>"
+            '<div class="out" aria-live="polite">' + row("nk-o-g", "Брутто за місяць") + row("nk-o-s", "Соціальні внески") + row("nk-o-m", "Медичне страхування") + row("nk-o-t", "Податок") + row("nk-o-b", "Бонус на дітей", "nk-rb")
+            + '<div class="sum"><span>На руки</span><b id="nk-o-n">—</b></div>' + row("nk-o-h", "На руки за годину", "nk-rh") + "</div>"
+            '<p class="warn2" id="nk-low" hidden>Це менше за мінімальну зарплату 2027 року за повний місяць. Для неповного часу так буває, але тоді правила внесків можуть відрізнятися.</p>'
+            '<p class="warn2" id="nk-high" hidden>За такого доходу діють вищі ставки податку або менші пільги. Калькулятор їх не враховує, тож реальна сума буде меншою.</p>'
+            '<p class="warn2">Орієнтовний розрахунок для податкового резидента, без утримань за житло. Точну суму дасть бухгалтерія роботодавця.</p></form>')
+
+
+NETTO_EXAMPLES = [  # (підпис, країна, валюта, брутто, параметри)
+    ("Польща, трудовий договір, мінімальна зарплата", "PL", "zł", 4950, {}),
+    ("Польща, zlecenie, 32,30 zł × 168 год", "PL", "zł", 5426.40, {"zlec": True}),
+    ("Польща, zlecenie, 35 zł × 200 год", "PL", "zł", 7000, {"zlec": True}),
+    ("Чехія, мінімальна зарплата", "CZ", "Kč", 24900, {}),
+    ("Чехія, 165 Kč × 168 год", "CZ", "Kč", 27720, {}),
+    ("Литва, мінімальна зарплата", "LT", "€", 1245, {}),
+    ("Литва, 1500 €", "LT", "€", 1500, {}),
+    ("Словаччина, мінімальна зарплата", "SK", "€", 972, {}),
+    ("Словаччина, 1200 €", "SK", "€", 1200, {}),
+]
+
+
+def netto_body():
+    f2 = lambda x: f"{x:,.2f}".replace(",", " ").replace(".", ",")
+    rows = []
+    for t, c, cur, g, kw in NETTO_EXAMPLES:
+        s, m, tx, b, n = netto(c, g, **kw)
+        rows.append(f"<tr><td>{t}</td><td>{f2(g)} {cur}</td><td>{f2(s + m)}</td><td>{f2(tx)}</td><td><b>{f2(n)} {cur}</b></td><td>{round(100 * n / g)}%</td></tr>")
+    return f"""
+<h2>Скільки на руки у 2027 році: готові приклади</h2>
+<p>Розрахунок за повний місяць для людини від 26 років без дітей, яка подала податкову заяву роботодавцю: PIT-2 у Польщі, prohlášení poplatníka в Чехії, заяву на NČZD у Словаччині.</p>
+<div class="tbl"><table>
+<tr><th>Країна й ставка</th><th>Брутто</th><th>Усі внески</th><th>Податок</th><th>На руки</th><th>Частка брутто</th></tr>
+{"".join(rows)}
+</table></div>
+<p>Порівнюйте не відсотки, а те, що лишиться після житла й дороги. Вища ставка без житла може дати менше, ніж нижча з безкоштовною кімнатою.</p>
+
+<h2>Як ми рахуємо</h2>
+<h3>Польща</h3>
+<p>Від брутто віднімаємо внески ZUS: 13,71% за трудовим договором, а за договором доручення без лікарняного внеску — 11,26%. З решти беремо 9% медичного внеску. Податок — 12% від суми після ZUS і витрат на отримання доходу (250 zł за трудовим договором, 20% за дорученням), мінус 300 zł, якщо подано PIT-2. До 26 років податку немає, а студенти до 26 на дорученні не платять і внесків. Докладно — у статті <a href="/statti/skilky-na-ruky-v-polshchi/">скільки на руки в Польщі</a>.</p>
+<h3>Чехія</h3>
+<p>Соціальне страхування — 7,1%, медичне — 4,5%, податок — 15% від брутто мінус 2570 Kč на місяць за підписаною заявою. На першу дитину знижка 1267 Kč, на другу — 1860 Kč, на третю — 2320 Kč. Докладно — у статті <a href="/statti/skilky-na-ruky-v-chekhii/">скільки на руки в Чехії</a>.</p>
+<h3>Литва</h3>
+<p>Внески Sodra у 2027 році — 19,5%: 12,52% соціальних і 6,98% медичних. Податок — 20% від брутто мінус неоподатковуваний мінімум (NPD). Він дорівнює 747 € за мінімальної зарплати й зменшується на 0,49 € з кожного євро понад 1245 €. Докладно — у статті <a href="/statti/skilky-na-ruky-v-lytvi/">скільки на руки в Литві</a>.</p>
+<h3>Словаччина</h3>
+<p>Соціальні внески — 9,4%, медичний — 5%. Податок — 19% від суми після внесків і неоподатковуваної частини 516,64 € на місяць. Бонус на дитину до 15 років — 100 €, від 15 до 18 — 50 €. Докладно — у статті <a href="/statti/skilky-na-ruky-v-slovachchyni/">скільки на руки в Словаччині</a>.</p>
+
+<h2>Чого калькулятор не враховує</h2>
+<ul>
+<li>Плату за житло, доїзд, харчування та інші утримання, на які ви погодилися.</li>
+<li>Польський податок 20% для нерезидентів на договорі доручення: у перші місяці на руки може бути менше.</li>
+<li>Додаткові пенсійні програми, як-от PPK у Польщі чи II рівень у Литві.</li>
+<li>Чеські угоди DPP і DPČ нижче ліміту, з яких не платять страхування.</li>
+<li>Нічні й понаднормові доплати окремим рядком: додайте їх до брутто за місяць самі.</li>
+</ul>
+<p>Результат може відрізнятися від розрахункового листа на кілька злотих, крон чи центів через правила округлення.</p>
+<p>Яку ставку вважати нормальною, підкажуть дані наших вакансій: <a href="/statystyka/">скільки платять українцям у Польщі</a>.</p>
+
+<h2>Часті запитання</h2>
+<h3>Скільки відсотків зарплати залишається на руки?</h3>
+<p>За мінімальної зарплати 2027 року — близько 75% брутто в Польщі за трудовим договором, 84% у Чехії, 72% у Литві й 79% у Словаччині.</p>
+<h3>Скільки на руки зі ставки 32,30 zł за годину?</h3>
+<p>За договором доручення на 168 годин — близько 4111 zł, або 24,47 zł за годину. Студент до 26 років отримає всі 5426,40 zł.</p>
+<h3>Чому мені нарахували менше, ніж показує калькулятор?</h3>
+<p>Найчастіше не подано податкову заяву, утримано плату за житло або враховано менше годин. Звірте ці три речі в розрахунковому листі.</p>
+<h3>Чи однаково рахують для українців і місцевих?</h3>
+<p>Так, ставки внесків і податку не залежать від громадянства. Різницю може дати податкове резидентство.</p>
+"""
+
+
+NETTO_SRC = ["skilky-na-ruky-v-polshchi", "skilky-na-ruky-v-chekhii", "skilky-na-ruky-v-lytvi", "skilky-na-ruky-v-slovachchyni"]

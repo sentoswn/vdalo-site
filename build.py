@@ -866,7 +866,7 @@ KEY_ARTICLES = {
     "robota-v-polshchi": ["dokumenty-dlia-roboty-v-polshchi", "skilky-na-ruky-v-polshchi", "dohovir-doruchennia-chy-trudovyi", "zhytlo-vid-robotodavtsia"],
     "robota-v-chekhii": ["dokumenty-dlia-roboty-v-chekhii", "skilky-na-ruky-v-chekhii", "dpp-dpc-v-chekhii", "medychne-strakhuvannia-v-chekhii"],
     "robota-v-lytvi": ["dokumenty-dlia-roboty-v-lytvi", "skilky-na-ruky-v-lytvi", "trudovyi-dohovir-u-lytvi", "medychne-strakhuvannia-v-lytvi", "likarnianyi-v-lytvi"],
-    "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni", "medychne-strakhuvannia-v-slovachchyni"],
+    "robota-v-slovachchyni": ["dokumenty-dlia-roboty-v-slovachchyni", "skilky-na-ruky-v-slovachchyni", "trudovyi-dohovir-u-slovachchyni", "likarnianyi-v-slovachchyni", "medychne-strakhuvannia-v-slovachchyni", "nadhodyny-i-nichni-v-slovachchyni"],
     # професії й групи: спершу стаття саме про цю роботу, потім гроші, документи, умови
     "robota-na-skladi": ["robota-na-skladi-v-polshchi", "skilky-na-ruky-v-polshchi", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
     "robota-na-vyrobnytstvi": ["robota-v-polshchi-bez-znannia-movy", "robota-na-vyrobnytstvi-v-chekhii", "nichna-zmina-ta-nadhodyny", "medohliad-i-bhp-pered-robotoiu"],
@@ -949,7 +949,7 @@ def article_foot(a, live):
     """Підвал сторінки статті: напрямки, статті того самого розділу й сторінки компанії (повний список статей — на /statti/)."""
     near = related_articles(a, len(ARTICLES))
     near = [x for x in near if article_group(x) == article_group(a)][3:9]
-    arts = '<div class="links" style="margin-top:6px">' + "".join(f'<a href="/statti/{x["slug"]}/">{esc(x["h1"])}</a>' for x in near) + '<a href="/statti/">Усі статті</a><a href="/statystyka/">Статистика ставок у вакансіях</a></div>'
+    arts = '<div class="links" style="margin-top:6px">' + "".join(f'<a href="/statti/{x["slug"]}/">{esc(x["h1"])}</a>' for x in near) + '<a href="/statti/">Усі статті</a><a href="/statystyka/">Статистика ставок у вакансіях</a><a href="/kalkulator-zarplaty/">Калькулятор: скільки на руки</a></div>'
     sec = '<b style="display:block;margin-top:16px">Про компанію</b><div class="links" style="margin-top:6px">' + "".join(f'<a href="{SEC.PAGES[k]["path"]}">{esc(SEC.PAGES[k]["label"])}</a>' for k in SEC.ORDER + ["privacy"]) + "</div>"
     return ('\n  <div class="flinks"><b>Робота за кордоном</b>' + links_html(live).replace('class="links"', 'class="links" style="margin-top:6px"')
             + '<b style="display:block;margin-top:16px">Ще за цією темою</b>' + arts + sec + "</div>\n  ")
@@ -960,7 +960,7 @@ def text_section(h2, paras, s, live, current, arts=()):
     fx = facts_html(s) if s else ""
     ah = ('<h3 style="margin-top:26px">Корисні статті</h3><div class="links">'
           + "".join(f'<a href="/statti/{a["slug"]}/">{esc(a["h1"])}</a>' for a in arts)
-          + '<a href="/statystyka/">Статистика ставок у вакансіях</a></div>') if arts else ""
+          + '<a href="/statystyka/">Статистика ставок у вакансіях</a><a href="/kalkulator-zarplaty/">Калькулятор: скільки на руки</a></div>') if arts else ""
     return ('\n  <section id="umovy" aria-labelledby="seo-h"><div class="seo">'
             f'<div class="seo-grid{" has-f" if fx else ""}"><div class="seo-txt"><h2 id="seo-h">{esc(h2)}</h2>{body}</div>{fx}</div>'
             + ah
@@ -983,7 +983,7 @@ def landing_faq(p):
 
 
 def foot_links(live):
-    arts = '<div class="links" style="margin-top:6px"><a href="/statti/">Усі статті</a><a href="/statystyka/">Статистика ставок у вакансіях</a>' + "".join(f'<a href="/statti/{a["slug"]}/">{esc(a["h1"])}</a>' for a in ARTICLES) + "</div>"
+    arts = '<div class="links" style="margin-top:6px"><a href="/statti/">Усі статті</a><a href="/statystyka/">Статистика ставок у вакансіях</a><a href="/kalkulator-zarplaty/">Калькулятор: скільки на руки</a>' + "".join(f'<a href="/statti/{a["slug"]}/">{esc(a["h1"])}</a>' for a in ARTICLES) + "</div>"
     sec = '<b style="display:block;margin-top:16px">Про компанію</b><div class="links" style="margin-top:6px">' + "".join(f'<a href="{SEC.PAGES[k]["path"]}">{esc(SEC.PAGES[k]["label"])}</a>' for k in SEC.ORDER + ["privacy"]) + "</div>"
     return ('\n  <div class="flinks"><b>Робота за кордоном</b>' + links_html(live).replace('class="links"', 'class="links" style="margin-top:6px"')
             + '<b style="display:block;margin-top:16px">Корисні статті</b>' + arts + sec + "</div>\n  ")
@@ -1084,7 +1084,7 @@ VAC_ARTICLES = {
                                               "labor": "vyprobuvalnyi-termin-v-polshchi", "": "dokumenty-dlia-roboty-v-polshchi"}),
     "Литва": ("skilky-na-ruky-v-lytvi", {"": "trudovyi-dohovir-u-lytvi"}),
     "Чехія": ("skilky-na-ruky-v-chekhii", {"temp": "yak-perevirytu-ahentsiiu-v-chekhii", "": "dokumenty-dlia-roboty-v-chekhii"}),
-    "Словаччина": ("skilky-na-ruky-v-slovachchyni", {"": "trudovyi-dohovir-u-slovachchyni"}),
+    "Словаччина": ("skilky-na-ruky-v-slovachchyni", {"temp": "yak-perevirytu-ahentsiiu-v-slovachchyni", "": "trudovyi-dohovir-u-slovachchyni"}),
 }
 # особливість вакансії (перша, що підійшла) → стаття; країна None — для всіх країн
 VAC_ARTICLE_RULES = [
@@ -1092,6 +1092,7 @@ VAC_ARTICLE_RULES = [
     ("Польща", lambda v: re.search(r"будів|зварюв|зварник|електрик|маляр|монтер", v["title"], re.I), "robota-na-budivnytstvi-v-polshchi"),
     ("Польща", lambda v: v.get("night") == "Так", "nichna-zmina-ta-nadhodyny"),
     ("Чехія", lambda v: v.get("night") == "Так", "nadhodyny-i-nichni-v-chekhii"),
+    ("Словаччина", lambda v: v.get("night") == "Так", "nadhodyny-i-nichni-v-slovachchyni"),
     ("Литва", lambda v: True, "likarnianyi-v-lytvi"),
     ("Словаччина", lambda v: True, "medychne-strakhuvannia-v-slovachchyni"),
     (None, lambda v: v.get("_h"), "zhytlo-vid-robotodavtsia"),
@@ -1730,6 +1731,18 @@ STAT_DESC = "Медіанна ставка брутто й на руки, год
 STAT_LEAD = "Рахуємо не з чужих оглядів, а з власного каталогу: ставки, години, житло й договори в усіх вакансіях, які відкриті сьогодні."
 
 
+# ---------- /kalkulator-zarplaty/: брутто → на руки ----------
+def netto_page():
+    """(hero-HTML, JSON-LD): форма, готові приклади й пояснення формул — у sections.py (NETTO), скрипт — app/netto.js."""
+    N, arts = SEC.NETTO, {x["slug"]: x for x in ARTICLES}
+    src = list(dict.fromkeys((arts[s]["h1"], SITE + f"/statti/{s}/") for s in SEC.NETTO_SRC if s in arts))
+    a = {"slug": "", "h1": N["h1"], "lead": N["lead"], "updated": N["updated"], "read": "4 хв", "body": SEC.netto_body(), "pages": ["robota-v-polshchi", "robota-v-chekhii", "robota-v-lytvi", "robota-v-slovachchyni"]}
+    lead = f'<p class="lead">{esc(N["lead"])}</p>'
+    js = open(os.path.join(ROOT, "app", "netto.js"), encoding="utf-8").read()
+    hero = article_page(a).replace('<a href="/statti/">Статті</a><span aria-hidden="true">›</span>', "", 1).replace(lead, lead + SEC.netto_form(), 1)
+    return hero + "<script>\n" + js + "</script>\n  ", article_faq_ld(a)
+
+
 def main():
     tpl = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
     vp = os.path.join(ROOT, "vacancies.json")
@@ -1925,6 +1938,18 @@ def main():
         t = inner(t)
         write(STAT_PATH, t)
         sitemap.append((STAT_PATH, TODAY.isoformat(), "daily", "0.8"))
+
+    # калькулятор «брутто → на руки»: /kalkulator-zarplaty/
+    N = SEC.NETTO
+    n_hero, n_faq = netto_page()
+    t = region(tpl, "head", head(N["title"], N["desc"], N["path"], [n_faq, crumbs_ld([("Головна", "/"), (N["h1"], N["path"])])], {"ids": [v["id"] for v in hot]}))
+    t = region(t, "hero", "\n  " + n_hero)
+    t = region(t, "vach", "Вакансії, відкриті зараз")
+    t = region(t, "grid", grid_html(hot))
+    t = region(t, "text", text_section("Напрямки", [], None, live, None))
+    t = inner(t)
+    write(N["path"], t)
+    sitemap.append((N["path"], "-".join(reversed(N["updated"].split("."))), "monthly", "0.8"))
 
     # сторінки розділів: Як це працює, Приведи друга, Питання, Контакти, Про нас
     ch = '<svg class="i"><use href="#i-chev"/></svg>'

@@ -38,7 +38,7 @@ CALC = re.compile(r"(?<![\d,.])(1[4-8]\d)(?: годин\w*)? × (\d{2,3}(?:,\d+)
 VAC_KINDS = {"labor", "zlec", "temp", "night"}  # ключі ARTICLE_VAC_KINDS у build.py
 MIN_INBOUND = 2  # скільки статей мають посилатися на статтю в тексті
 SERVICE = {"", "statti", "vakansii", "zayavka", "kontakty", "pro-nas", "pytannia", "yak-tse-pratsiuie",
-           "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v", "statystyka"}
+           "robotodavtsiam", "pryvedy-druha", "konfidentsiinist", "kabinet", "v", "statystyka", "kalkulator-zarplaty"}
 
 
 def landing_slugs():

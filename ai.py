@@ -146,6 +146,9 @@ def main():
         pages.append(f"- [{p['h1']}]({SITE}/{p['slug']}/): {B.nvac(len(l))}. {p['lead']}")
     if os.path.exists(os.path.join(ROOT, "statystyka", "index.html")):
         pages.append(f"- [{B.STAT_H1}]({SITE}{B.STAT_PATH}): {B.STAT_DESC}")
+    N = B.SEC.NETTO
+    if os.path.exists(os.path.join(ROOT, N["path"].strip("/"), "index.html")):
+        pages.append(f"- [{N['h1']}]({SITE}{N['path']}): {N['desc']}")
     pages += [f"- [Як це працює]({SITE}/yak-tse-pratsiuie/): як поїхати на роботу за кордон покроково",
               f"- [Часті питання]({SITE}/pytannia/): оплата, податки, житло, договір, документи",
               f"- [Приведи друга]({SITE}/pryvedy-druha/): бонус за рекомендацію",
