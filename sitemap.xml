@@ -140,7 +140,7 @@
   <url><loc>https://vdalo-robota.com.ua/vakansii/1893915/</loc><lastmod>2026-12-29</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/dokumenty-dlia-roboty-v-polshchi/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/dohovir-doruchennia-chy-trudovyi/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/shcho-vziaty-v-dorohu/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/skilky-na-ruky-v-polshchi/</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-v-polshchi-bez-znannia-movy/</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -225,8 +225,11 @@
   <url><loc>https://vdalo-robota.com.ua/statti/perevirka-robotodavtsia-za-nip/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/medychne-strakhuvannia-v-slovachchyni/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/likarnianyi-v-lytvi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/nadhodyny-i-nichni-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/yak-perevirytu-ahentsiiu-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statystyka/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/kalkulator-zarplaty/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vdalo-robota.com.ua/yak-tse-pratsiuie/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pryvedy-druha/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pytannia/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
@@ -654,9 +657,9 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/dohovir-doruchennia-chy-trudovyi/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/dohovir-doruchennia-chy-trudovyi/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/dohovir-doruchennia-chy-trudovyi/</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/ru/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/en/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/pl/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/yak-ne-potrapyty-do-shakhraiv/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/shcho-vziaty-v-dorohu/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/shcho-vziaty-v-dorohu/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/shcho-vziaty-v-dorohu/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -909,12 +912,21 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/likarnianyi-v-lytvi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/likarnianyi-v-lytvi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/likarnianyi-v-lytvi/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/nadhodyny-i-nichni-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/nadhodyny-i-nichni-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/nadhodyny-i-nichni-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/yak-perevirytu-ahentsiiu-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/yak-perevirytu-ahentsiiu-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/yak-perevirytu-ahentsiiu-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statystyka/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statystyka/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statystyka/</loc><lastmod>2026-12-30</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/kalkulator-zarplaty/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/kalkulator-zarplaty/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/kalkulator-zarplaty/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/yak-tse-pratsiuie/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/yak-tse-pratsiuie/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/yak-tse-pratsiuie/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>

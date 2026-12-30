@@ -430,6 +430,9 @@ section.vpage{padding-top:14px}
 .art .tbl{overflow-x:auto;margin:12px 0}
 .art table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
 .art .tbl.fit table{min-width:0}
+.art .tbl.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
+.tbl-hint{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 -6px}
+.tbl-hint+.tbl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #tsyfry{scroll-margin-top:80px}#tsyfry .fit table{max-width:640px}#tsyfry .wide table{min-width:760px}#tsyfry details{margin-top:16px}#tsyfry .wide td:nth-child(3),#tsyfry .wide td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
 .art th,.art td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .art th{font-weight:800;background:var(--soft)}
@@ -861,7 +864,7 @@ body.mnav-open .fab{display:none}
 <tr><td>27 720 Kč (165 Kč × 168 h)</td><td>1969 Kč</td><td>1248 Kč</td><td>1588 Kč</td><td><b>22 915 Kč</b></td></tr>
 <tr><td>40 000 Kč</td><td>2840 Kč</td><td>1800 Kč</td><td>3430 Kč</td><td><b>31 930 Kč</b></td></tr>
 <tr><td>40 000 Kč, jedno dziecko</td><td>2840 Kč</td><td>1800 Kč</td><td>2163 Kč</td><td><b>33 197 Kč</b></td></tr>
-<tr><td>40 000 Kč, dwoje dzieci</td><td>2840 Kč</td><td>1800 Kč</td><td>303 Kč</td><td><b>34 627 Kč</b></td></tr>
+<tr><td>40 000 Kč, dwoje dzieci</td><td>2840 Kč</td><td>1800 Kč</td><td>303 Kč</td><td><b>35 057 Kč</b></td></tr>
 </table></div>
 <p>Kwoty zaokrąglono do korony; dokładna kwota na pasku może różnić się o kilka koron przez zasady zaokrąglania. Porównanie z Litwą i Słowacją — w artykule <a href="/pl/statti/minimalna-zarplata-lytva-chekhiia-slovachchyna/">płaca minimalna na Litwie, w Czechach i na Słowacji</a>.</p>
 
@@ -873,6 +876,8 @@ body.mnav-open .fab{display:none}
 <li><b>Ulgi.</b> Odejmij od podatku 2570 Kč i ulgi na dzieci. Podatek nie może być niższy niż zero — nadwyżka ulgi na dzieci wraca jako bonus.</li>
 <li><b>Na rękę.</b> Brutto − ubezpieczenia − podatek po ulgach.</li>
 </ol>
+
+<p>Aby nie liczyć ręcznie, skorzystaj z <a href="/pl/kalkulator-zarplaty/">kalkulatora wynagrodzeń</a>: pokazuje składki, podatek i kwotę na rękę.</p>
 
 <h2 id="pryklad-ta-sama-robota-z-zaiavoiu">Przykład: ta sama praca z oświadczeniem i bez niego</h2>
 <p>Przykład umowny: Ołena pracuje przy pakowaniu za 165 Kč za godzinę, 168 godzin miesięcznie — 27 720 Kč brutto.</p>
@@ -1031,7 +1036,7 @@ body.mnav-open .fab{display:none}
 
 <footer>
   <!--seo:foot-->
-  <div class="flinks"><b>Praca za granicą</b><div class="links" style="margin-top:6px"><a href="/pl/">Wszystkie oferty</a><a href="/pl/robota-v-polshchi/">Praca w Polsce · 114</a><a href="/pl/robota-v-lytvi/">Praca na Litwie · 5</a><a href="/pl/robota-v-chekhii/">Praca w Czechach · 2</a><a href="/pl/robota-v-slovachchyni/">Praca na Słowacji · 0</a><a href="/pl/robota-u-vrotslavi/">Wrocław · 4</a><a href="/pl/robota-v-gdansku/">Gdańsk · 16</a><a href="/pl/robota-v-bydgoshchi/">Bydgoszcz · 4</a><a href="/pl/robota-v-lodzi/">Łódź · 5</a><a href="/pl/robota-na-skladi/">Praca w magazynie · 63</a><a href="/pl/robota-na-vyrobnytstvi/">Praca w fabryce · 91</a><a href="/pl/robota-na-kharchovomu-vyrobnytstvi/">Przetwórstwo mięsa i ryb · 24</a><a href="/pl/vodii-navantazhuvacha/">Operator wózka widłowego · 17</a><a href="/pl/robota-dlia-zhinok/">Dla kobiet · 69</a><a href="/pl/robota-dlia-cholovikiv/">Dla mężczyzn · 118</a><a href="/pl/robota-dlia-par/">Dla par · 66</a><a href="/pl/robota-v-polshchi-dlia-studentiv/">Dla studentów · 87</a></div><b style="display:block;margin-top:16px">Więcej na ten temat</b><div class="links" style="margin-top:6px"><a href="/pl/statti/nadhodyny-i-nichni-v-chekhii/">Nadgodziny, dodatki nocne i świąteczne w Czechach: ile się płaci i ile godzin wolno</a><a href="/pl/statti/likarnianyi-v-chekhii/">Zwolnienie lekarskie w Czechach: kto płaci przez pierwsze 14 dni, ile i jak nie stracić świadczenia</a><a href="/pl/statti/bankivskyi-rakhunok-u-chekhii/">Konto bankowe w Czechach dla Ukraińców: dokumenty, konto podstawowe i co robić po odmowie</a><a href="/pl/statti/dpp-dpc-v-chekhii/">DPP i DPČ w Czechach w 2027 r.: limity godzin, podatek i ubezpieczenie dla Ukraińców</a><a href="/pl/statti/yak-perevirytu-ahentsiiu-v-chekhii/">Jak sprawdzić agenturę práce w Czechach: rejestr MPSV, umowa i Twoje prawa</a><a href="/pl/statti/robota-v-chekhii-bez-tymchasovoho-zakhystu/">Praca w Czechach bez ochrony czasowej: karta pracownicza i wiza do pracy w 2026 r.</a><a href="/pl/statti/">Wszystkie artykuły</a><a href="/pl/statystyka/">Statystyka stawek w ofertach</a></div><b style="display:block;margin-top:16px">O firmie</b><div class="links" style="margin-top:6px"><a href="/pl/yak-tse-pratsiuie/">Jak to działa</a><a href="/pl/pryvedy-druha/">Poleć znajomego</a><a href="/pl/pytannia/">Pytania</a><a href="/pl/pro-nas/">O nas</a><a href="/pl/kontakty/">Kontakt</a><a href="/pl/konfidentsiinist/">Prywatność</a></div></div>
+  <div class="flinks"><b>Praca za granicą</b><div class="links" style="margin-top:6px"><a href="/pl/">Wszystkie oferty</a><a href="/pl/robota-v-polshchi/">Praca w Polsce · 114</a><a href="/pl/robota-v-lytvi/">Praca na Litwie · 5</a><a href="/pl/robota-v-chekhii/">Praca w Czechach · 2</a><a href="/pl/robota-v-slovachchyni/">Praca na Słowacji · 0</a><a href="/pl/robota-u-vrotslavi/">Wrocław · 4</a><a href="/pl/robota-v-gdansku/">Gdańsk · 16</a><a href="/pl/robota-v-bydgoshchi/">Bydgoszcz · 4</a><a href="/pl/robota-v-lodzi/">Łódź · 5</a><a href="/pl/robota-na-skladi/">Praca w magazynie · 63</a><a href="/pl/robota-na-vyrobnytstvi/">Praca w fabryce · 91</a><a href="/pl/robota-na-kharchovomu-vyrobnytstvi/">Przetwórstwo mięsa i ryb · 24</a><a href="/pl/vodii-navantazhuvacha/">Operator wózka widłowego · 17</a><a href="/pl/robota-dlia-zhinok/">Dla kobiet · 69</a><a href="/pl/robota-dlia-cholovikiv/">Dla mężczyzn · 118</a><a href="/pl/robota-dlia-par/">Dla par · 66</a><a href="/pl/robota-v-polshchi-dlia-studentiv/">Dla studentów · 87</a></div><b style="display:block;margin-top:16px">Więcej na ten temat</b><div class="links" style="margin-top:6px"><a href="/pl/statti/nadhodyny-i-nichni-v-chekhii/">Nadgodziny, dodatki nocne i świąteczne w Czechach: ile się płaci i ile godzin wolno</a><a href="/pl/statti/likarnianyi-v-chekhii/">Zwolnienie lekarskie w Czechach: kto płaci przez pierwsze 14 dni, ile i jak nie stracić świadczenia</a><a href="/pl/statti/bankivskyi-rakhunok-u-chekhii/">Konto bankowe w Czechach dla Ukraińców: dokumenty, konto podstawowe i co robić po odmowie</a><a href="/pl/statti/dpp-dpc-v-chekhii/">DPP i DPČ w Czechach w 2027 r.: limity godzin, podatek i ubezpieczenie dla Ukraińców</a><a href="/pl/statti/yak-perevirytu-ahentsiiu-v-chekhii/">Jak sprawdzić agenturę práce w Czechach: rejestr MPSV, umowa i Twoje prawa</a><a href="/pl/statti/robota-v-chekhii-bez-tymchasovoho-zakhystu/">Praca w Czechach bez ochrony czasowej: karta pracownicza i wiza do pracy w 2026 r.</a><a href="/pl/statti/">Wszystkie artykuły</a><a href="/pl/statystyka/">Statystyka stawek w ofertach</a><a href="/pl/kalkulator-zarplaty/">Kalkulator: ile na rękę</a></div><b style="display:block;margin-top:16px">O firmie</b><div class="links" style="margin-top:6px"><a href="/pl/yak-tse-pratsiuie/">Jak to działa</a><a href="/pl/pryvedy-druha/">Poleć znajomego</a><a href="/pl/pytannia/">Pytania</a><a href="/pl/pro-nas/">O nas</a><a href="/pl/kontakty/">Kontakt</a><a href="/pl/konfidentsiinist/">Prywatność</a></div></div>
   <!--/seo:foot-->
   <div class="wrap">
     <span>© 2026 Vdalo · Praca w Europie</span>
@@ -2268,6 +2273,22 @@ window.VdaloTrack = window.VdaloTrack || (function(){
     document.addEventListener("visibilitychange",start);
     if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ seen=es[0].isIntersecting; start(); },{threshold:0.3}).observe(box); }
     else { seen=true; start(); }
+  })();
+
+  /* ---------- Широкі таблиці: підказка про прокрутку, коли стовпчики не влазять ---------- */
+  (function(){
+    var ts=[].slice.call(document.querySelectorAll(".art .tbl")); if(!ts.length) return;
+    // текст статей скрипт мов не чіпає, тому переклад підказки — тут
+    var hint={ru:"Листайте таблицу вбок →",en:"Swipe the table sideways →",pl:"Przesuń tabelę w bok →"}[window.VDALO_LANG]||"Гортайте таблицю вбік →";
+    function upd(t){
+      var wide=t.clientWidth>0&&t.scrollWidth>t.clientWidth+4, h=t.previousElementSibling, has=h&&h.className==="tbl-hint";
+      if(wide&&!has){ h=document.createElement("div"); h.className="tbl-hint"; h.textContent=hint; t.parentNode.insertBefore(h,t); t.tabIndex=0; }
+      if(!wide&&has){ h.remove(); t.removeAttribute("tabindex"); }
+      t.classList.toggle("more",wide&&t.scrollLeft+t.clientWidth<t.scrollWidth-4);
+    }
+    function run(){ ts.forEach(upd); }
+    ts.forEach(function(t){ t.addEventListener("scroll",function(){ upd(t); },{passive:true}); var d=t.closest("details"); if(d) d.addEventListener("toggle",run); });
+    addEventListener("resize",run); run();
   })();
 
   /* ---------- Калькулятор заощаджень ---------- */

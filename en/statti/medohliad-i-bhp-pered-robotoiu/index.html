@@ -430,6 +430,9 @@ section.vpage{padding-top:14px}
 .art .tbl{overflow-x:auto;margin:12px 0}
 .art table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
 .art .tbl.fit table{min-width:0}
+.art .tbl.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
+.tbl-hint{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 -6px}
+.tbl-hint+.tbl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #tsyfry{scroll-margin-top:80px}#tsyfry .fit table{max-width:640px}#tsyfry .wide table{min-width:760px}#tsyfry details{margin-top:16px}#tsyfry .wide td:nth-child(3),#tsyfry .wide td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
 .art th,.art td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 .art th{font-weight:800;background:var(--soft)}
@@ -1024,7 +1027,7 @@ body.mnav-open .fab{display:none}
 
 <footer>
   <!--seo:foot-->
-  <div class="flinks"><b>Jobs abroad</b><div class="links" style="margin-top:6px"><a href="/en/">All jobs</a><a href="/en/robota-v-polshchi/">Jobs in Poland · 114</a><a href="/en/robota-v-lytvi/">Jobs in Lithuania · 5</a><a href="/en/robota-v-chekhii/">Jobs in Czechia · 2</a><a href="/en/robota-v-slovachchyni/">Jobs in Slovakia · 0</a><a href="/en/robota-u-vrotslavi/">Wrocław · 4</a><a href="/en/robota-v-gdansku/">Gdańsk · 16</a><a href="/en/robota-v-bydgoshchi/">Bydgoszcz · 4</a><a href="/en/robota-v-lodzi/">Łódź · 5</a><a href="/en/robota-na-skladi/">Warehouse jobs · 63</a><a href="/en/robota-na-vyrobnytstvi/">Factory jobs · 91</a><a href="/en/robota-na-kharchovomu-vyrobnytstvi/">Meat and fish processing · 24</a><a href="/en/vodii-navantazhuvacha/">Forklift driver · 17</a><a href="/en/robota-dlia-zhinok/">For women · 69</a><a href="/en/robota-dlia-cholovikiv/">For men · 118</a><a href="/en/robota-dlia-par/">For couples · 66</a><a href="/en/robota-v-polshchi-dlia-studentiv/">For students · 87</a></div><b style="display:block;margin-top:16px">More on this topic</b><div class="links" style="margin-top:6px"><a href="/en/statti/perevirka-robotodavtsia-za-nip/">How to check an employer in Poland by NIP: KRS, CEIDG, REGON and the VAT list</a><a href="/en/statti/karta-ekuz-dlia-ukraintsiv/">The EKUZ card for Ukrainians in Poland: who can get it and where it works</a><a href="/en/statti/dodatkova-robota-u-polshchi/">Second job in Poland: can you have two contracts and how ZUS and tax work</a><a href="/en/statti/karta-pobytu-na-robotu-dlia-ukraintsiv/">Residence card for work in Poland for Ukrainians: documents, cost, timing</a><a href="/en/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/">Accident at work in Poland: what to do, the accident report and ZUS benefits</a><a href="/en/statti/rozirvannia-trudovoho-dohovoru-v-polshchi/">Resigning from a job in Poland: notice periods, letter, mutual agreement</a><a href="/en/statti/">All articles</a><a href="/en/statystyka/">Pay statistics from our listings</a></div><b style="display:block;margin-top:16px">About the company</b><div class="links" style="margin-top:6px"><a href="/en/yak-tse-pratsiuie/">How it works</a><a href="/en/pryvedy-druha/">Refer a friend</a><a href="/en/pytannia/">FAQ</a><a href="/en/pro-nas/">About us</a><a href="/en/kontakty/">Contacts</a><a href="/en/konfidentsiinist/">Privacy</a></div></div>
+  <div class="flinks"><b>Jobs abroad</b><div class="links" style="margin-top:6px"><a href="/en/">All jobs</a><a href="/en/robota-v-polshchi/">Jobs in Poland · 114</a><a href="/en/robota-v-lytvi/">Jobs in Lithuania · 5</a><a href="/en/robota-v-chekhii/">Jobs in Czechia · 2</a><a href="/en/robota-v-slovachchyni/">Jobs in Slovakia · 0</a><a href="/en/robota-u-vrotslavi/">Wrocław · 4</a><a href="/en/robota-v-gdansku/">Gdańsk · 16</a><a href="/en/robota-v-bydgoshchi/">Bydgoszcz · 4</a><a href="/en/robota-v-lodzi/">Łódź · 5</a><a href="/en/robota-na-skladi/">Warehouse jobs · 63</a><a href="/en/robota-na-vyrobnytstvi/">Factory jobs · 91</a><a href="/en/robota-na-kharchovomu-vyrobnytstvi/">Meat and fish processing · 24</a><a href="/en/vodii-navantazhuvacha/">Forklift driver · 17</a><a href="/en/robota-dlia-zhinok/">For women · 69</a><a href="/en/robota-dlia-cholovikiv/">For men · 118</a><a href="/en/robota-dlia-par/">For couples · 66</a><a href="/en/robota-v-polshchi-dlia-studentiv/">For students · 87</a></div><b style="display:block;margin-top:16px">More on this topic</b><div class="links" style="margin-top:6px"><a href="/en/statti/perevirka-robotodavtsia-za-nip/">How to check an employer in Poland by NIP: KRS, CEIDG, REGON and the VAT list</a><a href="/en/statti/karta-ekuz-dlia-ukraintsiv/">The EKUZ card for Ukrainians in Poland: who can get it and where it works</a><a href="/en/statti/dodatkova-robota-u-polshchi/">Second job in Poland: can you have two contracts and how ZUS and tax work</a><a href="/en/statti/karta-pobytu-na-robotu-dlia-ukraintsiv/">Residence card for work in Poland for Ukrainians: documents, cost, timing</a><a href="/en/statti/neshchasnyi-vypadok-na-roboti-v-polshchi/">Accident at work in Poland: what to do, the accident report and ZUS benefits</a><a href="/en/statti/rozirvannia-trudovoho-dohovoru-v-polshchi/">Resigning from a job in Poland: notice periods, letter, mutual agreement</a><a href="/en/statti/">All articles</a><a href="/en/statystyka/">Pay statistics from our listings</a><a href="/en/kalkulator-zarplaty/">Calculator: take-home pay</a></div><b style="display:block;margin-top:16px">About the company</b><div class="links" style="margin-top:6px"><a href="/en/yak-tse-pratsiuie/">How it works</a><a href="/en/pryvedy-druha/">Refer a friend</a><a href="/en/pytannia/">FAQ</a><a href="/en/pro-nas/">About us</a><a href="/en/kontakty/">Contacts</a><a href="/en/konfidentsiinist/">Privacy</a></div></div>
   <!--/seo:foot-->
   <div class="wrap">
     <span>© 2026 Vdalo · Jobs in Europe</span>
@@ -2261,6 +2264,22 @@ window.VdaloTrack = window.VdaloTrack || (function(){
     document.addEventListener("visibilitychange",start);
     if("IntersectionObserver" in window){ new IntersectionObserver(function(es){ seen=es[0].isIntersecting; start(); },{threshold:0.3}).observe(box); }
     else { seen=true; start(); }
+  })();
+
+  /* ---------- Широкі таблиці: підказка про прокрутку, коли стовпчики не влазять ---------- */
+  (function(){
+    var ts=[].slice.call(document.querySelectorAll(".art .tbl")); if(!ts.length) return;
+    // текст статей скрипт мов не чіпає, тому переклад підказки — тут
+    var hint={ru:"Листайте таблицу вбок →",en:"Swipe the table sideways →",pl:"Przesuń tabelę w bok →"}[window.VDALO_LANG]||"Гортайте таблицю вбік →";
+    function upd(t){
+      var wide=t.clientWidth>0&&t.scrollWidth>t.clientWidth+4, h=t.previousElementSibling, has=h&&h.className==="tbl-hint";
+      if(wide&&!has){ h=document.createElement("div"); h.className="tbl-hint"; h.textContent=hint; t.parentNode.insertBefore(h,t); t.tabIndex=0; }
+      if(!wide&&has){ h.remove(); t.removeAttribute("tabindex"); }
+      t.classList.toggle("more",wide&&t.scrollLeft+t.clientWidth<t.scrollWidth-4);
+    }
+    function run(){ ts.forEach(upd); }
+    ts.forEach(function(t){ t.addEventListener("scroll",function(){ upd(t); },{passive:true}); var d=t.closest("details"); if(d) d.addEventListener("toggle",run); });
+    addEventListener("resize",run); run();
   })();
 
   /* ---------- Калькулятор заощаджень ---------- */
