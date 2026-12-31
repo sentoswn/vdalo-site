@@ -353,6 +353,24 @@ def net_html(v):
     return f'<p class="net num">На руки {t}{"<span>" + m + "</span>" if m else ""}</p>'
 
 
+CALC_CC = {"Польща": ("PL", "PLN"), "Чехія": ("CZ", "CZK"), "Литва": ("LT", "EUR"), "Словаччина": ("SK", "EUR")}
+
+
+def calc_link(v):
+    """Посилання на калькулятор із ставкою, годинами й договором вакансії (після # — щоб не плодити адрес для пошуку)."""
+    r, cc = v["_rate"], CALC_CC.get(v["country"])
+    if not r or not cc or r["cur"] != cc[1] or (cc[0] == "PL" and contract_kind(v) == "none"):
+        return ""
+    unit = "міс" if r["min"] >= 1000 else r["unit"]  # місячний оклад, помилково підписаний «за годину»
+    q = f"c={cc[0]}" + (f'&t={"zlec" if contract_kind(v) == "zlec" else "prac"}' if cc[0] == "PL" else "")
+    if unit == "год":
+        h = hours(v)
+        q += f'&r={r["min"]:g}&h={min(max(168, h[0]), h[1]) if h else 168}'
+    else:
+        q += f'&g={r["min"]:g}'
+    return f'<p class="m-note"><a href="/kalkulator-zarplaty/#{esc(q)}">Порахувати на руки за цією ставкою</a></p>'
+
+
 def est_html(v):
     e = v["_est"]
     if not e:
@@ -897,7 +915,8 @@ def related_articles(a, n=3):
 
 
 # статті про вузьку професію: вакансії добираємо за назвою (slug → шаблон)
-ARTICLE_VAC_RX = {"robota-na-budivnytstvi-v-polshchi": r"будів|будма|зварюв|зварник|електрик|електромонт|маляр|монтер"}
+ARTICLE_VAC_RX = {"robota-elektrykom-u-polshchi-sep": r"електрик|електромонт",
+                  "robota-na-budivnytstvi-v-polshchi": r"будів|будма|зварюв|зварник|електрик|електромонт|маляр|монтер"}
 ARTICLE_COUNTRY = {"polshcha": "Польща", "chekhiia": "Чехія", "lytva": "Литва", "slovachchyna": "Словаччина"}
 
 
@@ -1051,7 +1070,7 @@ def vac_detail(v, back):
             f'<div class="vac-top">{flag(v["_cc"])}<span class="loc">{loc(v)}</span>{"<span class=\"badge\">Гаряча</span>" if v.get("hot") else ""}</div>'
             f'<h1>{esc(v["title"])}' + (f" — {esc(v['city'])}" if v.get("city") and len(v["city"]) < 30 else "") + "</h1>"
             + (f'<p class="co-line" style="margin-top:10px"><svg class="i"><use href="#i-bld"/></svg>{esc(v["company"])}</p>' if v.get("company") else "")
-            + f'<div class="m-pay">{(money_html(v) + "<div class=\"m-break\">") if v.get("_uah") else "<div>"}{pay_html(v)}{est_html(v)}{net_html(v)}</div>{rate_note(v)}{stud}<p class="m-note">{note}</p></div>'
+            + f'<div class="m-pay">{(money_html(v) + "<div class=\"m-break\">") if v.get("_uah") else "<div>"}{pay_html(v)}{est_html(v)}{net_html(v)}</div>{rate_note(v)}{stud}<p class="m-note">{note}</p>{calc_link(v)}</div>'
             + f'<div style="margin-top:14px">{tags_html(v)}</div>'
             + (f'<p class="m-desc">{esc(v["desc"])}</p>' if v.get("desc") else "")
             + (f'<div class="m-about"><b><svg class="i"><use href="#i-bld"/></svg>{"Про компанію " + esc(v["company"]) if v.get("company") else "Про компанію"}</b><p>{esc(v["about"])}</p></div>' if v.get("about") else "")
@@ -1089,6 +1108,7 @@ VAC_ARTICLES = {
 # особливість вакансії (перша, що підійшла) → стаття; країна None — для всіх країн
 VAC_ARTICLE_RULES = [
     ("Польща", lambda v: re.search(r"навантажувач|погрузчик|wózk", v["title"], re.I), "udt-vodii-navantazhuvacha"),
+    ("Польща", lambda v: re.search(r"електрик|електромонт", v["title"], re.I), "robota-elektrykom-u-polshchi-sep"),
     ("Польща", lambda v: re.search(r"будів|зварюв|зварник|електрик|маляр|монтер", v["title"], re.I), "robota-na-budivnytstvi-v-polshchi"),
     ("Польща", lambda v: v.get("night") == "Так", "nichna-zmina-ta-nadhodyny"),
     ("Чехія", lambda v: v.get("night") == "Так", "nadhodyny-i-nichni-v-chekhii"),
@@ -1099,7 +1119,7 @@ VAC_ARTICLE_RULES = [
     ("Польща", lambda v: True, "pershyi-tyzhden-na-roboti"),
     ("Чехія", lambda v: True, "robota-na-vyrobnytstvi-v-chekhii"),
 ]
-VAC_PAGE_VER = "2"  # збільшити, коли змінюється вміст усіх сторінок вакансій: оновить lastmod у sitemap.xml, отже й IndexNow
+VAC_PAGE_VER = "3"  # збільшити, коли змінюється вміст усіх сторінок вакансій: оновить lastmod у sitemap.xml, отже й IndexNow
 
 
 def vac_articles(v):
@@ -1482,6 +1502,10 @@ def stat_country(l):
             "labor": sum(1 for v in l if contract_kind(v) == "labor"), "housing": sum(1 for v in l if v["_h"] and v["_h"][0] != "no")}
 
 
+# посадкова → питання, на яке відповідаємо числами з її вакансій на початку «Коротко в цифрах»
+LAND_ANSWER = {"robota-na-skladi": "Скільки платять на складі в Польщі?"}
+
+
 def land_numbers(p, lst):
     """Блок «Коротко в цифрах» на посадковій: показники за всіма її вакансіями + таблиця всіх вакансій.
     Рахуємо так само, як на /statystyka/: нижня межа ставки, медіани — лише від STAT_MIN вакансій."""
@@ -1525,6 +1549,15 @@ def land_numbers(p, lst):
     ck = [contract_kind(v) for v in lst]
     rows += [row(t, ck.count(k)) for t, k in (("Договір доручення (umowa zlecenie)", "zlec"), ("Трудовий договір", "labor"), ("Тип договору не вказано", "none")) if ck.count(k)]
     low = "<p>Якщо нижня межа окладу менша за новий мінімум, запитайте менеджера, якою буде ставка з 1 січня.</p>" if mm and p["country"] != "Польща" and ms and last > TODAY.year and min(ms) < mm[1][last] else ""
+    short = ""
+    if g and g["net_lo"] and p.get("slug") in LAND_ANSWER:
+        y = max(MIN_HOUR_PL)
+        short = (f'<h3>{LAND_ANSWER[p["slug"]]}</h3>'
+                 f'<p><span>Медіанна ставка в наших складських вакансіях —</span> <b>{f2(g["gross"])} PLN</b> <span>брутто за годину, а більшість ставок —</span> <b>{span(g["p10"], g["p90"])} PLN</b>. '
+                 f'<span>На руки це зазвичай</span> <b>{span(g["net_lo"], g["net_hi"])} PLN</b> <span>за годину, або приблизно</span> <b>{span(g["net_lo"] * 168, g["net_hi"] * 168, r10)} PLN</b> <span>за місяць на 168 годин, до вирахувань за житло.</span></p>'
+                 f'<p><span>Враховано вакансій у Польщі з погодинною ставкою:</span> <b>{g["n"]}</b>. <span>Нижче за законний мінімум платити не можна:</span> <b>{y}</b> <span>рік —</span> <b>{f2(MIN_HOUR_PL[y])} PLN</b> <span>брутто за годину.</span> '
+                 + ("<span>Якщо у вакансії ще стоїть менша ставка, запитайте менеджера про нову.</span> " if g["p10"] < MIN_HOUR_PL[y] else "") +
+                 '<a href="/kalkulator-zarplaty/">Порахувати свою суму на руки</a></p>')
     few = "" if g or abroad else "<p>Вакансій зі ставкою тут замало, щоб рахувати медіану, — дивіться умови кожної в таблиці нижче.</p>"
     lines = []
     for v in sort_list(lst):
@@ -1537,7 +1570,7 @@ def land_numbers(p, lst):
     table = ('<div class="tbl wide"><table><tr>' + "".join(f"<th>{x}</th>" for x in ("Вакансія", "Місто", "Брутто", "На руки", "Житло", "Договір")) + "</tr>" + "".join(lines) + "</table></div>")
     return ('\n  <section id="tsyfry" aria-labelledby="num-h"><div class="seo art">'
             f'<h2 id="num-h" style="margin-top:0"><span>Коротко в цифрах:</span> <span>{esc(p["label"])}</span></h2>'
-            f'<p><span>Рахуємо за всіма вакансіями цієї сторінки. Дата розрахунку:</span> <b>{date}</b>.</p>'
+            f'<p><span>Рахуємо за всіма вакансіями цієї сторінки. Дата розрахунку:</span> <b>{date}</b>.</p>{short}'
             f'<div class="tbl fit"><table><tr><th>Показник</th><th>Значення</th></tr>{"".join(rows)}</table></div>{low}{few}'
             f'<details{" open" if n <= 8 else ""}><summary><span><span>Усі вакансії цієї сторінки таблицею</span> ({n})</span></summary>{table}</details>'
             '<p>«На руки» — суми, які вказали роботодавці: вони залежать від віку, договору й податкових заяв. <a href="/statystyka/">Як ми рахуємо й більше даних</a></p>'

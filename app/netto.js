@@ -50,6 +50,16 @@
   }
   all('[name="c"]').forEach(function(e){ e.addEventListener("change",function(){ var d=DEF[pick("c")]; q("#nk-r").value=d[0]; q("#nk-h").value=d[1]; q("#nk-g").value=d[2]; }); });
   f.addEventListener("input",draw); f.addEventListener("change",draw); f.addEventListener("submit",function(e){ e.preventDefault(); });
-  var ask=/[?&#]c=(PL|CZ|LT|SK)\b/.exec(location.href); if(ask){ var rb=q('[name="c"][value="'+ask[1]+'"]'); rb.checked=true; rb.dispatchEvent(new Event("change",{bubbles:true})); }
+  /* адреса може нести умови вакансії: #c=PL&t=zlec&r=38.8&h=168 або #c=LT&g=1300 (посилання — calc_link у build.py) */
+  function fromUrl(){
+    var get=function(k){ var m=new RegExp("[?&#]"+k+"=([\\w.]+)").exec(location.href); return m?m[1]:""; };
+    var c=get("c"), rb=CUR[c]&&q('[name="c"][value="'+c+'"]'); if(!rb) return;
+    rb.checked=true; rb.dispatchEvent(new Event("change",{bubbles:true}));
+    var t=get("t"), r=+get("r"), h=+get("h"), g=+get("g");
+    if(t==="zlec"||t==="prac") q('[name="pl-t"][value="'+t+'"]').checked=true;
+    if(r>0){ q('[name="m"][value="h"]').checked=true; q("#nk-r").value=r; if(h>0) q("#nk-h").value=h; }
+    else if(g>0){ q('[name="m"][value="g"]').checked=true; q("#nk-g").value=g; }
+  }
+  fromUrl(); addEventListener("hashchange",function(){ fromUrl(); draw(); });
   draw();
 })();
