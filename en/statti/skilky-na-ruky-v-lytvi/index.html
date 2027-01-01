@@ -430,7 +430,7 @@ section.vpage{padding-top:14px}
 .art .tbl{overflow-x:auto;margin:12px 0}
 .art table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}
 .art .tbl.fit table{min-width:0}
-.art .tbl.more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
+.art .tbl.tbl-more{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12));mask-image:linear-gradient(90deg,#000 calc(100% - 44px),rgba(0,0,0,.12))}
 .tbl-hint{font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 -6px}
 .tbl-hint+.tbl:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 #tsyfry{scroll-margin-top:80px}#tsyfry .fit table{max-width:640px}#tsyfry .wide table{min-width:760px}#tsyfry details{margin-top:16px}#tsyfry .wide td:nth-child(3),#tsyfry .wide td:nth-child(4){white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -900,6 +900,7 @@ body.mnav-open .fab{display:none}
 <div class="callout warn">For men: leaving Ukraine for work is possible only with a legal ground. Men aged 18–22 inclusive leave with a foreign passport and a military registration document; men aged 23–60 only with a ground defined by the Border Crossing Rules.</div>
 
 <p>Documents for legal work are covered in <a href="/en/statti/dokumenty-dlia-roboty-v-lytvi/">documents for working in Lithuania</a> and <a href="/en/statti/robota-v-lytvi-bez-tymchasovoho-zakhystu/">residence permit in Lithuania based on employment</a>. Current jobs with hourly rates and housing details are on the page <a href="/en/robota-v-lytvi/">jobs in Lithuania</a>.</p>
+<p>For the salaries employers in Lithuania are offering now, see our <a href="/en/statystyka/">statistics on open vacancies</a>.</p>
 
 <h2 id="chasti-zapytannia">FAQ</h2>
 <h3>What is take-home pay on the Lithuanian minimum wage in 2027?</h3>
@@ -2277,7 +2278,7 @@ window.VdaloTrack = window.VdaloTrack || (function(){
       var wide=t.clientWidth>0&&t.scrollWidth>t.clientWidth+4, h=t.previousElementSibling, has=h&&h.className==="tbl-hint";
       if(wide&&!has){ h=document.createElement("div"); h.className="tbl-hint"; h.textContent=hint; t.parentNode.insertBefore(h,t); t.tabIndex=0; }
       if(!wide&&has){ h.remove(); t.removeAttribute("tabindex"); }
-      t.classList.toggle("more",wide&&t.scrollLeft+t.clientWidth<t.scrollWidth-4);
+      t.classList.toggle("tbl-more",wide&&t.scrollLeft+t.clientWidth<t.scrollWidth-4);
     }
     function run(){ ts.forEach(upd); }
     ts.forEach(function(t){ t.addEventListener("scroll",function(){ upd(t); },{passive:true}); var d=t.closest("details"); if(d) d.addEventListener("toggle",run); });

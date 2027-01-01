@@ -167,7 +167,7 @@
   <url><loc>https://vdalo-robota.com.ua/statti/pesel-ta-status-ukr/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/minimalna-zarplata-v-polshchi-2027/</loc><lastmod>2026-12-03</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/karta-pobytu-cukr/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/dokumenty-dlia-roboty-v-lytvi/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/podatky-v-polshchi-dlia-ukraintsiv/</loc><lastmod>2026-12-24</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-dlia-par-za-kordonom/</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -184,7 +184,7 @@
   <url><loc>https://vdalo-robota.com.ua/statti/robota-dlia-ukraintsiv-yaki-vzhe-v-polshchi/</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/nichna-zmina-ta-nadhodyny/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/minimalna-zarplata-lytva-chekhiia-slovachchyna/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-v-polshchi-z-kartoiu-cukr/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/800-plus-dlia-ukraintsiv-2026/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/dokumenty-dlia-roboty-v-slovachchyni/</loc><lastmod>2026-11-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -247,6 +247,8 @@
   <url><loc>https://vdalo-robota.com.ua/statti/yak-perevirytu-ahentsiiu-v-slovachchyni/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/prava-pratsivnyka-na-zlecenie-pislia-reformy-pip/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/robota-elektrykom-u-polshchi-sep/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/ne-vyplatyly-zarplatu-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/statti/perekhid-tymchasovoho-zakhystu-do-inshoi-krainy/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/statystyka/</loc><lastmod>2027-01-01</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://vdalo-robota.com.ua/kalkulator-zarplaty/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
@@ -758,9 +760,9 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/karta-pobytu-cukr/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/karta-pobytu-cukr/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/karta-pobytu-cukr/</loc><lastmod>2026-12-22</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/ru/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/en/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/pl/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/dokumenty-dlia-roboty-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/dokumenty-dlia-roboty-v-lytvi/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/dokumenty-dlia-roboty-v-lytvi/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/dokumenty-dlia-roboty-v-lytvi/</loc><lastmod>2026-12-07</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -809,9 +811,9 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/minimalna-zarplata-lytva-chekhiia-slovachchyna/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/minimalna-zarplata-lytva-chekhiia-slovachchyna/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/minimalna-zarplata-lytva-chekhiia-slovachchyna/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/ru/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/en/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://vdalo-robota.com.ua/pl/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/prodovzhennia-tymchasovoho-zakhystu-chekhiia/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/robota-v-polshchi-z-kartoiu-cukr/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/robota-v-polshchi-z-kartoiu-cukr/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/robota-v-polshchi-z-kartoiu-cukr/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -998,6 +1000,12 @@
   <url><loc>https://vdalo-robota.com.ua/ru/statti/robota-elektrykom-u-polshchi-sep/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/robota-elektrykom-u-polshchi-sep/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/robota-elektrykom-u-polshchi-sep/</loc><lastmod>2026-12-31</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/ne-vyplatyly-zarplatu-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/ne-vyplatyly-zarplatu-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/ne-vyplatyly-zarplatu-v-chekhii/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/ru/statti/perekhid-tymchasovoho-zakhystu-do-inshoi-krainy/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/en/statti/perekhid-tymchasovoho-zakhystu-do-inshoi-krainy/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://vdalo-robota.com.ua/pl/statti/perekhid-tymchasovoho-zakhystu-do-inshoi-krainy/</loc><lastmod>2027-01-01</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/ru/statti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/en/statti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://vdalo-robota.com.ua/pl/statti/</loc><lastmod>2027-01-01</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
